@@ -114,7 +114,7 @@ textarea {
 .hero-image {
     position: absolute;
     inset: 0;
-    background-image: url("../images/food-hero.jpg");
+    background-image: url("../images/food-hero.jpeg");
     background-size: cover;
     background-position: center;
     animation: heroZoom 18s ease-in-out infinite alternate;
