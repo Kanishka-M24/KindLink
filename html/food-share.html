@@ -4,25 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>KindLink | Share Food, Share Hope</title>
+    <title>KindLink | Food Donation</title>
 
     <link rel="stylesheet" href="../css/food-share.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- NAVBAR -->
     <header class="food-navbar">
-
-        <a href="../index.html" class="logo">
-            kindlink<span>.</span>
-        </a>
+        <a href="../index.html" class="logo">kindlink<span>.</span></a>
 
         <nav>
             <a href="../index.html">Home</a>
@@ -30,196 +26,112 @@
             <a href="#donate">Donate Food</a>
         </nav>
 
-        <a href="login.html" class="nav-button">
-            Join our community <span>↗</span>
-        </a>
-
+        <a href="login.html" class="nav-button">Join KindLink ↗</a>
     </header>
 
-
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="food-hero">
 
-        <div class="hero-left">
+        <div class="hero-image"></div>
+        <div class="hero-overlay"></div>
 
-            <div class="hero-eyebrow">
-                <span class="eyebrow-line"></span>
-                GOOD FOOD. GOOD HEARTS.
-            </div>
+        <div class="hero-content reveal">
+            <span class="eyebrow">A LITTLE FOOD. A LOT OF HOPE.</span>
 
-            <h1 class="hero-title">
-                A little food<br>
-                can make a<br>
-                <span>big difference.</span>
+            <h1>
+                Good food deserves<br>
+                <span>another chance.</span>
             </h1>
 
-            <p class="hero-description">
-                Your extra food could become someone's most meaningful meal.
-                Share what you have. Spread what matters.
+            <p>
+                Share surplus food with people who need it.
+                Together, we can turn extra meals into meaningful moments.
             </p>
 
-            <div class="hero-actions">
-
-                <a href="#donate" class="hero-primary">
-                    Start donating <span>↗</span>
+            <div class="hero-buttons">
+                <a href="#donate" class="primary-button">
+                    Donate Food <span>↗</span>
                 </a>
 
-                <a href="#donations" class="hero-secondary">
-                    Discover donations
+                <a href="#donations" class="secondary-button">
+                    Explore Donations
                 </a>
-
             </div>
-
-            <div class="hero-bottom-note">
-                <span class="small-star">✳</span>
-                A community where kindness is always served.
-            </div>
-
         </div>
 
-
-        <!-- CREATIVE IMAGE COLLAGE -->
-        <div class="hero-right">
-
-            <div class="hero-image-main">
-                <img
-                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=90"
-                    alt="Freshly prepared food"
-                >
-
-                <div class="image-overlay-text">
-                    <span>MADE TO BE SHARED</span>
-                    <h3>Food brings<br>us together.</h3>
-                </div>
-            </div>
-
-
-            <div class="floating-image floating-one">
-                <img
-                    src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=500&q=85"
-                    alt="Fresh fruits"
-                >
-            </div>
-
-
-            <div class="floating-image floating-two">
-                <img
-                    src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=85"
-                    alt="Fresh bread"
-                >
-            </div>
-
-
-            <div class="floating-message">
-                <span class="message-icon">✳</span>
-                <div>
-                    <strong>Share more.</strong>
-                    <p>Waste less. Care more.</p>
-                </div>
-            </div>
-
-
-            <div class="hero-decoration decoration-one"></div>
-            <div class="hero-decoration decoration-two"></div>
-
+        <div class="hero-note">
+            <span class="note-dot"></span>
+            Every meal shared makes a difference.
         </div>
 
     </section>
 
+    <!-- INTRO STRIP -->
+    <section class="intro-strip">
 
-    <!-- MOVING MESSAGE STRIP -->
-    <section class="marquee-section">
+        <div>
+            <span class="strip-number">01</span>
+            <p>Share your surplus food</p>
+        </div>
 
-        <div class="marquee-track">
+        <span class="strip-line"></span>
 
-            <div class="marquee-content">
-                <span>SHARE FOOD</span>
-                <i>✳</i>
-                <span>SPREAD KINDNESS</span>
-                <i>✳</i>
-                <span>REDUCE FOOD WASTE</span>
-                <i>✳</i>
-                <span>BUILD COMMUNITY</span>
-                <i>✳</i>
-            </div>
+        <div>
+            <span class="strip-number">02</span>
+            <p>Connect with recipients</p>
+        </div>
 
-            <div class="marquee-content" aria-hidden="true">
-                <span>SHARE FOOD</span>
-                <i>✳</i>
-                <span>SPREAD KINDNESS</span>
-                <i>✳</i>
-                <span>REDUCE FOOD WASTE</span>
-                <i>✳</i>
-                <span>BUILD COMMUNITY</span>
-                <i>✳</i>
-            </div>
+        <span class="strip-line"></span>
 
+        <div>
+            <span class="strip-number">03</span>
+            <p>Make food count</p>
         </div>
 
     </section>
 
-
-    <!-- DONATION INTRODUCTION -->
+    <!-- DONATION FORM -->
     <section class="donate-section" id="donate">
 
-        <div class="section-intro reveal">
+        <div class="section-heading reveal">
+            <span class="eyebrow">BE THE REASON SOMEONE SMILES</span>
 
-            <div>
-                <span class="section-label">01 / GIVE SOMETHING GOOD</span>
+            <h2>
+                Share a meal.<br>
+                <span>Spread kindness.</span>
+            </h2>
 
-                <h2>
-                    Your extra food.<br>
-                    <span>Someone's happiness.</span>
-                </h2>
-            </div>
-
-            <p>
-                Whether you're a household, restaurant, bakery or organisation,
-                your surplus food can help someone in your community.
-            </p>
-
+            <p>Have extra food? Let someone else enjoy it.</p>
         </div>
-
 
         <div class="donation-layout">
 
-            <div class="donation-visual reveal">
+            <div class="donation-image reveal">
 
                 <img
-                    src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1000&q=90"
-                    alt="Fresh vegetables and ingredients"
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85"
+                    alt="Freshly prepared food"
                 >
 
-                <div class="visual-badge">
-                    <span>✳</span>
-                    KINDNESS<br>STARTS HERE
-                </div>
-
-                <div class="visual-caption">
-                    <span>ONE SMALL ACT</span>
-                    <h3>Can mean<br>everything.</h3>
+                <div class="image-caption">
+                    <span>GOODNESS IS MEANT TO BE SHARED</span>
+                    <p>One simple act can make someone's day.</p>
                 </div>
 
             </div>
 
+            <form id="donationForm" class="donation-form">
 
-            <form id="donationForm" class="donation-form reveal">
-
-                <div class="form-heading">
-
-                    <div>
-                        <span class="section-label">LET'S MAKE IT COUNT</span>
-                        <h3>Share a donation</h3>
-                    </div>
-
-                    <span class="form-symbol">✳</span>
-
+                <div class="form-top">
+                    <span class="form-tag">FOOD DONATION FORM</span>
+                    <span class="form-icon">✳</span>
                 </div>
 
-                <p class="form-subtitle">
-                    Fill in the details of the food you would like to share.
-                </p>
+                <h3>Donation details</h3>
 
+                <p class="form-description">
+                    Tell us a little about the food you're sharing.
+                </p>
 
                 <div class="form-grid">
 
@@ -228,28 +140,26 @@
                         <input
                             type="text"
                             id="donorName"
-                            placeholder="Your full name"
+                            placeholder="Enter your name"
                             required
                         >
                     </div>
-
 
                     <div class="form-group">
                         <label for="foodName">Food name</label>
                         <input
                             type="text"
                             id="foodName"
-                            placeholder="e.g. Fresh vegetable rice"
+                            placeholder="e.g. Vegetable rice"
                             required
                         >
                     </div>
 
-
                     <div class="form-group">
-                        <label for="foodCategory">Category</label>
+                        <label for="foodCategory">Food category</label>
 
                         <select id="foodCategory" required>
-                            <option value="">Choose category</option>
+                            <option value="">Select category</option>
                             <option value="Meals">Meals</option>
                             <option value="Fruits">Fruits</option>
                             <option value="Vegetables">Vegetables</option>
@@ -259,65 +169,58 @@
                         </select>
                     </div>
 
-
                     <div class="form-group">
                         <label for="quantity">Quantity</label>
                         <input
                             type="text"
                             id="quantity"
-                            placeholder="e.g. 15 meal boxes"
+                            placeholder="e.g. 10 meal boxes"
                             required
                         >
                     </div>
-
 
                     <div class="form-group">
                         <label for="preparedDate">Preparation date</label>
                         <input type="date" id="preparedDate" required>
                     </div>
 
-
                     <div class="form-group">
                         <label for="expiryTime">Collect before</label>
                         <input type="datetime-local" id="expiryTime" required>
                     </div>
-
 
                     <div class="form-group full-width">
                         <label for="foodAddress">Pickup address</label>
                         <input
                             type="text"
                             id="foodAddress"
-                            placeholder="Enter complete pickup address"
+                            placeholder="Enter the complete pickup address"
                             required
                         >
                     </div>
 
-
                     <div class="form-group full-width">
-                        <label for="foodDescription">Food details</label>
+                        <label for="foodDescription">Additional details</label>
                         <textarea
                             id="foodDescription"
                             rows="3"
-                            placeholder="Ingredients, allergens, storage conditions and other details..."
+                            placeholder="Mention ingredients, allergens, storage conditions or other important details..."
                         ></textarea>
                     </div>
 
                 </div>
 
-
-                <label class="confirmation">
+                <label class="safety-note">
                     <input type="checkbox" id="foodConfirmation" required>
 
                     <span>
-                        I confirm that the information is accurate and
-                        the food has been handled and stored responsibly.
+                        I confirm that the information provided is accurate
+                        and that the food has been handled and stored responsibly.
                     </span>
                 </label>
 
-
                 <button type="submit" class="submit-button">
-                    Submit food donation <span>↗</span>
+                    Share Food Donation <span>↗</span>
                 </button>
 
                 <p id="formMessage" class="form-message" aria-live="polite"></p>
@@ -328,334 +231,161 @@
 
     </section>
 
-
-    <!-- EXPLORE FOOD -->
+    <!-- EXPLORE DONATIONS -->
     <section class="explore-section" id="donations">
 
-        <div class="explore-top reveal">
+        <div class="explore-heading reveal">
 
             <div>
-                <span class="section-label">02 / EXPLORE THE COMMUNITY</span>
+                <span class="eyebrow">FIND FOOD. SHARE HOPE.</span>
 
                 <h2>
-                    Good food is<br>
-                    <span>better shared.</span>
+                    Food waiting for<br>
+                    <span>a new table.</span>
                 </h2>
             </div>
 
             <p>
-                Discover food donations shared by people who believe
-                that nothing good should go to waste.
+                Explore food donations shared by our community.
             </p>
 
         </div>
 
-
-        <!-- CATEGORY FILTERS -->
-        <div class="filter-area">
+        <!-- FILTERS -->
+        <div class="filter-bar">
 
             <div class="filter-buttons">
-
-                <button class="filter-btn active" data-filter="All">
-                    All food
-                </button>
-
-                <button class="filter-btn" data-filter="Meals">
-                    Meals
-                </button>
-
-                <button class="filter-btn" data-filter="Fruits">
-                    Fruits
-                </button>
-
-                <button class="filter-btn" data-filter="Vegetables">
-                    Vegetables
-                </button>
-
-                <button class="filter-btn" data-filter="Bakery">
-                    Bakery
-                </button>
-
-                <button class="filter-btn" data-filter="Packaged Food">
-                    Packaged food
-                </button>
-
+                <button class="filter-btn active" data-filter="All">All</button>
+                <button class="filter-btn" data-filter="Meals">Meals</button>
+                <button class="filter-btn" data-filter="Fruits">Fruits</button>
+                <button class="filter-btn" data-filter="Vegetables">Vegetables</button>
+                <button class="filter-btn" data-filter="Bakery">Bakery</button>
+                <button class="filter-btn" data-filter="Packaged Food">Packaged Food</button>
             </div>
-
 
             <input
                 type="search"
                 id="searchFood"
-                placeholder="Find a donation..."
+                placeholder="Search donations..."
             >
 
         </div>
-
 
         <!-- FOOD CARDS -->
         <div class="food-grid" id="foodGrid">
 
             <article class="food-card reveal" data-category="Meals">
 
-                <div class="card-image">
+                <div class="food-card-image">
                     <img
-                        src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=90"
-                        alt="Fresh healthy meal"
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85"
+                        alt="Fresh meal"
                     >
-
-                    <span class="card-category">Meals</span>
+                    <span class="category-label">Meals</span>
                 </div>
 
-                <div class="card-content">
-
-                    <span class="card-kicker">COMMUNITY FOOD</span>
-
-                    <h3>Fresh wholesome meals</h3>
+                <div class="food-card-content">
+                    <span class="food-location">SAMPLE DONATION</span>
+                    <h3>Fresh vegetable meals</h3>
 
                     <p>
-                        A selection of freshly prepared meals ready to be shared.
+                        Freshly prepared meal boxes available for collection.
                     </p>
 
-                    <div class="card-info">
+                    <div class="food-details">
                         <span>Quantity</span>
                         <strong>10 meal boxes</strong>
                     </div>
 
-                    <div class="card-info">
+                    <div class="food-details">
                         <span>Collection</span>
                         <strong>Contact donor</strong>
                     </div>
-
                 </div>
 
             </article>
 
-
             <article class="food-card reveal" data-category="Fruits">
 
-                <div class="card-image">
+                <div class="food-card-image">
                     <img
-                        src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=900&q=90"
-                        alt="Colourful fresh fruits"
+                        src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=85"
+                        alt="Fresh fruits"
                     >
-
-                    <span class="card-category">Fruits</span>
+                    <span class="category-label">Fruits</span>
                 </div>
 
-                <div class="card-content">
-
-                    <span class="card-kicker">COMMUNITY FOOD</span>
-
-                    <h3>Seasonal fruit baskets</h3>
+                <div class="food-card-content">
+                    <span class="food-location">SAMPLE DONATION</span>
+                    <h3>Fresh seasonal fruits</h3>
 
                     <p>
-                        Fresh seasonal fruits available for community sharing.
+                        A collection of fresh fruits ready to be shared.
                     </p>
 
-                    <div class="card-info">
+                    <div class="food-details">
                         <span>Quantity</span>
                         <strong>5 fruit baskets</strong>
                     </div>
 
-                    <div class="card-info">
+                    <div class="food-details">
                         <span>Collection</span>
                         <strong>Contact donor</strong>
                     </div>
-
                 </div>
 
             </article>
-
-
-            <article class="food-card reveal" data-category="Vegetables">
-
-                <div class="card-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=90"
-                        alt="Fresh green vegetables"
-                    >
-
-                    <span class="card-category">Vegetables</span>
-                </div>
-
-                <div class="card-content">
-
-                    <span class="card-kicker">COMMUNITY FOOD</span>
-
-                    <h3>Fresh garden vegetables</h3>
-
-                    <p>
-                        A variety of vegetables shared by our community.
-                    </p>
-
-                    <div class="card-info">
-                        <span>Quantity</span>
-                        <strong>8 vegetable packs</strong>
-                    </div>
-
-                    <div class="card-info">
-                        <span>Collection</span>
-                        <strong>Contact donor</strong>
-                    </div>
-
-                </div>
-
-            </article>
-
 
             <article class="food-card reveal" data-category="Bakery">
 
-                <div class="card-image">
+                <div class="food-card-image">
                     <img
-                        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=90"
-                        alt="Freshly baked bread"
+                        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85"
+                        alt="Fresh bakery items"
                     >
-
-                    <span class="card-category">Bakery</span>
+                    <span class="category-label">Bakery</span>
                 </div>
 
-                <div class="card-content">
-
-                    <span class="card-kicker">COMMUNITY FOOD</span>
-
-                    <h3>Fresh bakery collection</h3>
+                <div class="food-card-content">
+                    <span class="food-location">SAMPLE DONATION</span>
+                    <h3>Fresh bakery items</h3>
 
                     <p>
-                        Surplus bakery items available for sharing.
+                        Surplus bakery products available for collection.
                     </p>
 
-                    <div class="card-info">
+                    <div class="food-details">
                         <span>Quantity</span>
                         <strong>20 pieces</strong>
                     </div>
 
-                    <div class="card-info">
+                    <div class="food-details">
                         <span>Collection</span>
                         <strong>Contact donor</strong>
                     </div>
-
-                </div>
-
-            </article>
-
-
-            <article class="food-card reveal" data-category="Meals">
-
-                <div class="card-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=90"
-                        alt="Prepared community food"
-                    >
-
-                    <span class="card-category">Meals</span>
-                </div>
-
-                <div class="card-content">
-
-                    <span class="card-kicker">COMMUNITY FOOD</span>
-
-                    <h3>Home-style food sharing</h3>
-
-                    <p>
-                        Home-style food offered for community collection.
-                    </p>
-
-                    <div class="card-info">
-                        <span>Quantity</span>
-                        <strong>6 containers</strong>
-                    </div>
-
-                    <div class="card-info">
-                        <span>Collection</span>
-                        <strong>Contact donor</strong>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <article class="food-card reveal" data-category="Fruits">
-
-                <div class="card-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=900&q=90"
-                        alt="Fresh fruit assortment"
-                    >
-
-                    <span class="card-category">Fruits</span>
-                </div>
-
-                <div class="card-content">
-
-                    <span class="card-kicker">COMMUNITY FOOD</span>
-
-                    <h3>Fresh fruit selection</h3>
-
-                    <p>
-                        A colourful selection of fruits ready to be shared.
-                    </p>
-
-                    <div class="card-info">
-                        <span>Quantity</span>
-                        <strong>4 fruit packs</strong>
-                    </div>
-
-                    <div class="card-info">
-                        <span>Collection</span>
-                        <strong>Contact donor</strong>
-                    </div>
-
                 </div>
 
             </article>
 
         </div>
 
-
         <p class="demo-notice">
-            These are sample listings for the prototype. They are not verified live donations.
+            Sample listings are displayed for design purposes.
+            Confirm availability and food details with the donor before collection.
         </p>
 
     </section>
 
-
-    <!-- CLOSING SECTION -->
-    <section class="closing-section">
-
-        <div class="closing-image"></div>
-
-        <div class="closing-content reveal">
-
-            <span class="section-label">A KINDER COMMUNITY STARTS WITH US</span>
-
-            <h2>
-                Don't let good food<br>
-                <span>go to waste.</span>
-            </h2>
-
-            <a href="#donate" class="closing-button">
-                Share your food <span>↗</span>
-            </a>
-
-        </div>
-
-    </section>
-
-
     <!-- FOOTER -->
     <footer class="food-footer">
 
-        <a href="../index.html" class="logo">
-            kindlink<span>.</span>
-        </a>
+        <a href="../index.html" class="logo">kindlink<span>.</span></a>
 
         <p>Share Food. Share Kindness.</p>
 
         <span>Made with kindness © 2026 KindLink</span>
 
     </footer>
-
 
     <script src="../js/food-share.js"></script>
 
