@@ -4,266 +4,315 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KindLink | Sign In</title>
+    <title>KindLink | Login & Register</title>
+
     <link rel="stylesheet" href="../css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
+
 <body>
 
-<main class="auth-shell">
+<div class="auth-shell">
 
-    <div class="auth-background"></div>
+    <div class="auth-card" id="authCard">
 
-    <section class="auth-card">
+        <!-- LOGIN FORM -->
+        <section class="form-panel login-panel">
 
-        <!-- SIGN IN FORM -->
-        <div class="form-panel login-panel">
-            <form id="loginForm" class="auth-form">
-                <a href="../index.html" class="mobile-logo">Kind<span>Link.</span></a>
+            <div class="mobile-logo">Kind<span>Link.</span></div>
 
-                <span class="form-eyebrow">WELCOME BACK</span>
-                <h1>Sign in to <span>KindLink</span></h1>
-                <p class="form-intro">Continue being a reason for someone's smile.</p>
+            <div class="form-content">
 
-                <div class="form-group">
-                    <label for="userRole">I am joining as</label>
-                    <select id="userRole" name="role" required>
-                        <option value="">Select your role</option>
-                        <option value="donor">Food Donor</option>
-                        <option value="ngo">NGO / Food Recipient</option>
-                        <option value="volunteer">Volunteer</option>
-                        <option value="organization">Organization</option>
-                    </select>
-                </div>
+                <div class="form-icon">♡</div>
 
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email"
-                           placeholder="you@example.com" required>
-                </div>
+                <p class="form-subtitle">WELCOME BACK</p>
 
-                <div class="form-group">
-                    <div class="label-row">
-                        <label for="password">Password</label>
-                        <a href="#" class="forgot-link" id="forgotPassword">Forgot password?</a>
+                <h1>Sign <span>In</span></h1>
+
+                <p class="form-description">
+                    Welcome back! Continue spreading kindness with KindLink.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail"
+                               placeholder="Enter your email" required>
                     </div>
 
-                    <div class="password-box">
-                        <input type="password" id="password" name="password"
-                               placeholder="Enter your password" required>
-                        <button type="button" class="password-toggle"
-                                data-target="password">Show</button>
+                    <div class="form-group">
+                        <div class="password-label">
+                            <label for="loginPassword">Password</label>
+                        </div>
+
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword"
+                                   placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password"
+                                    data-target="loginPassword">Show</button>
+                        </div>
                     </div>
-                </div>
 
-                <label class="remember-option">
-                    <input type="checkbox" id="rememberMe">
-                    <span>Remember me</span>
-                </label>
+                    <div class="remember-row">
+                        <label class="remember-label">
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+                    </div>
 
-                <button type="submit" class="primary-button">
-                    Sign In <span>→</span>
-                </button>
+                    <button type="submit" class="auth-button">
+                        Sign In <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="loginMessage"></p>
+
+                </form>
 
                 <p class="mobile-switch">
                     Don't have an account?
-                    <a href="register.html">Create account</a>
+                    <button type="button" id="mobileShowRegister">
+                        Sign Up
+                    </button>
                 </p>
-            </form>
-        </div>
 
-        <!-- REGISTRATION FORM -->
-        <div class="form-panel register-panel">
-            <form id="registerForm" class="auth-form register-form">
+            </div>
 
-                <a href="../index.html" class="mobile-logo">Kind<span>Link.</span></a>
+        </section>
 
-                <span class="form-eyebrow">BE PART OF SOMETHING GOOD</span>
-                <h1>Create your <span>account</span></h1>
-                <p class="form-intro">Join our community and turn kindness into action.</p>
 
-                <div class="form-group">
-                    <label for="registerRole">I want to join as</label>
-                    <select id="registerRole" name="role" required>
-                        <option value="">Select your role</option>
-                        <option value="donor">Food Donor</option>
-                        <option value="ngo">NGO / Food Recipient</option>
-                        <option value="volunteer">Volunteer</option>
-                        <option value="organization">Organization</option>
-                    </select>
-                </div>
+        <!-- REGISTER FORM -->
+        <section class="form-panel register-panel">
 
-                <!-- INDIVIDUAL DETAILS -->
-                <div id="individualFields" class="role-fields" hidden>
-                    <div class="form-row">
+            <div class="mobile-logo">Kind<span>Link.</span></div>
+
+            <div class="form-content register-content">
+
+                <div class="form-icon">✦</div>
+
+                <p class="form-subtitle">JOIN OUR COMMUNITY</p>
+
+                <h1>Create <span>Account</span></h1>
+
+                <p class="form-description">
+                    Become a part of a community that believes in kindness.
+                </p>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="registerRole">Select Your Role</label>
+                        <select id="registerRole" required>
+                            <option value="">Choose your role</option>
+                            <option value="donor">Food Donor</option>
+                            <option value="ngo">NGO / Food Recipient</option>
+                            <option value="volunteer">Volunteer</option>
+                            <option value="organization">Organization</option>
+                        </select>
+                    </div>
+
+                    <!-- INDIVIDUAL FIELDS -->
+                    <div id="individualFields">
+
                         <div class="form-group">
                             <label for="fullName">Full Name</label>
-                            <input type="text" id="fullName" name="fullName"
-                                   placeholder="Your full name">
+                            <input type="text" id="fullName"
+                                   placeholder="Enter your full name">
                         </div>
 
                         <div class="form-group">
                             <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone"
-                                   placeholder="Phone number">
+                            <input type="tel" id="phone"
+                                   placeholder="Enter phone number">
                         </div>
+
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address"
+                                   placeholder="Enter your address">
+                        </div>
+
+                    </div>
+
+                    <!-- ORGANIZATION FIELDS -->
+                    <div id="organizationFields" hidden>
+
+                        <div class="form-group">
+                            <label for="organizationName">Organization Name</label>
+                            <input type="text" id="organizationName"
+                                   placeholder="Enter organization name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organizationPhone">Contact Number</label>
+                            <input type="tel" id="organizationPhone"
+                                   placeholder="Enter contact number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organizationAddress">Organization Address</label>
+                            <input type="text" id="organizationAddress"
+                                   placeholder="Enter organization address">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registrationNumber">Registration Number</label>
+                            <input type="text" id="registrationNumber"
+                                   placeholder="Enter registration number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organizationDescription">About Organization</label>
+                            <textarea id="organizationDescription"
+                                      placeholder="Tell us about your organization"></textarea>
+                        </div>
+
+                    </div>
+
+                    <!-- VOLUNTEER FIELDS -->
+                    <div id="volunteerFields" hidden>
+
+                        <div class="form-group">
+                            <label for="volunteerSkills">Skills</label>
+                            <input type="text" id="volunteerSkills"
+                                   placeholder="E.g. Communication, Teaching">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="volunteerInterests">Interests</label>
+                            <input type="text" id="volunteerInterests"
+                                   placeholder="E.g. Education, Environment">
+                        </div>
+
                     </div>
 
                     <div class="form-group">
-                        <label for="address">Address</label>
-                        <input type="text" id="address" name="address"
-                               placeholder="Enter your address">
-                    </div>
-                </div>
-
-                <!-- ORGANIZATION DETAILS -->
-                <div id="organizationFields" class="role-fields" hidden>
-                    <div class="form-group">
-                        <label for="organizationName">Organization Name</label>
-                        <input type="text" id="organizationName"
-                               name="organizationName"
-                               placeholder="Organization name">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail"
+                               placeholder="Enter your email" required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="organizationPhone">Official Contact Number</label>
-                        <input type="tel" id="organizationPhone"
-                               name="organizationPhone"
-                               placeholder="Contact number">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="organizationAddress">Organization Address</label>
-                        <input type="text" id="organizationAddress"
-                               name="organizationAddress"
-                               placeholder="Organization address">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="registrationNumber">Registration Number</label>
-                        <input type="text" id="registrationNumber"
-                               name="registrationNumber"
-                               placeholder="Official registration number">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="organizationDescription">About Your Organization</label>
-                        <textarea id="organizationDescription"
-                                  name="organizationDescription"
-                                  rows="3"
-                                  placeholder="Tell us about your organization"></textarea>
-                    </div>
-                </div>
-
-                <!-- VOLUNTEER DETAILS -->
-                <div id="volunteerFields" class="role-fields" hidden>
-                    <div class="form-group">
-                        <label for="volunteerSkills">Skills</label>
-                        <input type="text" id="volunteerSkills"
-                               name="volunteerSkills"
-                               placeholder="E.g. Teaching, Design, Communication">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="volunteerInterests">Areas of Interest</label>
-                        <select id="volunteerInterests" name="volunteerInterests">
-                            <option value="">Select an interest</option>
-                            <option value="education">Education</option>
-                            <option value="environment">Environment</option>
-                            <option value="community">Community Support</option>
-                            <option value="elderly">Elderly Care</option>
-                            <option value="animal-welfare">Animal Welfare</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-divider"><span>ACCOUNT DETAILS</span></div>
-
-                <div class="form-group">
-                    <label for="registerEmail">Email Address</label>
-                    <input type="email" id="registerEmail" name="email"
-                           placeholder="you@example.com" required>
-                </div>
-
-                <div class="form-row">
                     <div class="form-group">
                         <label for="registerPassword">Password</label>
-                        <div class="password-box">
+
+                        <div class="password-wrapper">
                             <input type="password" id="registerPassword"
-                                   name="password" placeholder="Create password" required>
-                            <button type="button" class="password-toggle"
+                                   placeholder="Create a password" required>
+                            <button type="button" class="toggle-password"
                                     data-target="registerPassword">Show</button>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="confirmPassword">Confirm Password</label>
-                        <div class="password-box">
+
+                        <div class="password-wrapper">
                             <input type="password" id="confirmPassword"
-                                   name="confirmPassword"
-                                   placeholder="Confirm password" required>
-                            <button type="button" class="password-toggle"
+                                   placeholder="Confirm your password" required>
+                            <button type="button" class="toggle-password"
                                     data-target="confirmPassword">Show</button>
                         </div>
                     </div>
-                </div>
 
-                <label class="terms-option">
-                    <input type="checkbox" id="agreeTerms" required>
-                    <span>I agree to the Terms of Service and Privacy Policy.</span>
-                </label>
+                    <div class="remember-row">
+                        <label class="remember-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            I agree to the terms and conditions
+                        </label>
+                    </div>
 
-                <button type="submit" class="primary-button">
-                    Create Account <span>→</span>
-                </button>
+                    <button type="submit" class="auth-button">
+                        Create Account <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="registerMessage"></p>
+
+                </form>
 
                 <p class="mobile-switch">
                     Already have an account?
-                    <a href="login.html">Sign in</a>
+                    <button type="button" id="mobileShowLogin">
+                        Sign In
+                    </button>
                 </p>
-            </form>
-        </div>
+
+            </div>
+
+        </section>
+
 
         <!-- SLIDING WELCOME PANEL -->
         <div class="welcome-panel">
+
+            <div class="welcome-background"></div>
+
             <div class="welcome-content welcome-login">
-                <a href="../index.html" class="panel-logo">Kind<span>Link.</span></a>
-                <div class="welcome-copy">
-                    <span class="panel-tag">SHARE FOOD. SHARE KINDNESS.</span>
-                    <h2>Every small act<br>creates a <em>big change.</em></h2>
-                    <p>Be part of a community where people come together to make a difference.</p>
+
+                <div class="welcome-logo">
+                    Kind<span>Link.</span>
                 </div>
-                <div class="panel-action">
-                    <p>New to KindLink?</p>
-                    <button type="button" class="outline-button" id="showRegister">
+
+                <div class="welcome-message">
+                    <p class="welcome-tag">A LITTLE KINDNESS GOES A LONG WAY</p>
+
+                    <h2>Small Acts.<br>
+                        <span>Big Changes.</span>
+                    </h2>
+
+                    <p>
+                        Every meal shared and every helping hand
+                        creates a better tomorrow.
+                    </p>
+
+                    <button type="button" id="showRegister" class="outline-button">
                         Create Account <span>→</span>
                     </button>
                 </div>
-                <span class="panel-footer">A little kindness goes a long way.</span>
+
+                <p class="welcome-footer">
+                    Together, we make kindness meaningful.
+                </p>
+
             </div>
 
+
             <div class="welcome-content welcome-register">
-                <a href="../index.html" class="panel-logo">Kind<span>Link.</span></a>
-                <div class="welcome-copy">
-                    <span class="panel-tag">WELCOME TO OUR COMMUNITY</span>
-                    <h2>Good things<br>happen when we <em>connect.</em></h2>
-                    <p>Your time, your support, your kindness — every contribution matters.</p>
+
+                <div class="welcome-logo">
+                    Kind<span>Link.</span>
                 </div>
-                <div class="panel-action">
-                    <p>Already part of KindLink?</p>
-                    <button type="button" class="outline-button" id="showLogin">
+
+                <div class="welcome-message">
+                    <p class="welcome-tag">YOU BELONG HERE</p>
+
+                    <h2>Be The Reason<br>
+                        <span>Someone Smiles.</span>
+                    </h2>
+
+                    <p>
+                        Join our community. Share food,
+                        support people and create meaningful change.
+                    </p>
+
+                    <button type="button" id="showLogin" class="outline-button">
                         Sign In <span>→</span>
                     </button>
                 </div>
-                <span class="panel-footer">Together, we can make a difference.</span>
+
+                <p class="welcome-footer">
+                    Share Food. Share Kindness.
+                </p>
+
             </div>
+
         </div>
 
-    </section>
+    </div>
 
-    <p class="page-credit">MADE WITH KINDNESS <span>♥</span> KINDLINK © 2026</p>
-</main>
+</div>
 
 <script src="../js/auth.js"></script>
+
 </body>
 </html>
