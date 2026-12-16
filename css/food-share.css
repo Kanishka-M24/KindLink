@@ -121,13 +121,8 @@ textarea {
 }
 
 @keyframes heroZoom {
-    from {
-        transform: scale(1);
-    }
-
-    to {
-        transform: scale(1.13);
-    }
+    from { transform: scale(1); }
+    to { transform: scale(1.13); }
 }
 
 .hero-overlay {
@@ -149,15 +144,8 @@ textarea {
 }
 
 @keyframes contentEnter {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .eyebrow {
@@ -500,7 +488,7 @@ textarea {
     color: #58714e;
 }
 
-/* FOOD PHOTO UPLOAD AND PREVIEW */
+/* FOOD PHOTO PREVIEW */
 
 .food-image-preview {
     margin-top: 12px;
@@ -524,7 +512,6 @@ textarea {
     object-fit: cover;
 }
 
-.upload-hint,
 .upload-help {
     color: var(--muted);
     font-size: 10px;
