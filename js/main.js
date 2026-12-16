@@ -1,125 +1,31 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =================================
-    // LOADING SCREEN
-    // =================================
-
-    const loader = document.getElementById("loader");
-
-    document.body.classList.add("loading");
-
-    function hideLoader() {
-        loader.classList.add("hidden");
-        document.body.classList.remove("loading");
-    }
-
-    if (document.readyState === "complete") {
-        setTimeout(hideLoader, 500);
-    } else {
-        window.addEventListener("load", () => {
-            setTimeout(hideLoader, 500);
-        });
-    }
-
-
-    // =================================
     // NAVBAR SCROLL EFFECT
-    // =================================
 
     const navbar = document.getElementById("navbar");
-    const backToTop = document.getElementById("backToTop");
 
-    function updateScroll() {
-
-        const scrollPosition = window.scrollY;
+    window.addEventListener("scroll", () => {
 
         navbar.classList.toggle(
             "scrolled",
-            scrollPosition > 40
+            window.scrollY > 40
         );
 
-        backToTop.classList.toggle(
-            "show",
-            scrollPosition > 400
-        );
-
-    }
-
-    window.addEventListener("scroll", updateScroll);
-
-    updateScroll();
-
-
-    // =================================
-    // MOBILE NAVIGATION
-    // =================================
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-
-    menuToggle.addEventListener("click", () => {
-
-        menuToggle.classList.toggle("active");
-
-        navLinks.classList.toggle("open");
-
     });
 
 
-    // Close menu after clicking a link
+    // SCROLL REVEAL ANIMATION
 
-    navLinks.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", () => {
-
-            menuToggle.classList.remove("active");
-
-            navLinks.classList.remove("open");
-
-        });
-
-    });
-
-
-    // Close menu when clicking outside
-
-    document.addEventListener("click", event => {
-
-        if (!navbar.contains(event.target)) {
-
-            menuToggle.classList.remove("active");
-
-            navLinks.classList.remove("open");
-
-        }
-
-    });
-
-
-    // =================================
-    // BACK TO TOP
-    // =================================
-
-    backToTop.addEventListener("click", () => {
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    });
-
-
-    // =================================
-    // SCROLL REVEAL ANIMATIONS
-    // =================================
-
-    const revealElements = document.querySelectorAll(
-        ".reveal, .reveal-image"
+    const revealTargets = document.querySelectorAll(
+        ".intro-heading, .intro-side, .feature-image, .feature-content, .closing-content"
     );
 
-    const observer = new IntersectionObserver(
+    revealTargets.forEach(element => {
+        element.classList.add("reveal");
+    });
+
+    const revealObserver = new IntersectionObserver(
         (entries, observer) => {
 
             entries.forEach(entry => {
@@ -140,78 +46,59 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     );
 
-    revealElements.forEach(element => {
-
-        observer.observe(element);
-
+    revealTargets.forEach(element => {
+        revealObserver.observe(element);
     });
 
 
-    // =================================
-    // ACTIVE NAVIGATION
-    // =================================
+    // SMOOTH ANCHOR NAVIGATION
 
-    const sections = document.querySelectorAll(
-        "main section[id]"
-    );
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
 
-    const sectionLinks = document.querySelectorAll(
-        '.nav-links a[href^="#"]'
-    );
+        link.addEventListener("click", event => {
 
-    const sectionObserver = new IntersectionObserver(
-        entries => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    sectionLinks.forEach(link => {
-
-                        link.classList.remove("active");
-
-                    });
-
-                    const activeLink = document.querySelector(
-                        `.nav-links a[href="#${entry.target.id}"]`
-                    );
-
-                    if (activeLink) {
-
-                        activeLink.classList.add("active");
-
-                    }
-
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.4
-        }
-    );
-
-    sections.forEach(section => {
-
-        sectionObserver.observe(section);
-
-    });
-
-
-    // =================================
-    // HERO VIDEO FALLBACK
-    // =================================
-
-    const heroVideo = document.querySelector(".hero-video");
-
-    if (heroVideo) {
-
-        heroVideo.play().catch(() => {
-
-            console.log(
-                "Hero video autoplay was prevented by the browser."
+            const target = document.querySelector(
+                link.getAttribute("href")
             );
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
+
+        });
+
+    });
+
+
+    // SUBTLE HERO PARALLAX
+
+    const hero = document.querySelector(".hero");
+    const heroImage = document.querySelector(".hero-background img");
+
+    if (hero && heroImage && window.matchMedia("(hover: hover)").matches) {
+
+        hero.addEventListener("mousemove", event => {
+
+            const rect = hero.getBoundingClientRect();
+
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+            heroImage.style.transform =
+                `scale(1.08) translate(${x * -12}px, ${y * -12}px)`;
+
+        });
+
+        hero.addEventListener("mouseleave", () => {
+
+            heroImage.style.transform = "";
 
         });
 
