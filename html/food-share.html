@@ -1,625 +1,393 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Food Donation</title>
 
-    <title>KindLink | Food Share</title>
-
-    <meta name="description"
-        content="Share surplus food with verified organizations through KindLink. Share food, share kindness.">
+    <link rel="stylesheet" href="../css/food-share.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/food-share.css">
-
-    <script src="../js/food-share.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
-    <header class="fs-navbar">
-        <div class="fs-nav-container">
+    <!-- NAVBAR -->
+    <header class="food-navbar">
+        <a href="../index.html" class="logo">kindlink<span>.</span></a>
 
-            <a href="../index.html" class="fs-logo">
-                KindLink<span>.</span>
-            </a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="#donations">Explore Food</a>
+            <a href="#donate">Donate Food</a>
+        </nav>
 
-            <nav class="fs-nav-links">
-                <a href="../index.html">Home</a>
-                <a href="#how-it-works">How It Works</a>
-                <a href="#food-safety">Food Safety</a>
-                <a href="#our-impact">Our Purpose</a>
-                <a href="login.html" class="fs-login">Login</a>
-                <a href="register.html" class="fs-nav-button">Join KindLink <span>↗</span></a>
-            </nav>
-
-            <button class="fs-menu-toggle" id="menuToggle"
-                aria-label="Toggle navigation" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-        </div>
+        <a href="login.html" class="nav-button">Join KindLink ↗</a>
     </header>
 
+    <!-- HERO -->
+    <section class="food-hero">
 
-    <!-- HERO SECTION -->
-    <main>
+        <div class="hero-image"></div>
+        <div class="hero-overlay"></div>
 
-        <section class="fs-hero">
+        <div class="hero-content reveal">
+            <span class="eyebrow">A LITTLE FOOD. A LOT OF HOPE.</span>
 
-            <div class="fs-hero-background-shape"></div>
+            <h1>
+                Good food deserves<br>
+                <span>another chance.</span>
+            </h1>
 
-            <div class="fs-hero-content">
+            <p>
+                Share surplus food with people who need it.
+                Together, we can turn extra meals into meaningful moments.
+            </p>
 
-                <div class="fs-eyebrow">
-                    <span class="fs-eyebrow-dot"></span>
-                    FOOD SHARE INITIATIVE
-                </div>
+            <div class="hero-buttons">
+                <a href="#donate" class="primary-button">
+                    Donate Food <span>↗</span>
+                </a>
 
-                <h1>
-                    Good Food
-                    <span>Deserves</span>
-                    Another Chance.
-                </h1>
-
-                <p class="fs-hero-description">
-                    Every meal has the power to make a difference.
-                    Connect surplus food with organizations that can
-                    help get it to people who need it.
-                </p>
-
-                <div class="fs-hero-actions">
-
-                    <a href="login.html" class="fs-primary-btn">
-                        Donate Food <span>↗</span>
-                    </a>
-
-                    <a href="login.html" class="fs-outline-btn">
-                        Find Food <span>→</span>
-                    </a>
-
-                </div>
-
-                <div class="fs-hero-note">
-                    <span class="fs-note-icon">♥</span>
-                    <span>Small acts. Meaningful impact.</span>
-                </div>
-
+                <a href="#donations" class="secondary-button">
+                    Explore Donations
+                </a>
             </div>
+        </div>
 
+        <div class="hero-note">
+            <span class="note-dot"></span>
+            Every meal shared makes a difference.
+        </div>
 
-            <div class="fs-hero-visual">
+    </section>
 
-                <div class="fs-image-backdrop"></div>
+    <!-- INTRO STRIP -->
+    <section class="intro-strip">
 
-                <div class="fs-main-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85"
-                        alt="Fresh healthy food arranged in bowls">
-                </div>
+        <div>
+            <span class="strip-number">01</span>
+            <p>Share your surplus food</p>
+        </div>
 
-                <div class="fs-floating-card fs-floating-top">
-                    <span class="fs-floating-icon">🥗</span>
-                    <div>
-                        <strong>Share Fresh</strong>
-                        <small>Make food count</small>
-                    </div>
-                </div>
+        <span class="strip-line"></span>
 
-                <div class="fs-floating-card fs-floating-bottom">
-                    <span class="fs-heart-icon">♥</span>
-                    <div>
-                        <strong>Spread Kindness</strong>
-                        <small>One meal at a time</small>
-                    </div>
-                </div>
+        <div>
+            <span class="strip-number">02</span>
+            <p>Connect with recipients</p>
+        </div>
 
-                <div class="fs-orbit-circle"></div>
+        <span class="strip-line"></span>
 
-                <span class="fs-decor fs-decor-one">✳</span>
-                <span class="fs-decor fs-decor-two">✦</span>
+        <div>
+            <span class="strip-number">03</span>
+            <p>Make food count</p>
+        </div>
 
-            </div>
+    </section>
 
-            <div class="fs-scroll-indicator">
-                <span></span>
-                SCROLL TO EXPLORE
-            </div>
+    <!-- DONATION FORM -->
+    <section class="donate-section" id="donate">
 
-        </section>
+        <div class="section-heading reveal">
+            <span class="eyebrow">BE THE REASON SOMEONE SMILES</span>
 
+            <h2>
+                Share a meal.<br>
+                <span>Spread kindness.</span>
+            </h2>
 
-        <!-- INTRO STRIP -->
-        <section class="fs-intro-strip">
+            <p>Have extra food? Let someone else enjoy it.</p>
+        </div>
 
-            <div class="fs-intro-item">
-                <span class="fs-intro-symbol">01</span>
-                <div>
-                    <strong>Reduce Food Waste</strong>
-                    <p>Give surplus food a meaningful purpose.</p>
-                </div>
-            </div>
+        <div class="donation-layout">
 
-            <div class="fs-intro-divider"></div>
-
-            <div class="fs-intro-item">
-                <span class="fs-intro-symbol">02</span>
-                <div>
-                    <strong>Connect Communities</strong>
-                    <p>Bring donors and organizations together.</p>
-                </div>
-            </div>
-
-            <div class="fs-intro-divider"></div>
-
-            <div class="fs-intro-item">
-                <span class="fs-intro-symbol">03</span>
-                <div>
-                    <strong>Share Responsibly</strong>
-                    <p>Put food safety first at every step.</p>
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- WHO CAN PARTICIPATE -->
-        <section class="fs-participate" id="participate">
-
-            <div class="fs-section-heading fs-reveal">
-
-                <span class="fs-section-label">BE PART OF THE CHANGE</span>
-
-                <h2>
-                    Two sides.
-                    <span>One purpose.</span>
-                </h2>
-
-                <p>
-                    Whether you have extra food to share or represent
-                    an organization helping the community, there is a
-                    place for you here.
-                </p>
-
-            </div>
-
-
-            <div class="fs-role-grid">
-
-                <!-- DONOR CARD -->
-                <article class="fs-role-card fs-donor-card fs-reveal">
-
-                    <div class="fs-role-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=85"
-                            alt="Fresh ingredients and vegetables">
-
-                        <span class="fs-image-tag">FOR FOOD DONORS</span>
-                    </div>
-
-                    <div class="fs-role-content">
-
-                        <div class="fs-role-icon">🍲</div>
-
-                        <h3>Have Food to Share?</h3>
-
-                        <p>
-                            Turn your surplus food into an opportunity
-                            to support people through verified
-                            recipient organizations.
-                        </p>
-
-                        <ul>
-                            <li>Register as a food donor</li>
-                            <li>Add food details and available quantity</li>
-                            <li>Provide preparation and storage information</li>
-                            <li>Review collection requests</li>
-                        </ul>
-
-                        <a href="register.html" class="fs-card-link">
-                            Become a Donor <span>↗</span>
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- NGO CARD -->
-                <article class="fs-role-card fs-ngo-card fs-reveal">
-
-                    <div class="fs-role-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=85"
-                            alt="Community members working together">
-
-                        <span class="fs-image-tag">FOR ORGANIZATIONS</span>
-                    </div>
-
-                    <div class="fs-role-content">
-
-                        <div class="fs-role-icon">🤝</div>
-
-                        <h3>Represent an Organization?</h3>
-
-                        <p>
-                            Connect with food donors, discover available
-                            food listings, and coordinate responsible
-                            collection through KindLink.
-                        </p>
-
-                        <ul>
-                            <li>Register your organization</li>
-                            <li>Complete organization verification</li>
-                            <li>Explore available food donations</li>
-                            <li>Request and coordinate collection</li>
-                        </ul>
-
-                        <a href="register.html" class="fs-card-link">
-                            Join as an Organization <span>↗</span>
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- HOW IT WORKS -->
-        <section class="fs-process" id="how-it-works">
-
-            <div class="fs-section-heading fs-reveal">
-
-                <span class="fs-section-label">SIMPLE STEPS, REAL PURPOSE</span>
-
-                <h2>
-                    How KindLink
-                    <span>Works.</span>
-                </h2>
-
-                <p>
-                    A simple connection between available food and
-                    organizations that can coordinate its responsible
-                    collection.
-                </p>
-
-            </div>
-
-
-            <div class="fs-process-grid">
-
-                <article class="fs-process-card fs-reveal">
-
-                    <div class="fs-process-top">
-                        <span class="fs-step-number">01</span>
-                        <span class="fs-step-icon">👤</span>
-                    </div>
-
-                    <h3>Create an Account</h3>
-
-                    <p>
-                        Donors and recipient organizations register
-                        with their respective account types.
-                    </p>
-
-                    <span class="fs-step-caption">GET STARTED</span>
-
-                </article>
-
-
-                <article class="fs-process-card fs-reveal">
-
-                    <div class="fs-process-top">
-                        <span class="fs-step-number">02</span>
-                        <span class="fs-step-icon">🥘</span>
-                    </div>
-
-                    <h3>Share Food Details</h3>
-
-                    <p>
-                        Donors provide food quantity, preparation time,
-                        storage details, allergens and collection deadline.
-                    </p>
-
-                    <span class="fs-step-caption">ADD INFORMATION</span>
-
-                </article>
-
-
-                <article class="fs-process-card fs-reveal">
-
-                    <div class="fs-process-top">
-                        <span class="fs-step-number">03</span>
-                        <span class="fs-step-icon">🔎</span>
-                    </div>
-
-                    <h3>Review & Request</h3>
-
-                    <p>
-                        Organizations review the listing and request
-                        collection when the details meet their requirements.
-                    </p>
-
-                    <span class="fs-step-caption">MAKE A CONNECTION</span>
-
-                </article>
-
-
-                <article class="fs-process-card fs-reveal">
-
-                    <div class="fs-process-top">
-                        <span class="fs-step-number">04</span>
-                        <span class="fs-step-icon">💜</span>
-                    </div>
-
-                    <h3>Coordinate Collection</h3>
-
-                    <p>
-                        Donors and organizations coordinate the
-                        collection while following appropriate
-                        food-safety practices.
-                    </p>
-
-                    <span class="fs-step-caption">COMPLETE RESPONSIBLY</span>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- FEATURE SECTION -->
-        <section class="fs-feature">
-
-            <div class="fs-feature-image fs-reveal">
+            <div class="donation-image reveal">
 
                 <img
-                    src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=1100&q=85"
-                    alt="Freshly prepared food ready to be shared">
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85"
+                    alt="Freshly prepared food"
+                >
 
-                <div class="fs-feature-image-label">
-                    <span>✦</span>
-                    Food is more than a resource.
+                <div class="image-caption">
+                    <span>GOODNESS IS MEANT TO BE SHARED</span>
+                    <p>One simple act can make someone's day.</p>
                 </div>
 
             </div>
 
+            <form id="donationForm" class="donation-form">
 
-            <div class="fs-feature-content fs-reveal">
+                <div class="form-top">
+                    <span class="form-tag">FOOD DONATION FORM</span>
+                    <span class="form-icon">✳</span>
+                </div>
 
-                <span class="fs-section-label">WHY FOOD SHARE MATTERS</span>
+                <h3>Donation details</h3>
+
+                <p class="form-description">
+                    Tell us a little about the food you're sharing.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="donorName">Your name</label>
+                        <input
+                            type="text"
+                            id="donorName"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foodName">Food name</label>
+                        <input
+                            type="text"
+                            id="foodName"
+                            placeholder="e.g. Vegetable rice"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foodCategory">Food category</label>
+
+                        <select id="foodCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Meals">Meals</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Bakery">Bakery</option>
+                            <option value="Packaged Food">Packaged Food</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input
+                            type="text"
+                            id="quantity"
+                            placeholder="e.g. 10 meal boxes"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preparedDate">Preparation date</label>
+                        <input type="date" id="preparedDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiryTime">Collect before</label>
+                        <input type="datetime-local" id="expiryTime" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="foodAddress">Pickup address</label>
+                        <input
+                            type="text"
+                            id="foodAddress"
+                            placeholder="Enter the complete pickup address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="foodDescription">Additional details</label>
+                        <textarea
+                            id="foodDescription"
+                            rows="3"
+                            placeholder="Mention ingredients, allergens, storage conditions or other important details..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <label class="safety-note">
+                    <input type="checkbox" id="foodConfirmation" required>
+
+                    <span>
+                        I confirm that the information provided is accurate
+                        and that the food has been handled and stored responsibly.
+                    </span>
+                </label>
+
+                <button type="submit" class="submit-button">
+                    Share Food Donation <span>↗</span>
+                </button>
+
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- EXPLORE DONATIONS -->
+    <section class="explore-section" id="donations">
+
+        <div class="explore-heading reveal">
+
+            <div>
+                <span class="eyebrow">FIND FOOD. SHARE HOPE.</span>
 
                 <h2>
-                    A little extra
-                    can mean
-                    <span>a lot to someone.</span>
+                    Food waiting for<br>
+                    <span>a new table.</span>
                 </h2>
-
-                <p>
-                    Good food should be handled with care and shared
-                    responsibly. KindLink aims to make it easier for
-                    donors and organizations to connect through one
-                    organized platform.
-                </p>
-
-                <div class="fs-feature-points">
-
-                    <div class="fs-feature-point">
-                        <span>✓</span>
-                        <div>
-                            <strong>A clearer donation process</strong>
-                            <p>Keep food information and requests organized.</p>
-                        </div>
-                    </div>
-
-                    <div class="fs-feature-point">
-                        <span>✓</span>
-                        <div>
-                            <strong>Better communication</strong>
-                            <p>Help donors and organizations coordinate.</p>
-                        </div>
-                    </div>
-
-                    <div class="fs-feature-point">
-                        <span>✓</span>
-                        <div>
-                            <strong>Responsible food sharing</strong>
-                            <p>Make safety information part of each listing.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <a href="register.html" class="fs-primary-btn">
-                    Be Part of KindLink <span>↗</span>
-                </a>
-
             </div>
 
-        </section>
+            <p>
+                Explore food donations shared by our community.
+            </p>
 
+        </div>
 
-        <!-- FOOD SAFETY -->
-        <section class="fs-safety" id="food-safety">
+        <!-- FILTERS -->
+        <div class="filter-bar">
 
-            <div class="fs-safety-decoration"></div>
-
-            <div class="fs-safety-content fs-reveal">
-
-                <span class="fs-safety-label">OUR RESPONSIBILITY</span>
-
-                <h2>
-                    Kindness matters.
-                    <span>Safety matters too.</span>
-                </h2>
-
-                <p>
-                    Food sharing must always be responsible. Every
-                    listing should provide accurate information so
-                    organizations can review whether collection is
-                    appropriate.
-                </p>
-
-                <div class="fs-safety-list">
-
-                    <div>
-                        <span>✓</span>
-                        Food preparation date and time
-                    </div>
-
-                    <div>
-                        <span>✓</span>
-                        Storage and handling information
-                    </div>
-
-                    <div>
-                        <span>✓</span>
-                        Ingredient and allergen details
-                    </div>
-
-                    <div>
-                        <span>✓</span>
-                        Safe collection deadline
-                    </div>
-
-                </div>
-
-                <p class="fs-safety-warning">
-                    Important: A photograph or online declaration cannot
-                    prove that food is safe. Organizations must review
-                    the information and follow appropriate food-safety
-                    checks. Food suspected to be unsafe must not be
-                    distributed.
-                </p>
-
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="All">All</button>
+                <button class="filter-btn" data-filter="Meals">Meals</button>
+                <button class="filter-btn" data-filter="Fruits">Fruits</button>
+                <button class="filter-btn" data-filter="Vegetables">Vegetables</button>
+                <button class="filter-btn" data-filter="Bakery">Bakery</button>
+                <button class="filter-btn" data-filter="Packaged Food">Packaged Food</button>
             </div>
 
+            <input
+                type="search"
+                id="searchFood"
+                placeholder="Search donations..."
+            >
 
-            <div class="fs-safety-visual fs-reveal">
+        </div>
 
-                <div class="fs-safety-circle">
-                    <span>🛡️</span>
+        <!-- FOOD CARDS -->
+        <div class="food-grid" id="foodGrid">
+
+            <article class="food-card reveal" data-category="Meals">
+
+                <div class="food-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85"
+                        alt="Fresh meal"
+                    >
+                    <span class="category-label">Meals</span>
                 </div>
 
-                <div class="fs-safety-mini-card">
-                    <span>✦</span>
-                    Safety first, always.
+                <div class="food-card-content">
+                    <span class="food-location">SAMPLE DONATION</span>
+                    <h3>Fresh vegetable meals</h3>
+
+                    <p>
+                        Freshly prepared meal boxes available for collection.
+                    </p>
+
+                    <div class="food-details">
+                        <span>Quantity</span>
+                        <strong>10 meal boxes</strong>
+                    </div>
+
+                    <div class="food-details">
+                        <span>Collection</span>
+                        <strong>Contact donor</strong>
+                    </div>
                 </div>
 
-            </div>
+            </article>
 
-        </section>
+            <article class="food-card reveal" data-category="Fruits">
 
+                <div class="food-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=85"
+                        alt="Fresh fruits"
+                    >
+                    <span class="category-label">Fruits</span>
+                </div>
 
-        <!-- PURPOSE / CTA -->
-        <section class="fs-impact" id="our-impact">
+                <div class="food-card-content">
+                    <span class="food-location">SAMPLE DONATION</span>
+                    <h3>Fresh seasonal fruits</h3>
 
-            <div class="fs-impact-card fs-reveal">
+                    <p>
+                        A collection of fresh fruits ready to be shared.
+                    </p>
 
-                <div class="fs-impact-decoration fs-impact-decoration-one"></div>
-                <div class="fs-impact-decoration fs-impact-decoration-two"></div>
+                    <div class="food-details">
+                        <span>Quantity</span>
+                        <strong>5 fruit baskets</strong>
+                    </div>
 
-                <span class="fs-impact-label">SHARE MORE THAN FOOD</span>
+                    <div class="food-details">
+                        <span>Collection</span>
+                        <strong>Contact donor</strong>
+                    </div>
+                </div>
 
-                <h2>
-                    Let's make
-                    <span>kindness a habit.</span>
-                </h2>
+            </article>
 
-                <p>
-                    One connection can begin a meaningful change.
-                    Join KindLink and be part of a community that
-                    believes in sharing responsibly.
-                </p>
+            <article class="food-card reveal" data-category="Bakery">
 
-                <a href="register.html" class="fs-primary-btn">
-                    Join the Community <span>↗</span>
-                </a>
+                <div class="food-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85"
+                        alt="Fresh bakery items"
+                    >
+                    <span class="category-label">Bakery</span>
+                </div>
 
-                <div class="fs-impact-heart">♥</div>
+                <div class="food-card-content">
+                    <span class="food-location">SAMPLE DONATION</span>
+                    <h3>Fresh bakery items</h3>
 
-            </div>
+                    <p>
+                        Surplus bakery products available for collection.
+                    </p>
 
-        </section>
+                    <div class="food-details">
+                        <span>Quantity</span>
+                        <strong>20 pieces</strong>
+                    </div>
 
-    </main>
+                    <div class="food-details">
+                        <span>Collection</span>
+                        <strong>Contact donor</strong>
+                    </div>
+                </div>
 
+            </article>
+
+        </div>
+
+        <p class="demo-notice">
+            Sample listings are displayed for design purposes.
+            Confirm availability and food details with the donor before collection.
+        </p>
+
+    </section>
 
     <!-- FOOTER -->
-    <footer class="fs-footer">
+    <footer class="food-footer">
 
-        <div class="fs-footer-main">
+        <a href="../index.html" class="logo">kindlink<span>.</span></a>
 
-            <div class="fs-footer-brand">
+        <p>Share Food. Share Kindness.</p>
 
-                <a href="../index.html" class="fs-footer-logo">
-                    KindLink<span>.</span>
-                </a>
-
-                <p>
-                    Connecting people and organizations
-                    through simple acts of kindness.
-                </p>
-
-            </div>
-
-
-            <div class="fs-footer-column">
-
-                <h4>Explore</h4>
-
-                <a href="../index.html">Home</a>
-                <a href="#participate">Food Share</a>
-                <a href="../index.html#services">Our Services</a>
-
-            </div>
-
-
-            <div class="fs-footer-column">
-
-                <h4>Get Started</h4>
-
-                <a href="login.html">Login</a>
-                <a href="register.html">Register</a>
-                <a href="#how-it-works">How It Works</a>
-
-            </div>
-
-
-            <div class="fs-footer-column">
-
-                <h4>Our Values</h4>
-
-                <a href="#food-safety">Food Safety</a>
-                <a href="#our-impact">Our Purpose</a>
-
-            </div>
-
-        </div>
-
-
-        <div class="fs-footer-bottom">
-            <span>© 2026 KindLink. All rights reserved.</span>
-            <span>Made with <strong>♥</strong> for a kinder community.</span>
-        </div>
+        <span>Made with kindness © 2026 KindLink</span>
 
     </footer>
+
+    <script src="../js/food-share.js"></script>
 
 </body>
 </html>
