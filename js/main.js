@@ -1,72 +1,182 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // NAVBAR SCROLL EFFECT
+    /* =================================
+       NAVBAR SCROLL EFFECT
+    ================================= */
 
     const navbar = document.getElementById("navbar");
 
-    window.addEventListener("scroll", () => {
+    function updateNavbar() {
+        if (navbar) {
+            navbar.classList.toggle(
+                "scrolled",
+                window.scrollY > 40
+            );
+        }
+    }
 
-        navbar.classList.toggle(
-            "scrolled",
-            window.scrollY > 40
-        );
+    window.addEventListener("scroll", updateNavbar);
+    updateNavbar();
+
+
+    /* =================================
+       CINEMATIC HERO SLIDESHOW
+    ================================= */
+
+    const slides = document.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".hero-dot");
+    const counter = document.getElementById("currentSlide");
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let currentIndex = 0;
+    let slideTimer = null;
+
+    function showSlide(index) {
+
+        if (!slides.length) return;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === index);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+        });
+
+        currentIndex = index;
+
+        if (counter) {
+            counter.textContent = String(index + 1).padStart(2, "0");
+        }
+
+    }
+
+
+    function nextSlide() {
+
+        const nextIndex = (currentIndex + 1) % slides.length;
+
+        showSlide(nextIndex);
+
+    }
+
+
+    function startSlideshow() {
+
+        clearInterval(slideTimer);
+
+        if (!reducedMotion && slides.length > 1) {
+            slideTimer = setInterval(nextSlide, 7000);
+        }
+
+    }
+
+
+    dots.forEach((dot, index) => {
+
+        dot.addEventListener("click", () => {
+
+            showSlide(index);
+            startSlideshow();
+
+        });
 
     });
 
 
-    // SCROLL REVEAL ANIMATION
+    if (slides.length) {
+        showSlide(0);
+        startSlideshow();
+    }
+
+
+    /* Pause slideshow when browser tab is hidden */
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (document.hidden) {
+
+            clearInterval(slideTimer);
+
+        } else {
+
+            startSlideshow();
+
+        }
+
+    });
+
+
+    /* =================================
+       SCROLL REVEAL ANIMATION
+    ================================= */
 
     const revealTargets = document.querySelectorAll(
-        ".intro-heading, .intro-side, .feature-image, .feature-content, .closing-content"
+        ".feature-image, .feature-content"
     );
 
     revealTargets.forEach(element => {
         element.classList.add("reveal");
     });
 
-    const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
 
-            entries.forEach(entry => {
+    if ("IntersectionObserver" in window) {
 
-                if (entry.isIntersecting) {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
 
-                    entry.target.classList.add("visible");
+                entries.forEach(entry => {
 
-                    observer.unobserve(entry.target);
+                    if (entry.isIntersecting) {
 
-                }
+                        entry.target.classList.add("visible");
 
-            });
+                        observer.unobserve(entry.target);
 
-        },
-        {
-            threshold: 0.15
-        }
-    );
+                    }
 
-    revealTargets.forEach(element => {
-        revealObserver.observe(element);
-    });
+                });
+
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+        revealTargets.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+    } else {
+
+        revealTargets.forEach(element => {
+            element.classList.add("visible");
+        });
+
+    }
 
 
-    // SMOOTH ANCHOR NAVIGATION
+    /* =================================
+       SMOOTH SECTION NAVIGATION
+    ================================= */
 
     document.querySelectorAll('a[href^="#"]').forEach(link => {
 
         link.addEventListener("click", event => {
 
-            const target = document.querySelector(
-                link.getAttribute("href")
-            );
+            const targetId = link.getAttribute("href");
+            const target = document.querySelector(targetId);
 
             if (target) {
 
                 event.preventDefault();
 
                 target.scrollIntoView({
-                    behavior: "smooth",
+                    behavior: reducedMotion ? "auto" : "smooth",
                     block: "start"
                 });
 
@@ -77,28 +187,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // SUBTLE HERO PARALLAX
+    /* =================================
+       SUBTLE HERO PARALLAX
+    ================================= */
 
     const hero = document.querySelector(".hero");
-    const heroImage = document.querySelector(".hero-background img");
+    const heroImage = document.querySelector(
+        ".hero-slide.active img"
+    );
 
-    if (hero && heroImage && window.matchMedia("(hover: hover)").matches) {
+    if (
+        hero &&
+        !reducedMotion &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
 
         hero.addEventListener("mousemove", event => {
+
+            const activeImage = document.querySelector(
+                ".hero-slide.active img"
+            );
+
+            if (!activeImage) return;
 
             const rect = hero.getBoundingClientRect();
 
             const x = (event.clientX - rect.left) / rect.width - 0.5;
             const y = (event.clientY - rect.top) / rect.height - 0.5;
 
-            heroImage.style.transform =
-                `scale(1.08) translate(${x * -12}px, ${y * -12}px)`;
+            activeImage.style.translate =
+                `${x * -10}px ${y * -10}px`;
 
         });
 
         hero.addEventListener("mouseleave", () => {
 
-            heroImage.style.transform = "";
+            slides.forEach(slide => {
+
+                const image = slide.querySelector("img");
+
+                if (image) {
+                    image.style.translate = "";
+                }
+
+            });
 
         });
 
