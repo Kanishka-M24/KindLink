@@ -94,3 +94,68 @@ document.addEventListener("DOMContentLoaded", () => {
 .navbar.scrolled {
     box-shadow: 0 5px 25px rgba(22, 76, 59, 0.08);
 }
+
+/* ==========================================
+   KINDLINK - MAIN PAGE INTERACTIONS
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // SCROLL REVEAL ELEMENTS
+
+    const revealElements = [
+        {
+            selector: ".section-heading",
+            className: "reveal"
+        },
+        {
+            selector: ".service-card:first-child",
+            className: "reveal-left"
+        },
+        {
+            selector: ".service-card:last-child",
+            className: "reveal-right"
+        },
+        {
+            selector: ".about-content",
+            className: "reveal-scale"
+        },
+        {
+            selector: ".footer",
+            className: "reveal"
+        }
+    ];
+
+    revealElements.forEach(item => {
+        document.querySelectorAll(item.selector).forEach(element => {
+            element.classList.add(item.className);
+        });
+    });
+
+    // INTERSECTION OBSERVER
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15,
+        rootMargin: "0px 0px -40px 0px"
+    });
+
+    document.querySelectorAll(
+        ".reveal, .reveal-left, .reveal-right, .reveal-scale"
+    ).forEach(element => {
+        observer.observe(element);
+    });
+
+});
