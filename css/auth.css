@@ -57,13 +57,13 @@ button {
     justify-content: center;
     padding: 35px;
 
-    /* UPDATED BACKGROUND */
+    /* NEW PEACH BACKGROUND */
 
     background: linear-gradient(
         135deg,
-        #DCEAE2,
-        #F3E8DC,
-        #E8E3F0
+        #FBE4D5,
+        #FFF1E6,
+        #F5DCCB
     );
 }
 
@@ -527,11 +527,14 @@ button {
     .auth-shell {
         display: block;
         padding: 0;
+
+        /* SAME PEACH BACKGROUND ON MOBILE */
+
         background: linear-gradient(
             135deg,
-            #DCEAE2,
-            #F3E8DC,
-            #E8E3F0
+            #FBE4D5,
+            #FFF1E6,
+            #F5DCCB
         );
     }
 
