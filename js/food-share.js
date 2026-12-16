@@ -1,44 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =================================
-    // SCROLL REVEAL ANIMATION
-    // =================================
+    // SCROLL REVEAL
 
     const revealElements = document.querySelectorAll(".reveal");
 
     if ("IntersectionObserver" in window) {
-
         const observer = new IntersectionObserver((entries) => {
-
             entries.forEach(entry => {
-
                 if (entry.isIntersecting) {
                     entry.target.classList.add("visible");
                     observer.unobserve(entry.target);
                 }
-
             });
+        }, { threshold: 0.12 });
 
-        }, {
-            threshold: 0.12
-        });
-
-        revealElements.forEach(element => {
-            observer.observe(element);
-        });
-
+        revealElements.forEach(element => observer.observe(element));
     } else {
-
-        revealElements.forEach(element => {
-            element.classList.add("visible");
-        });
-
+        revealElements.forEach(element => element.classList.add("visible"));
     }
 
 
-    // =================================
     // FORM ELEMENTS
-    // =================================
 
     const donationForm = document.getElementById("donationForm");
     const formMessage = document.getElementById("formMessage");
@@ -50,24 +32,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const foodImagePreview = document.getElementById("foodImagePreview");
     const previewImage = document.getElementById("previewImage");
 
-    const MAX_IMAGE_SIZE = 1.5 * 1024 * 1024; // 1.5 MB
+    const MAX_IMAGE_SIZE = 1.5 * 1024 * 1024;
 
 
-    // =================================
-    // FOOD IMAGE PREVIEW
-    // =================================
+    // IMAGE PREVIEW
 
     foodImageInput.addEventListener("change", () => {
 
         const file = foodImageInput.files[0];
 
         if (!file) {
-
             foodImagePreview.hidden = true;
             previewImage.removeAttribute("src");
-
             return;
-
         }
 
         const allowedTypes = [
@@ -77,59 +54,35 @@ document.addEventListener("DOMContentLoaded", () => {
         ];
 
         if (!allowedTypes.includes(file.type)) {
-
-            showMessage(
-                "Please upload JPG, PNG or WEBP images only.",
-                "error"
-            );
-
+            showMessage("Please choose JPG, PNG or WEBP images only.", "error");
             foodImageInput.value = "";
             foodImagePreview.hidden = true;
-
             return;
-
         }
 
         if (file.size > MAX_IMAGE_SIZE) {
-
-            showMessage(
-                "Please choose an image smaller than 1.5 MB.",
-                "error"
-            );
-
+            showMessage("Please choose an image smaller than 1.5 MB.", "error");
             foodImageInput.value = "";
             foodImagePreview.hidden = true;
-
             return;
-
         }
 
         const reader = new FileReader();
 
         reader.onload = () => {
-
             previewImage.src = reader.result;
             foodImagePreview.hidden = false;
-
         };
 
         reader.onerror = () => {
-
-            showMessage(
-                "Could not read this image. Please try another.",
-                "error"
-            );
-
+            showMessage("Could not read this image. Please try another.", "error");
         };
 
         reader.readAsDataURL(file);
-
     });
 
 
-    // =================================
     // DATE VALIDATION
-    // =================================
 
     function updateDateLimits() {
 
@@ -140,17 +93,13 @@ document.addEventListener("DOMContentLoaded", () => {
         ).toISOString();
 
         preparedDate.max = localDateTime.slice(0, 10);
-
         expiryTime.min = localDateTime.slice(0, 16);
-
     }
 
     updateDateLimits();
 
 
-    // =================================
-    // FOOD DONATION FORM SUBMISSION
-    // =================================
+    // FORM SUBMISSION
 
     donationForm.addEventListener("submit", async (event) => {
 
@@ -159,14 +108,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedImage = foodImageInput.files[0];
 
         if (!selectedImage) {
-
-            showMessage(
-                "Please upload a food photo.",
-                "error"
-            );
-
+            showMessage("Please upload a food photo.", "error");
             return;
-
         }
 
         const allowedTypes = [
@@ -179,34 +122,20 @@ document.addEventListener("DOMContentLoaded", () => {
             !allowedTypes.includes(selectedImage.type) ||
             selectedImage.size > MAX_IMAGE_SIZE
         ) {
-
             showMessage(
                 "Please choose a valid JPG, PNG or WEBP image smaller than 1.5 MB.",
                 "error"
             );
-
             return;
-
         }
-
-
-        // CONVERT IMAGE INTO DATA URL
 
         let imageData;
 
         try {
-
             imageData = await readImageAsDataURL(selectedImage);
-
         } catch (error) {
-
-            showMessage(
-                "Could not read the selected photo. Please try again.",
-                "error"
-            );
-
+            showMessage("Could not read the selected photo. Please try again.", "error");
             return;
-
         }
 
 
@@ -216,44 +145,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
             id: Date.now(),
 
-            donorName: document
-                .getElementById("donorName")
-                .value.trim(),
+            donorName: document.getElementById("donorName").value.trim(),
 
-            foodName: document
-                .getElementById("foodName")
-                .value.trim(),
+            foodName: document.getElementById("foodName").value.trim(),
 
-            category: document
-                .getElementById("foodCategory")
-                .value,
+            category: document.getElementById("foodCategory").value,
 
-            quantity: document
-                .getElementById("quantity")
-                .value.trim(),
+            quantity: document.getElementById("quantity").value.trim(),
 
             preparedDate: preparedDate.value,
 
             expiryTime: expiryTime.value,
 
-            address: document
-                .getElementById("foodAddress")
-                .value.trim(),
+            address: document.getElementById("foodAddress").value.trim(),
 
-            description: document
-                .getElementById("foodDescription")
-                .value.trim(),
+            description: document.getElementById("foodDescription").value.trim(),
 
             image: imageData,
 
             createdAt: new Date().toISOString()
-
         };
 
 
-        // =================================
         // VALIDATE PREPARATION DATE
-        // =================================
 
         const now = new Date();
 
@@ -262,45 +176,26 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         if (prepared > now) {
-
-            showMessage(
-                "Preparation date cannot be in the future.",
-                "error"
-            );
-
+            showMessage("Preparation date cannot be in the future.", "error");
             return;
-
         }
 
 
-        // =================================
         // VALIDATE COLLECTION DEADLINE
-        // =================================
 
-        const collectionDeadline = new Date(
-            donation.expiryTime
-        );
+        const collectionDeadline = new Date(donation.expiryTime);
 
         if (collectionDeadline <= now) {
-
-            showMessage(
-                "Please choose a future collection deadline.",
-                "error"
-            );
-
+            showMessage("Please choose a future collection deadline.", "error");
             return;
-
         }
 
 
-        // =================================
         // GET EXISTING DONATIONS
-        // =================================
 
         let donations = [];
 
         try {
-
             donations = JSON.parse(
                 localStorage.getItem("kindlinkDonations") || "[]"
             );
@@ -310,15 +205,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } catch (error) {
-
             donations = [];
-
         }
 
 
-        // =================================
         // SAVE DONATION
-        // =================================
 
         donations.unshift(donation);
 
@@ -337,13 +228,10 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             return;
-
         }
 
 
-        // =================================
-        // DISPLAY NEW DONATION CARD
-        // =================================
+        // DISPLAY NEW DONATION
 
         addDonationCard(donation);
 
@@ -358,7 +246,6 @@ document.addEventListener("DOMContentLoaded", () => {
         donationForm.reset();
 
         foodImagePreview.hidden = true;
-
         previewImage.removeAttribute("src");
 
         updateDateLimits();
@@ -366,9 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // =================================
     // READ UPLOADED IMAGE
-    // =================================
 
     function readImageAsDataURL(file) {
 
@@ -377,40 +262,25 @@ document.addEventListener("DOMContentLoaded", () => {
             const reader = new FileReader();
 
             reader.onload = () => resolve(reader.result);
-
             reader.onerror = () => reject(reader.error);
 
             reader.readAsDataURL(file);
-
         });
-
     }
 
 
-    // =================================
     // MESSAGE FUNCTION
-    // =================================
 
     function showMessage(message, type) {
 
         formMessage.textContent = message;
 
-        if (type === "success") {
-
-            formMessage.style.color = "#58714e";
-
-        } else {
-
-            formMessage.style.color = "#a34b3c";
-
-        }
-
+        formMessage.style.color =
+            type === "success" ? "#58714e" : "#a34b3c";
     }
 
 
-    // =================================
     // CREATE DONATION CARD
-    // =================================
 
     function addDonationCard(donation) {
 
@@ -419,25 +289,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const card = document.createElement("article");
 
         card.className = "food-card visible";
-
         card.dataset.category = donation.category;
 
 
-        // =================================
         // IMAGE AREA
-        // =================================
 
         const image = document.createElement("div");
-
         image.className = "food-card-image";
-
 
         if (donation.image) {
 
             const foodPhoto = document.createElement("img");
 
             foodPhoto.src = donation.image;
-
             foodPhoto.alt = donation.foodName
                 ? `${donation.foodName} photo`
                 : "Donated food";
@@ -457,9 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
 
             placeholder.textContent = "🥗";
-
             image.appendChild(placeholder);
-
         }
 
 
@@ -468,38 +330,23 @@ document.addEventListener("DOMContentLoaded", () => {
         const category = document.createElement("span");
 
         category.className = "category-label";
-
         category.textContent = donation.category;
 
         image.appendChild(category);
 
 
-        // =================================
         // CARD CONTENT
-        // =================================
 
         const content = document.createElement("div");
-
         content.className = "food-card-content";
-
-
-        // DONATION LABEL
 
         const label = document.createElement("span");
 
         label.className = "food-location";
-
         label.textContent = "NEW COMMUNITY DONATION";
 
-
-        // FOOD NAME
-
         const title = document.createElement("h3");
-
         title.textContent = donation.foodName;
-
-
-        // DESCRIPTION
 
         const description = document.createElement("p");
 
@@ -540,8 +387,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
-        // ADD CONTENT TO CARD
-
         content.append(
             label,
             title,
@@ -552,49 +397,34 @@ document.addEventListener("DOMContentLoaded", () => {
             donorRow
         );
 
-
-        // ADD IMAGE AND CONTENT TO CARD
-
         card.append(image, content);
 
         foodGrid.prepend(card);
 
         applyFilters();
-
     }
 
 
-    // =================================
     // CREATE DETAIL ROW
-    // =================================
 
     function createDetailRow(labelText, valueText) {
 
         const row = document.createElement("div");
-
         row.className = "food-details";
 
-
         const label = document.createElement("span");
-
         label.textContent = labelText;
 
-
         const value = document.createElement("strong");
-
         value.textContent = valueText;
-
 
         row.append(label, value);
 
         return row;
-
     }
 
 
-    // =================================
     // LOAD SAVED DONATIONS
-    // =================================
 
     try {
 
@@ -614,34 +444,26 @@ document.addEventListener("DOMContentLoaded", () => {
                     donation.expiryTime &&
                     new Date(donation.expiryTime) > new Date()
                 ) {
-
                     addDonationCard(donation);
-
                 }
 
             });
-
         }
 
     } catch (error) {
 
-        console.warn(
-            "Could not load saved KindLink donations."
-        );
+        console.warn("Could not load saved KindLink donations.");
 
     }
 
 
-    // =================================
     // CATEGORY FILTERS
-    // =================================
 
     const filterButtons = document.querySelectorAll(".filter-btn");
 
     const searchInput = document.getElementById("searchFood");
 
     let selectedCategory = "All";
-
 
     filterButtons.forEach(button => {
 
@@ -656,26 +478,18 @@ document.addEventListener("DOMContentLoaded", () => {
             selectedCategory = button.dataset.filter;
 
             applyFilters();
-
         });
-
     });
 
 
-    // =================================
     // SEARCH
-    // =================================
 
     searchInput.addEventListener("input", () => {
-
         applyFilters();
-
     });
 
 
-    // =================================
     // APPLY FILTERS AND SEARCH
-    // =================================
 
     function applyFilters() {
 
@@ -685,45 +499,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let visibleCount = 0;
 
-
         cards.forEach(card => {
 
             const category = card.dataset.category;
 
             const text = card.textContent.toLowerCase();
 
-
             const matchesCategory =
                 selectedCategory === "All" ||
                 category === selectedCategory;
 
-
             const matchesSearch =
                 text.includes(searchTerm);
-
 
             const shouldShow =
                 matchesCategory && matchesSearch;
 
-
             card.style.display = shouldShow ? "" : "none";
 
-
             if (shouldShow) {
-
                 visibleCount++;
-
             }
-
         });
 
 
-        // =================================
         // EMPTY SEARCH MESSAGE
-        // =================================
 
         let emptyMessage = document.querySelector(".empty-message");
-
 
         if (visibleCount === 0) {
 
@@ -736,18 +538,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 emptyMessage.textContent =
                     "No donations found. Try another search or category.";
 
-                document
-                    .getElementById("foodGrid")
-                    .appendChild(emptyMessage);
-
+                document.getElementById("foodGrid").appendChild(emptyMessage);
             }
 
         } else if (emptyMessage) {
 
             emptyMessage.remove();
-
         }
-
     }
 
 });
