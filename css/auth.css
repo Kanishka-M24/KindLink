@@ -35,17 +35,30 @@ button {
     cursor: pointer;
 }
 
+/* ==========================================
+   MAIN BACKGROUND
+========================================== */
+
 .auth-shell {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 35px;
+
     background:
-        radial-gradient(circle at 10% 10%, rgba(233,155,101,.10), transparent 30%),
-        radial-gradient(circle at 90% 90%, rgba(22,76,59,.08), transparent 30%),
-        var(--cream);
+        linear-gradient(
+            135deg,
+            rgba(16, 56, 45, 0.76),
+            rgba(22, 76, 59, 0.58)
+        ),
+        url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1600")
+        center/cover no-repeat fixed;
 }
+
+/* ==========================================
+   AUTHENTICATION CARD
+========================================== */
 
 .auth-card {
     width: min(1100px, 100%);
@@ -55,10 +68,12 @@ button {
     overflow: hidden;
     border-radius: 20px;
     background: white;
-    box-shadow: 0 25px 80px rgba(16,56,45,.13);
+    box-shadow: 0 25px 80px rgba(0,0,0,.22);
 }
 
-/* FORM PANELS */
+/* ==========================================
+   FORM PANELS
+========================================== */
 
 .form-panel {
     position: absolute;
@@ -66,9 +81,19 @@ button {
     width: 50%;
     height: 100%;
     overflow-y: auto;
-    background: var(--cream);
-    transition: transform .85s cubic-bezier(.77,0,.18,1),
-                opacity .65s ease;
+
+    /* DIFFERENT BACKGROUND FOR BOTH FORMS */
+    background:
+        linear-gradient(
+            rgba(250, 249, 244, 0.91),
+            rgba(250, 249, 244, 0.96)
+        ),
+        url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1200")
+        center/cover no-repeat;
+
+    transition:
+        transform .85s cubic-bezier(.77,0,.18,1),
+        opacity .65s ease;
 }
 
 .login-panel {
@@ -97,7 +122,13 @@ button {
     pointer-events: auto;
 }
 
+/* ==========================================
+   FORM CONTENT
+========================================== */
+
 .form-content {
+    position: relative;
+    z-index: 1;
     width: min(390px, 82%);
     margin: 0 auto;
     padding: 65px 0 35px;
@@ -150,7 +181,9 @@ button {
     margin: 12px 0 28px;
 }
 
-/* INPUTS */
+/* ==========================================
+   INPUT FIELDS
+========================================== */
 
 .form-group {
     margin-bottom: 17px;
@@ -173,7 +206,7 @@ button {
     padding: 0 14px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: white;
+    background: rgba(255,255,255,.96);
     color: var(--text);
     outline: none;
     font-size: 12px;
@@ -202,6 +235,10 @@ button {
     cursor: pointer;
 }
 
+/* ==========================================
+   PASSWORD
+========================================== */
+
 .password-wrapper {
     position: relative;
 }
@@ -222,6 +259,10 @@ button {
     font-weight: 800;
 }
 
+/* ==========================================
+   REMEMBER ME
+========================================== */
+
 .remember-row {
     margin: 18px 0 22px;
 }
@@ -239,7 +280,9 @@ button {
     accent-color: var(--green);
 }
 
-/* BUTTON */
+/* ==========================================
+   BUTTON
+========================================== */
 
 .auth-button {
     width: 100%;
@@ -250,10 +293,12 @@ button {
     color: white;
     font-size: 12px;
     font-weight: 800;
+
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 12px;
+
     transition: .3s;
 }
 
@@ -272,6 +317,10 @@ button {
     transform: translateX(5px);
 }
 
+/* ==========================================
+   FORM MESSAGE
+========================================== */
+
 .form-message {
     min-height: 18px;
     margin-top: 12px;
@@ -287,11 +336,9 @@ button {
     color: #C44B4B;
 }
 
-.mobile-switch {
-    display: none;
-}
-
-/* SLIDING WELCOME PANEL */
+/* ==========================================
+   SLIDING WELCOME PANEL
+========================================== */
 
 .welcome-panel {
     position: absolute;
@@ -301,7 +348,9 @@ button {
     width: 50%;
     height: 100%;
     overflow: hidden;
+
     background: var(--green);
+
     transition: transform .85s cubic-bezier(.77,0,.18,1);
 }
 
@@ -309,9 +358,12 @@ button {
     transform: translateX(-100%);
 }
 
+/* ORIGINAL KINDLINK BACKGROUND */
+
 .welcome-background {
     position: absolute;
     inset: 0;
+
     background:
         linear-gradient(
             180deg,
@@ -320,19 +372,29 @@ button {
         ),
         url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1200")
         center/cover no-repeat;
+
     transform: scale(1.02);
 }
+
+/* ==========================================
+   WELCOME CONTENT
+========================================== */
 
 .welcome-content {
     position: absolute;
     inset: 0;
     z-index: 2;
     padding: 45px 9%;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
     color: white;
-    transition: opacity .35s ease, transform .5s ease;
+
+    transition:
+        opacity .35s ease,
+        transform .5s ease;
 }
 
 .welcome-register {
@@ -396,6 +458,10 @@ button {
     line-height: 1.9;
 }
 
+/* ==========================================
+   OUTLINE BUTTON
+========================================== */
+
 .outline-button {
     margin-top: 30px;
     padding: 14px 22px;
@@ -424,9 +490,20 @@ button {
     letter-spacing: .3px;
 }
 
-/* TABLET */
+/* ==========================================
+   MOBILE SWITCH
+========================================== */
+
+.mobile-switch {
+    display: none;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
 
 @media (max-width: 850px) {
+
     .auth-shell {
         padding: 20px;
     }
@@ -449,13 +526,22 @@ button {
     }
 }
 
-/* MOBILE */
+/* ==========================================
+   MOBILE
+========================================== */
 
 @media (max-width: 650px) {
+
     .auth-shell {
         display: block;
         padding: 0;
-        background: var(--cream);
+        background:
+            linear-gradient(
+                rgba(16,56,45,.35),
+                rgba(16,56,45,.35)
+            ),
+            url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1000")
+            center/cover fixed;
     }
 
     .auth-card {
@@ -541,7 +627,10 @@ button {
     }
 }
 
+/* SMALL MOBILE */
+
 @media (max-width: 380px) {
+
     .form-content h1 {
         font-size: 32px;
     }
