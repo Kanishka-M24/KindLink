@@ -31,10 +31,7 @@ a {
     text-decoration: none;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font: inherit;
 }
 
@@ -76,11 +73,23 @@ textarea {
 .food-navbar nav a {
     font-size: 13px;
     color: rgba(255,255,255,.86);
+    position: relative;
     transition: .3s;
 }
 
-.food-navbar nav a:hover {
-    color: var(--rose);
+.food-navbar nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -7px;
+    background: #e6b69c;
+    transition: width .35s ease;
+}
+
+.food-navbar nav a:hover::after {
+    width: 100%;
 }
 
 .nav-button {
@@ -117,12 +126,13 @@ textarea {
     background-image: url("../images/food-hero.jpeg");
     background-size: cover;
     background-position: center;
-    animation: heroZoom 18s ease-in-out infinite alternate;
+    animation: heroZoom 20s ease-in-out infinite alternate;
+    will-change: transform;
 }
 
 @keyframes heroZoom {
-    from { transform: scale(1); }
-    to { transform: scale(1.13); }
+    0% { transform: scale(1); }
+    100% { transform: scale(1.16); }
 }
 
 .hero-overlay {
@@ -140,12 +150,18 @@ textarea {
     position: relative;
     z-index: 2;
     max-width: 690px;
-    animation: contentEnter 1s ease both;
+    animation: heroEnter 1.2s ease-out both;
 }
 
-@keyframes contentEnter {
-    from { opacity: 0; transform: translateY(35px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .eyebrow {
@@ -189,8 +205,7 @@ textarea {
     flex-wrap: wrap;
 }
 
-.primary-button,
-.secondary-button {
+.primary-button, .secondary-button {
     padding: 15px 23px;
     border-radius: 30px;
     font-size: 12px;
@@ -210,6 +225,7 @@ textarea {
 .primary-button:hover {
     background: #d09275;
     transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(185,120,94,.25);
 }
 
 .secondary-button {
@@ -220,6 +236,7 @@ textarea {
 .secondary-button:hover {
     background: white;
     color: var(--dark);
+    transform: translateY(-4px);
 }
 
 .hero-note {
@@ -240,6 +257,38 @@ textarea {
     background: #d6a88c;
     border-radius: 50%;
     box-shadow: 0 0 12px #d6a88c;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(214,168,140,.6); }
+    50% { box-shadow: 0 0 0 9px rgba(214,168,140,0); }
+}
+
+.hero-scroll {
+    position: absolute;
+    bottom: 42px;
+    left: 10%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.75);
+}
+
+.scroll-line {
+    width: 45px;
+    height: 1px;
+    background: #e6b69c;
+    animation: scrollLine 2s ease-in-out infinite;
+    transform-origin: left;
+}
+
+@keyframes scrollLine {
+    0%, 100% { transform: scaleX(.3); }
+    50% { transform: scaleX(1); }
 }
 
 /* INTRO STRIP */
@@ -277,7 +326,51 @@ textarea {
     background: #d4cabe;
 }
 
-/* DONATION SECTION */
+/* ROLLING STRIP */
+
+.rolling-strip {
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--dark);
+    color: var(--ivory);
+    padding: 19px 0;
+}
+
+.rolling-track {
+    display: flex;
+    width: max-content;
+    animation: rollingText 28s linear infinite;
+}
+
+.rolling-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 35px;
+    padding-right: 35px;
+}
+
+.rolling-group span {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.rolling-group .rolling-star {
+    color: var(--rose);
+    font-size: 23px;
+}
+
+@keyframes rollingText {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.rolling-strip:hover .rolling-track {
+    animation-play-state: paused;
+}
+
+/* SECTION HEADINGS */
 
 .donate-section {
     padding: 110px 9%;
@@ -309,6 +402,8 @@ textarea {
     font-size: 14px;
 }
 
+/* DONATION LAYOUT */
+
 .donation-layout {
     display: grid;
     grid-template-columns: .85fr 1.15fr;
@@ -330,11 +425,11 @@ textarea {
     height: 100%;
     position: absolute;
     object-fit: cover;
-    transition: transform .8s ease;
+    transition: transform .9s cubic-bezier(.2,.8,.2,1);
 }
 
 .donation-image:hover img {
-    transform: scale(1.06);
+    transform: scale(1.12);
 }
 
 .image-caption {
@@ -344,6 +439,7 @@ textarea {
     padding: 35px 27px;
     color: white;
     background: linear-gradient(transparent, rgba(0,0,0,.8));
+    z-index: 1;
 }
 
 .image-caption span {
@@ -358,6 +454,27 @@ textarea {
     margin-top: 9px;
 }
 
+.image-floating-icon {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255,250,242,.9);
+    color: var(--terracotta);
+    font-size: 25px;
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-13px) rotate(12deg); }
+}
+
 /* FORM */
 
 .donation-form {
@@ -365,6 +482,12 @@ textarea {
     background: #f5f0e7;
     border: 1px solid #ebe2d5;
     border-radius: 5px;
+    transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.donation-form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(68,60,50,.08);
 }
 
 .form-top {
@@ -383,6 +506,11 @@ textarea {
 .form-icon {
     font-size: 28px;
     color: var(--terracotta);
+    animation: slowSpin 12s linear infinite;
+}
+
+@keyframes slowSpin {
+    to { transform: rotate(360deg); }
 }
 
 .donation-form h3 {
@@ -445,6 +573,40 @@ textarea {
     grid-column: 1 / -1;
 }
 
+.food-image-preview {
+    margin-top: 12px;
+    width: 100%;
+    max-width: 320px;
+    height: 190px;
+    overflow: hidden;
+    border: 1px solid #ded5c8;
+    border-radius: 4px;
+    background: #eee8dc;
+    animation: previewEnter .4s ease both;
+}
+
+.food-image-preview[hidden] {
+    display: none;
+}
+
+.food-image-preview img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+@keyframes previewEnter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.upload-help {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
 .safety-note {
     display: flex;
     gap: 10px;
@@ -478,47 +640,21 @@ textarea {
 
 .submit-button:hover {
     background: #98634e;
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(185,120,94,.25);
+}
+
+.submit-button:active {
+    transform: scale(.98);
 }
 
 .form-message {
     margin-top: 15px;
     font-size: 12px;
     line-height: 1.6;
-    color: #58714e;
 }
 
-/* FOOD PHOTO PREVIEW */
-
-.food-image-preview {
-    margin-top: 12px;
-    width: 100%;
-    max-width: 320px;
-    height: 190px;
-    overflow: hidden;
-    border: 1px solid #ded5c8;
-    border-radius: 4px;
-    background: #eee8dc;
-}
-
-.food-image-preview[hidden] {
-    display: none;
-}
-
-.food-image-preview img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-}
-
-.upload-help {
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.5;
-}
-
-/* EXPLORE DONATIONS */
+/* EXPLORE SECTION */
 
 .explore-section {
     padding: 100px 9%;
@@ -574,6 +710,7 @@ textarea {
     background: var(--dark);
     color: white;
     border-color: var(--dark);
+    transform: translateY(-2px);
 }
 
 #searchFood {
@@ -596,18 +733,35 @@ textarea {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
+    perspective: 1000px;
 }
 
 .food-card {
     background: var(--ivory);
     overflow: hidden;
     border: 1px solid #e9e0d4;
-    transition: transform .4s, box-shadow .4s;
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease,
+        opacity .5s ease;
+    transform-style: preserve-3d;
 }
 
 .food-card:hover {
-    transform: translateY(-9px);
-    box-shadow: 0 18px 40px rgba(68,60,50,.1);
+    transform: translateY(-12px) rotateX(2deg);
+    box-shadow: 0 25px 45px rgba(68,60,50,.15);
+}
+
+.food-card:nth-child(3n + 1) {
+    transition-delay: .05s;
+}
+
+.food-card:nth-child(3n + 2) {
+    transition-delay: .12s;
+}
+
+.food-card:nth-child(3n) {
+    transition-delay: .19s;
 }
 
 .food-card-image {
@@ -620,11 +774,11 @@ textarea {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform .7s;
+    transition: transform .8s cubic-bezier(.2,.8,.2,1);
 }
 
 .food-card:hover .food-card-image img {
-    transform: scale(1.09);
+    transform: scale(1.12);
 }
 
 .category-label {
@@ -669,6 +823,7 @@ textarea {
     border-top: 1px solid #e9e0d4;
     padding: 13px 0;
     font-size: 10px;
+    gap: 10px;
 }
 
 .food-details:first-of-type {
@@ -682,6 +837,7 @@ textarea {
 .food-details strong {
     font-weight: 600;
     text-align: right;
+    overflow-wrap: anywhere;
 }
 
 .empty-message {
@@ -697,6 +853,21 @@ textarea {
     font-size: 10px;
     color: var(--muted);
     line-height: 1.7;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity .9s ease,
+        transform .9s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* FOOTER */
@@ -722,19 +893,6 @@ textarea {
 .food-footer > span {
     font-size: 10px;
     color: rgba(255,255,255,.6);
-}
-
-/* SCROLL REVEAL */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 /* RESPONSIVE */
@@ -790,6 +948,10 @@ textarea {
         left: 7%;
         right: auto;
         bottom: 30px;
+    }
+
+    .hero-scroll {
+        display: none;
     }
 
     .intro-strip {
@@ -853,7 +1015,7 @@ textarea {
     }
 }
 
-/* ACCESSIBILITY */
+/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -861,6 +1023,7 @@ textarea {
     *::after {
         scroll-behavior: auto !important;
         animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
     }
 
