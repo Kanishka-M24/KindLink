@@ -1,261 +1,182 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-    // =====================================
-    // LOGIN FUNCTIONALITY
-    // =====================================
+    const authCard = document.querySelector(".auth-card");
+
+    const showRegister = document.getElementById("showRegister");
+    const showLogin = document.getElementById("showLogin");
 
     const loginForm = document.getElementById("loginForm");
-
-    if (loginForm) {
-
-        const password = document.getElementById("password");
-        const togglePassword = document.getElementById("togglePassword");
-
-        // Show / Hide Password
-        if (togglePassword && password) {
-
-            togglePassword.addEventListener("click", function () {
-
-                if (password.type === "password") {
-                    password.type = "text";
-                    togglePassword.textContent = "Hide";
-                } else {
-                    password.type = "password";
-                    togglePassword.textContent = "Show";
-                }
-
-            });
-
-        }
-
-        // Login Form Validation
-        loginForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            const role = document.getElementById("userRole").value;
-            const email = document.getElementById("email").value.trim();
-            const loginPassword = password.value;
-
-            if (!role || !email || !loginPassword) {
-                alert("Please fill in all the required fields.");
-                return;
-            }
-
-            alert(
-                "Login form validated successfully!\n\n" +
-                "Backend authentication will be connected later."
-            );
-
-        });
-
-    }
-
-
-    // =====================================
-    // REGISTRATION FUNCTIONALITY
-    // =====================================
-
     const registerForm = document.getElementById("registerForm");
 
-    if (registerForm) {
+    const registerRole = document.getElementById("registerRole");
 
-        const roleSelect = document.getElementById("registerRole");
+    const individualFields = document.getElementById("individualFields");
+    const organizationFields = document.getElementById("organizationFields");
+    const volunteerFields = document.getElementById("volunteerFields");
 
-        const individualFields =
-            document.getElementById("individualFields");
+    // ------------------------------------------
+    // SLIDING PANEL
+    // ------------------------------------------
 
-        const organizationFields =
-            document.getElementById("organizationFields");
+    function openRegister() {
+        authCard.classList.add("show-register");
+        history.replaceState(null, "", "login.html?mode=register");
+    }
 
-        const volunteerFields =
-            document.getElementById("volunteerFields");
+    function openLogin() {
+        authCard.classList.remove("show-register");
+        history.replaceState(null, "", "login.html");
+    }
 
-        const fullName = document.getElementById("fullName");
-        const phone = document.getElementById("phone");
-        const address = document.getElementById("address");
+    showRegister.addEventListener("click", openRegister);
+    showLogin.addEventListener("click", openLogin);
 
-        const organizationName =
-            document.getElementById("organizationName");
+    // Open registration directly when URL has ?mode=register
+    const params = new URLSearchParams(window.location.search);
 
-        const organizationPhone =
-            document.getElementById("organizationPhone");
+    if (params.get("mode") === "register") {
+        authCard.classList.add("show-register");
+    }
 
-        const organizationAddress =
-            document.getElementById("organizationAddress");
+    // ------------------------------------------
+    // ROLE-BASED REGISTRATION FIELDS
+    // ------------------------------------------
 
-        const registrationNumber =
-            document.getElementById("registrationNumber");
+    function updateRoleFields() {
 
-        const organizationDescription =
-            document.getElementById("organizationDescription");
+        const role = registerRole.value;
 
-        const volunteerSkills =
-            document.getElementById("volunteerSkills");
+        individualFields.hidden = true;
+        organizationFields.hidden = true;
+        volunteerFields.hidden = true;
 
-        const volunteerInterests =
-            document.getElementById("volunteerInterests");
-
-        const registerPassword =
-            document.getElementById("registerPassword");
-
-        const confirmPassword =
-            document.getElementById("confirmPassword");
-
-
-        // =====================================
-        // ROLE-BASED FIELD DISPLAY
-        // =====================================
-
-        function updateRegistrationFields() {
-
-            const selectedRole = roleSelect.value;
-
-            const isIndividual =
-                selectedRole === "donor" ||
-                selectedRole === "volunteer";
-
-            const isOrganization =
-                selectedRole === "ngo" ||
-                selectedRole === "organization";
-
-            const isVolunteer =
-                selectedRole === "volunteer";
-
-            // Display relevant sections
-            individualFields.hidden = !isIndividual;
-
-            organizationFields.hidden = !isOrganization;
-
-            volunteerFields.hidden = !isVolunteer;
-
-
-            // Reset required fields
-            fullName.required = false;
-            phone.required = false;
-            address.required = false;
-
-            organizationName.required = false;
-            organizationPhone.required = false;
-            organizationAddress.required = false;
-            registrationNumber.required = false;
-
-            volunteerSkills.required = false;
-            volunteerInterests.required = false;
-
-
-            // Food Donor and Volunteer
-            if (isIndividual) {
-
-                fullName.required = true;
-                phone.required = true;
-                address.required = true;
-
-            }
-
-
-            // NGO and Organization
-            if (isOrganization) {
-
-                organizationName.required = true;
-                organizationPhone.required = true;
-                organizationAddress.required = true;
-                registrationNumber.required = true;
-                organizationDescription.required = true;
-
-            }
-
-
-            // Volunteer
-            if (isVolunteer) {
-
-                volunteerSkills.required = true;
-                volunteerInterests.required = true;
-
-            }
-
+        if (role === "donor" || role === "ngo") {
+            individualFields.hidden = false;
         }
 
+        if (role === "volunteer") {
+            individualFields.hidden = false;
+            volunteerFields.hidden = false;
+        }
 
-        // Listen for role selection
-        roleSelect.addEventListener(
-            "change",
-            updateRegistrationFields
-        );
+        if (role === "organization") {
+            organizationFields.hidden = false;
+        }
 
+        // Only visible fields participate in required validation.
+        const roleSections = [
+            individualFields,
+            organizationFields,
+            volunteerFields
+        ];
 
-        // Initial state
-        updateRegistrationFields();
+        roleSections.forEach(section => {
+            section.querySelectorAll("input, select, textarea").forEach(field => {
+                field.required = false;
+            });
+        });
 
+        if (role === "donor" || role === "ngo" || role === "volunteer") {
+            document.getElementById("fullName").required = true;
+            document.getElementById("phone").required = true;
+            document.getElementById("address").required = true;
+        }
 
-        // =====================================
-        // REGISTRATION FORM SUBMISSION
-        // =====================================
+        if (role === "organization") {
+            document.getElementById("organizationName").required = true;
+            document.getElementById("organizationPhone").required = true;
+            document.getElementById("organizationAddress").required = true;
+            document.getElementById("registrationNumber").required = true;
+        }
 
-        registerForm.addEventListener("submit", function (event) {
+        if (role === "volunteer") {
+            document.getElementById("volunteerInterests").required = true;
+        }
+    }
 
-            event.preventDefault();
+    registerRole.addEventListener("change", updateRoleFields);
 
-            // Validate all required fields
-            if (!registerForm.checkValidity()) {
+    // ------------------------------------------
+    // PASSWORD VISIBILITY
+    // ------------------------------------------
 
-                registerForm.reportValidity();
+    document.querySelectorAll(".password-toggle").forEach(button => {
 
-                return;
+        button.addEventListener("click", () => {
 
-            }
+            const target = document.getElementById(button.dataset.target);
 
+            if (!target) return;
 
-            // Check password length
-            if (registerPassword.value.length < 8) {
+            const isPassword = target.type === "password";
 
-                alert("Password must contain at least 8 characters.");
-
-                registerPassword.focus();
-
-                return;
-
-            }
-
-
-            // Check password matching
-            if (registerPassword.value !== confirmPassword.value) {
-
-                alert("Passwords do not match. Please try again.");
-
-                confirmPassword.focus();
-
-                return;
-
-            }
-
-
-            // Check selected role
-            const selectedRole = roleSelect.value;
-
-            if (!selectedRole) {
-
-                alert("Please select your role.");
-
-                roleSelect.focus();
-
-                return;
-
-            }
-
-
-            // Registration validation successful
-            alert(
-                "Registration details validated successfully!\n\n" +
-                "Your selected role: " +
-                selectedRole.toUpperCase() +
-                "\n\nBackend registration and database connection " +
-                "will be implemented later."
-            );
+            target.type = isPassword ? "text" : "password";
+            button.textContent = isPassword ? "Hide" : "Show";
 
         });
 
-    }
+    });
+
+    // ------------------------------------------
+    // LOGIN FORM
+    // ------------------------------------------
+
+    loginForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        if (!loginForm.reportValidity()) return;
+
+        alert(
+            "Login form validated successfully!\n\n" +
+            "Backend authentication is not connected yet."
+        );
+
+    });
+
+    // ------------------------------------------
+    // REGISTRATION FORM
+    // ------------------------------------------
+
+    registerForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        if (!registerForm.reportValidity()) return;
+
+        const password = document.getElementById("registerPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        if (password.length < 8) {
+            alert("Password must contain at least 8 characters.");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match. Please check again.");
+            return;
+        }
+
+        alert(
+            "Registration form validated successfully!\n\n" +
+            "Backend registration is not connected yet."
+        );
+
+    });
+
+    // ------------------------------------------
+    // FORGOT PASSWORD
+    // ------------------------------------------
+
+    const forgotPassword = document.getElementById("forgotPassword");
+
+    forgotPassword.addEventListener("click", event => {
+        event.preventDefault();
+        alert("Password recovery will be available after backend integration.");
+    });
+
+    // Initialize role fields
+    updateRoleFields();
 
 });
