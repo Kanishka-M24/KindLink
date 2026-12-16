@@ -1,33 +1,31 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Loader
+    // Loading screen
     document.body.classList.add("loading");
 
-    window.addEventListener("load", () => {
-        const loader = document.getElementById("loader");
+    const loader = document.getElementById("loader");
 
+    window.addEventListener("load", () => {
         setTimeout(() => {
             loader.classList.add("hidden");
             document.body.classList.remove("loading");
-        }, 700);
+        }, 650);
     });
 
-    // Navbar scroll effect
+    // Navbar scroll
     const navbar = document.getElementById("navbar");
     const backToTop = document.getElementById("backToTop");
 
-    function handleScroll() {
-        const scrollPosition = window.scrollY;
-
-        navbar.classList.toggle("scrolled", scrollPosition > 40);
-        backToTop.classList.toggle("show", scrollPosition > 450);
+    function updateScroll() {
+        navbar.classList.toggle("scrolled", window.scrollY > 40);
+        backToTop.classList.toggle("show", window.scrollY > 400);
     }
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
+    window.addEventListener("scroll", updateScroll);
+    updateScroll();
 
-    // Mobile navigation
+    // Mobile menu
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
@@ -43,6 +41,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    document.addEventListener("click", event => {
+        if (!navbar.contains(event.target)) {
+            menuToggle.classList.remove("active");
+            navLinks.classList.remove("open");
+        }
+    });
+
     // Back to top
     backToTop.addEventListener("click", () => {
         window.scrollTo({
@@ -51,14 +56,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Scroll reveal animation
+    // Scroll reveal
     const revealElements = document.querySelectorAll(".reveal, .reveal-image");
 
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
+                obs.unobserve(entry.target);
             }
         });
     }, {
@@ -66,66 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     revealElements.forEach(element => {
-        revealObserver.observe(element);
-    });
-
-    // Active navigation link
-    const sections = document.querySelectorAll("main section[id]");
-    const homeLink = document.querySelector('.nav-links a[href="#home"]');
-    const navSectionLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-
-    const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                navSectionLinks.forEach(link => {
-                    link.classList.remove("active");
-                });
-
-                const activeLink = document.querySelector(
-                    `.nav-links a[href="#${entry.target.id}"]`
-                );
-
-                if (activeLink) {
-                    activeLink.classList.add("active");
-                }
-            }
-        });
-    }, {
-        threshold: 0.4
-    });
-
-    sections.forEach(section => {
-        sectionObserver.observe(section);
-    });
-
-    // Hero image gentle mouse movement on desktop
-    const heroVisual = document.querySelector(".hero-visual");
-    const heroImage = document.querySelector(".hero-image-frame");
-
-    if (heroVisual && heroImage && window.matchMedia("(pointer: fine)").matches) {
-        heroVisual.addEventListener("mousemove", event => {
-            const rect = heroVisual.getBoundingClientRect();
-
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-            heroImage.style.transform =
-                `translate(${x * 9}px, ${y * 9}px)`;
-        });
-
-        heroVisual.addEventListener("mouseleave", () => {
-            heroImage.style.transform = "";
-        });
-    }
-
-    // Close mobile navigation when clicking outside
-    document.addEventListener("click", event => {
-        const clickedInsideNavbar = navbar.contains(event.target);
-
-        if (!clickedInsideNavbar) {
-            menuToggle.classList.remove("active");
-            navLinks.classList.remove("open");
-        }
+        observer.observe(element);
     });
 
 });
