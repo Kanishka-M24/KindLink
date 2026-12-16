@@ -1,165 +1,110 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // SCROLL REVEAL
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                revealObserver.unobserve(entry.target);
+    const hero = document.querySelector(".hero");
+    const imageContainer = document.getElementById("heroImageContainer");
+    const particlesContainer = document.getElementById("particles");
+
+    // CREATE FLOATING PARTICLES
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!prefersReducedMotion) {
+        for (let i = 0; i < 35; i++) {
+            const particle = document.createElement("span");
+
+            particle.className = "particle";
+
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.animationDuration =
+                (7 + Math.random() * 10) + "s";
+
+            particle.style.animationDelay =
+                (Math.random() * 10) + "s";
+
+            particle.style.opacity = Math.random() * 0.7 + 0.2;
+
+            const size = 2 + Math.random() * 4;
+
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    // MOUSE PARALLAX EFFECT
+    if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+
+        hero.addEventListener("mousemove", (event) => {
+
+            const rect = hero.getBoundingClientRect();
+
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+            imageContainer.style.transform = `
+                rotateY(${x * 8}deg)
+                rotateX(${-y * 8}deg)
+                translateY(${y * -8}px)
+            `;
+
+        });
+
+        hero.addEventListener("mouseleave", () => {
+            imageContainer.style.transform =
+                "rotateY(0deg) rotateX(0deg) translateY(0)";
+        });
+    }
+
+    // SPARKLE ON MOUSE MOVEMENT
+    let lastSpark = 0;
+
+    hero.addEventListener("mousemove", (event) => {
+
+        if (prefersReducedMotion) return;
+
+        const now = Date.now();
+
+        if (now - lastSpark < 90) return;
+
+        lastSpark = now;
+
+        const sparkle = document.createElement("span");
+
+        sparkle.textContent = "✦";
+        sparkle.style.position = "absolute";
+        sparkle.style.left = event.pageX + "px";
+        sparkle.style.top = event.pageY + "px";
+        sparkle.style.color = "#ffad75";
+        sparkle.style.fontSize = "12px";
+        sparkle.style.pointerEvents = "none";
+        sparkle.style.zIndex = "20";
+        sparkle.style.textShadow = "0 0 12px #ffad75";
+        sparkle.style.animation = "sparkleDisappear .8s ease forwards";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 800);
+    });
+
+    // ADD SPARKLE ANIMATION
+    const style = document.createElement("style");
+
+    style.textContent = `
+        @keyframes sparkleDisappear {
+            0% {
+                opacity: 1;
+                transform: scale(.5) rotate(0deg);
             }
-        });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(element => {
-        revealObserver.observe(element);
-    });
-
-    // ANIMATED COUNTERS
-    const counters = document.querySelectorAll(".counter");
-
-    const counterObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-
-            const counter = entry.target;
-            const target = Number(counter.dataset.target);
-            const duration = 1500;
-            const start = performance.now();
-
-            function updateCounter(now) {
-                const progress = Math.min((now - start) / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                counter.textContent = Math.floor(target * eased).toLocaleString();
-
-                if (progress < 1) requestAnimationFrame(updateCounter);
+            100% {
+                opacity: 0;
+                transform: scale(2) rotate(100deg) translateY(-25px);
             }
-
-            requestAnimationFrame(updateCounter);
-            counterObserver.unobserve(counter);
-        });
-    }, { threshold: 0.5 });
-
-    counters.forEach(counter => counterObserver.observe(counter));
-
-    // FILTER AND SEARCH
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const searchInput = document.getElementById("searchInput");
-    const cards = document.querySelectorAll(".opportunity-card");
-    const noResults = document.getElementById("noResults");
-
-    let activeCategory = "all";
-
-    function filterCards() {
-        const search = searchInput.value.trim().toLowerCase();
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            const category = card.dataset.category;
-            const text = card.textContent.toLowerCase();
-            const categoryMatch = activeCategory === "all" || category === activeCategory;
-            const searchMatch = text.includes(search);
-            const show = categoryMatch && searchMatch;
-
-            card.style.display = show ? "" : "none";
-            if (show) visibleCount++;
-        });
-
-        noResults.style.display = visibleCount ? "none" : "block";
-    }
-
-    filterButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            filterButtons.forEach(btn => btn.classList.remove("active"));
-            button.classList.add("active");
-            activeCategory = button.dataset.category;
-            filterCards();
-        });
-    });
-
-    searchInput.addEventListener("input", filterCards);
-
-    // REGISTRATION MODAL
-    const modal = document.getElementById("registrationModal");
-    const closeModal = document.getElementById("closeModal");
-    const form = document.getElementById("volunteerForm");
-    const opportunityName = document.getElementById("opportunityName");
-    const selectedOpportunity = document.getElementById("selectedOpportunity");
-    const formMessage = document.getElementById("formMessage");
-
-    function openRegistration(title) {
-        form.reset();
-        formMessage.textContent = "";
-        opportunityName.value = title;
-        selectedOpportunity.textContent = "You're registering for: " + title;
-        modal.classList.add("show");
-        document.body.style.overflow = "hidden";
-        document.getElementById("volunteerName").focus();
-    }
-
-    function closeRegistration() {
-        modal.classList.remove("show");
-        document.body.style.overflow = "";
-    }
-
-    document.querySelectorAll(".register-btn").forEach(button => {
-        button.addEventListener("click", () => {
-            openRegistration(button.dataset.title);
-        });
-    });
-
-    closeModal.addEventListener("click", closeRegistration);
-
-    modal.addEventListener("click", event => {
-        if (event.target === modal) closeRegistration();
-    });
-
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && modal.classList.contains("show")) {
-            closeRegistration();
         }
-    });
+    `;
 
-    // SAVE REGISTRATIONS
-    form.addEventListener("submit", event => {
-        event.preventDefault();
-
-        if (!form.reportValidity()) return;
-
-        const registration = {
-            id: Date.now(),
-            opportunity: opportunityName.value,
-            name: document.getElementById("volunteerName").value.trim(),
-            email: document.getElementById("volunteerEmail").value.trim(),
-            phone: document.getElementById("volunteerPhone").value.trim(),
-            message: document.getElementById("volunteerMessage").value.trim(),
-            registeredAt: new Date().toISOString()
-        };
-
-        if (!registration.name || !registration.email || !registration.phone) {
-            formMessage.textContent = "Please complete all required fields.";
-            return;
-        }
-
-        try {
-            const saved = JSON.parse(localStorage.getItem("kindlinkVolunteerRegistrations") || "[]");
-
-            if (!Array.isArray(saved)) throw new Error("Invalid saved data");
-
-            saved.push(registration);
-            localStorage.setItem("kindlinkVolunteerRegistrations", JSON.stringify(saved));
-
-            formMessage.textContent = "Registration saved successfully! Thank you for volunteering. 💛";
-            formMessage.style.color = "#a9e6bd";
-
-            form.reset();
-
-            setTimeout(closeRegistration, 1800);
-
-        } catch (error) {
-            formMessage.textContent = "Unable to save your registration in this browser.";
-            formMessage.style.color = "#ff9d62";
-        }
-    });
+    document.head.appendChild(style);
 
 });
