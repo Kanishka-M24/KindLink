@@ -57,13 +57,13 @@ button {
     justify-content: center;
     padding: 35px;
 
-    /* NEW PEACH BACKGROUND */
+    /* RED FAMILY GRADIENT */
 
     background: linear-gradient(
         135deg,
-        #FBE4D5,
-        #FFF1E6,
-        #F5DCCB
+        #8B0000,
+        #C62828,
+        #EF4444
     );
 }
 
@@ -528,13 +528,11 @@ button {
         display: block;
         padding: 0;
 
-        /* SAME PEACH BACKGROUND ON MOBILE */
-
         background: linear-gradient(
             135deg,
-            #FBE4D5,
-            #FFF1E6,
-            #F5DCCB
+            #8B0000,
+            #C62828,
+            #EF4444
         );
     }
 
