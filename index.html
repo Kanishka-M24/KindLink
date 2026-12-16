@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>KindLink | Share Food. Share Kindness.</title>
+    <title>KindLink — Kindness in Motion</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,454 +17,218 @@
 
 <body>
 
-    <!-- LOADER -->
-    <div class="loader" id="loader">
-        <div class="loader-logo">kindlink<span>.</span></div>
-        <p>MAKING KINDNESS HAPPEN</p>
-    </div>
-
-    <!-- NAVBAR -->
+    <!-- NAVIGATION -->
     <header class="navbar" id="navbar">
 
         <a href="index.html" class="logo">
-            kind<span>link.</span>
+            kind<span>link</span><i>.</i>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-            <span></span>
-            <span></span>
-        </button>
-
-        <nav class="nav-links" id="navLinks">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">Our Story</a>
-            <a href="#services">What We Do</a>
-            <a href="#how">How It Works</a>
-            <a href="pages/contact.html">Contact</a>
-            <a href="pages/login.html" class="nav-button">Join KindLink ↗</a>
+        <nav class="nav-links">
+            <a href="#food">Food Donation</a>
+            <a href="#volunteer">Volunteering</a>
         </nav>
+
+        <a href="pages/login.html" class="nav-join">
+            Join Us <span>↗</span>
+        </a>
 
     </header>
 
+
     <main>
 
-        <!-- HERO VIDEO SECTION -->
+        <!-- HERO -->
         <section class="hero" id="home">
 
-            <video
-                class="hero-video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1800&q=85">
+            <div class="hero-background">
 
-                <source src="videos/kindlink-helping.mp4" type="video/mp4">
+                <img
+                    src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=2000&q=90"
+                    alt="People coming together to help their community">
 
-                Your browser does not support HTML video.
+            </div>
 
-            </video>
+            <div class="hero-shade"></div>
 
-            <div class="hero-overlay"></div>
+            <div class="hero-grain"></div>
+
 
             <div class="hero-content">
 
-                <div class="hero-tag reveal">
-                    <span class="tag-dot"></span>
-                    KINDNESS LOOKS GOOD ON EVERYONE
+                <div class="hero-eyebrow">
+                    <span class="eyebrow-line"></span>
+                    A COMMUNITY THAT CARES
+                    <span class="eyebrow-star">✳</span>
                 </div>
 
-                <h1 class="reveal">
-                    A little help.<br>
-                    <em>A lot of heart.</em>
+                <h1 class="hero-title">
+                    Kindness<br>
+                    looks good<br>
+                    <em>in motion.</em>
                 </h1>
 
-                <p class="reveal delay-1">
-                    Bringing people together through food sharing,
-                    volunteering and meaningful acts of kindness.
-                    Together, we can create a better community.
+                <p class="hero-description">
+                    Small actions. Open hearts. A better tomorrow.
+                    Discover simple ways to make a meaningful
+                    difference in someone's life.
                 </p>
 
-                <div class="hero-actions reveal delay-2">
-
-                    <a href="#services" class="primary-button">
-                        Discover KindLink
-                        <span>↗</span>
-                    </a>
-
-                    <a href="#about" class="secondary-button">
-                        Our story <span>↓</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="hero-bottom">
-                <span>01 — A COMMUNITY BUILT ON KINDNESS</span>
-                <a href="#about">SCROLL TO EXPLORE ↓</a>
-            </div>
-
-            <div class="video-label">
-                <span class="live-dot"></span>
-                SMALL ACTS. BIGGER IMPACT.
-            </div>
-
-            <div class="hero-decoration">
-                <span>♥</span>
-                <p>Good things<br>grow when<br>we share.</p>
-            </div>
-
-        </section>
-
-
-        <!-- MOVING MESSAGE -->
-        <section class="marquee-section">
-
-            <div class="marquee-track">
-
-                <div class="marquee-content">
-                    <span>SHARE FOOD</span>
-                    <i>✳</i>
-                    <span>SPREAD KINDNESS</span>
-                    <i>✳</i>
-                    <span>SUPPORT COMMUNITIES</span>
-                    <i>✳</i>
-                    <span>MAKE A DIFFERENCE</span>
-                    <i>✳</i>
-                </div>
-
-                <div class="marquee-content" aria-hidden="true">
-                    <span>SHARE FOOD</span>
-                    <i>✳</i>
-                    <span>SPREAD KINDNESS</span>
-                    <i>✳</i>
-                    <span>SUPPORT COMMUNITIES</span>
-                    <i>✳</i>
-                    <span>MAKE A DIFFERENCE</span>
-                    <i>✳</i>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ABOUT SECTION -->
-        <section class="intro section-space" id="about">
-
-            <div class="intro-heading reveal">
-
-                <span class="section-label">A REASON TO CONNECT</span>
-
-                <h2>
-                    We believe kindness<br>
-                    should be <em>easy to share.</em>
-                </h2>
-
-            </div>
-
-            <div class="intro-body reveal">
-
-                <p>
-                    KindLink brings together people, food donors,
-                    organisations and volunteers to create a community
-                    where everyone can contribute in their own way.
-                </p>
-
-                <p>
-                    Whether you share surplus food, support an organisation
-                    or volunteer your time, every little contribution matters.
-                </p>
-
-                <a href="pages/login.html" class="underlined-link">
-                    Become a part of us ↗
+                <a href="#food" class="hero-button">
+                    Explore ways to help
+                    <span>↓</span>
                 </a>
 
             </div>
 
-        </section>
 
-
-        <!-- IMAGE STORY SECTION -->
-        <section class="story">
-
-            <div class="story-image story-main reveal-image">
+            <!-- FLOATING IMAGE -->
+            <div class="floating-photo">
 
                 <img
-                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85"
-                    alt="Fresh food prepared for sharing">
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=85"
+                    alt="Fresh food ready to be shared">
 
-                <span class="image-label">SHARE WHAT YOU CAN</span>
+                <div class="floating-photo-caption">
+                    <span>SHARE A MEAL</span>
+                    <span>♥</span>
+                </div>
 
             </div>
 
-            <div class="story-text reveal">
 
-                <span class="section-label">IT STARTS WITH SOMETHING SMALL</span>
+            <!-- DECORATIVE CIRCLE -->
+            <div class="hero-circle">
+                <div class="circle-inner">
+                    <span>✳</span>
+                    <p>Give a little.<br>Change a lot.</p>
+                </div>
+            </div>
+
+
+            <div class="hero-footer">
+                <span>01 / KINDNESS STARTS HERE</span>
+                <span>SCROLL TO DISCOVER ↓</span>
+            </div>
+
+        </section>
+
+
+        <!-- INTRO STRIP -->
+        <section class="intro-strip">
+
+            <div class="intro-heading">
+                <span class="small-label">THE POWER OF TOGETHERNESS</span>
 
                 <h2>
-                    One shared meal can mean
-                    <em>so much.</em>
+                    There is more than one way<br>
+                    to <em>make a difference.</em>
                 </h2>
-
-                <p>
-                    Food that might otherwise go to waste can become
-                    a valuable contribution when it reaches the right
-                    people through responsible sharing.
-                </p>
-
-                <a href="pages/food-share/food-share.html" class="underlined-link">
-                    Explore Food Share ↗
-                </a>
-
             </div>
 
-            <div class="story-image story-small reveal-image">
+            <div class="intro-side">
+                <span class="intro-symbol">✳</span>
+                <p>
+                    Choose what speaks to you.
+                    Every contribution counts.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOD DONATION -->
+        <section class="feature-section food-section" id="food">
+
+            <div class="feature-image food-image">
 
                 <img
-                    src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=850&q=85"
-                    alt="Volunteers supporting their community">
+                    src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=90"
+                    alt="Fresh and nutritious food">
 
-            </div>
+                <div class="image-gradient"></div>
 
-        </section>
+                <div class="image-index">01 — SHARE FOOD</div>
 
-
-        <!-- SERVICES SECTION -->
-        <section class="services section-space" id="services">
-
-            <div class="services-header reveal">
-
-                <div>
-                    <span class="section-label">WAYS TO MAKE A DIFFERENCE</span>
-
-                    <h2>
-                        Find your way<br>
-                        to <em>give back.</em>
-                    </h2>
+                <div class="image-sticker">
+                    <span>GOOD</span>
+                    <span>FOOD</span>
+                    <span>GOOD</span>
+                    <span>HEARTS</span>
                 </div>
 
-                <p>
-                    You don't need to do something extraordinary.
-                    Sometimes, the simplest actions matter most.
-                </p>
-
             </div>
 
 
-            <div class="service-grid">
+            <div class="feature-content food-content">
 
-                <!-- FOOD SHARE -->
-                <a href="pages/food-share/food-share.html" class="service-card reveal">
-
-                    <div class="service-photo">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85"
-                            alt="Fresh vegetables and food">
-
-                        <span class="card-number">01</span>
-                        <span class="card-arrow">↗</span>
-
-                    </div>
-
-                    <div class="service-details">
-
-                        <span>FOOD SHARE</span>
-
-                        <h3>
-                            Food deserves<br>
-                            to be shared.
-                        </h3>
-
-                        <p>
-                            Connect surplus food with organisations
-                            that can distribute it responsibly.
-                        </p>
-
-                        <div class="card-bottom-link">
-                            Explore Food Share <span>↗</span>
-                        </div>
-
-                    </div>
-
-                </a>
-
-
-                <!-- VOLUNTEERING -->
-                <a href="pages/volunteering/volunteering.html" class="service-card reveal delay-1">
-
-                    <div class="service-photo">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=85"
-                            alt="Volunteers working together">
-
-                        <span class="card-number">02</span>
-                        <span class="card-arrow">↗</span>
-
-                    </div>
-
-                    <div class="service-details">
-
-                        <span>VOLUNTEERING</span>
-
-                        <h3>
-                            Your time can<br>
-                            change a day.
-                        </h3>
-
-                        <p>
-                            Find opportunities to contribute your time
-                            and skills to meaningful causes.
-                        </p>
-
-                        <div class="card-bottom-link">
-                            Explore Volunteering <span>↗</span>
-                        </div>
-
-                    </div>
-
-                </a>
-
-
-                <!-- COMMUNITY -->
-                <a href="pages/contact.html" class="service-card reveal delay-2">
-
-                    <div class="service-photo">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85"
-                            alt="Community members spending time together">
-
-                        <span class="card-number">03</span>
-                        <span class="card-arrow">↗</span>
-
-                    </div>
-
-                    <div class="service-details">
-
-                        <span>COMMUNITY</span>
-
-                        <h3>
-                            Better together.<br>
-                            Always.
-                        </h3>
-
-                        <p>
-                            Connect with people and organisations
-                            who believe in helping one another.
-                        </p>
-
-                        <div class="card-bottom-link">
-                            Connect With Us <span>↗</span>
-                        </div>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- FULL WIDTH IMAGE BANNER -->
-        <section class="image-banner">
-
-            <img
-                src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1800&q=85"
-                alt="People sharing a meal together">
-
-            <div class="image-banner-overlay"></div>
-
-            <div class="banner-content reveal">
-
-                <span class="section-label">MORE THAN JUST A PLATFORM</span>
+                <span class="small-label">01 / FOOD DONATION</span>
 
                 <h2>
-                    It's about people.<br>
-                    <em>It's about belonging.</em>
-                </h2>
-
-                <a href="pages/login.html" class="light-button">
-                    Be Part of KindLink ↗
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- HOW IT WORKS -->
-        <section class="how section-space" id="how">
-
-            <div class="how-heading reveal">
-
-                <span class="section-label">GET INVOLVED</span>
-
-                <h2>
-                    Three steps.<br>
-                    <em>One shared purpose.</em>
+                    A little food.<br>
+                    <em>A lot of hope.</em>
                 </h2>
 
                 <p>
-                    Getting involved is simple. Choose your role
-                    and start making a difference.
+                    Have surplus food? Give it a meaningful destination.
+                    Connect with organisations and help food reach
+                    people who need it.
                 </p>
+
+                <a href="pages/food-share/food-share.html" class="feature-link">
+                    <span>Explore Food Donation</span>
+                    <span class="link-arrow">↗</span>
+                </a>
+
+                <div class="feature-decoration">01</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VOLUNTEERING -->
+        <section class="feature-section volunteer-section" id="volunteer">
+
+            <div class="feature-content volunteer-content">
+
+                <span class="small-label">02 / VOLUNTEERING</span>
+
+                <h2>
+                    Give your time.<br>
+                    <em>Share your heart.</em>
+                </h2>
+
+                <p>
+                    Your time and skills can mean so much to someone.
+                    Discover opportunities to support organisations
+                    and become part of something meaningful.
+                </p>
+
+                <a href="pages/volunteering/volunteering.html" class="feature-link">
+                    <span>Explore Volunteering</span>
+                    <span class="link-arrow">↗</span>
+                </a>
+
+                <div class="feature-decoration">02</div>
 
             </div>
 
 
-            <div class="how-grid">
+            <div class="feature-image volunteer-image">
 
-                <div class="how-item reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1400&q=90"
+                    alt="Volunteers working together">
 
-                    <span class="step-number">01</span>
+                <div class="image-gradient"></div>
 
-                    <div>
-                        <h3>Join our community</h3>
+                <div class="image-index">02 — GIVE YOUR TIME</div>
 
-                        <p>
-                            Create an account and choose how
-                            you want to contribute.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="how-item reveal delay-1">
-
-                    <span class="step-number">02</span>
-
-                    <div>
-                        <h3>Find your purpose</h3>
-
-                        <p>
-                            Share food, connect with organisations
-                            or explore volunteering opportunities.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="how-item reveal delay-2">
-
-                    <span class="step-number">03</span>
-
-                    <div>
-                        <h3>Make kindness happen</h3>
-
-                        <p>
-                            Take action and become part of
-                            a caring community.
-                        </p>
-                    </div>
-
+                <div class="volunteer-sticker">
+                    <span>BE THE</span>
+                    <strong>REASON</strong>
+                    <span>SOMEONE SMILES ♥</span>
                 </div>
 
             </div>
@@ -472,29 +236,33 @@
         </section>
 
 
-        <!-- FINAL CTA -->
-        <section class="final-cta">
+        <!-- FINAL MESSAGE -->
+        <section class="closing-section">
 
-            <div class="cta-decoration">✳</div>
+            <div class="closing-orbit orbit-one"></div>
+            <div class="closing-orbit orbit-two"></div>
 
-            <div class="cta-content reveal">
+            <div class="closing-content">
 
-                <span class="section-label">A LITTLE KINDNESS GOES A LONG WAY</span>
+                <span class="small-label">THIS IS YOUR MOMENT</span>
 
                 <h2>
-                    Come as you are.<br>
-                    <em>Leave a little kindness.</em>
+                    The world needs<br>
+                    more <em>kindness.</em>
                 </h2>
 
                 <p>
-                    There's a place for everyone in a community that cares.
+                    Be part of the change. Start with one small action.
                 </p>
 
-                <a href="pages/login.html" class="primary-button">
-                    Join KindLink <span>↗</span>
+                <a href="pages/login.html" class="closing-button">
+                    Become a part of KindLink <span>↗</span>
                 </a>
 
             </div>
+
+            <span class="closing-star star-one">✳</span>
+            <span class="closing-star star-two">✳</span>
 
         </section>
 
@@ -504,61 +272,15 @@
     <!-- FOOTER -->
     <footer class="footer">
 
-        <div class="footer-top">
+        <a href="index.html" class="logo">
+            kind<span>link</span><i>.</i>
+        </a>
 
-            <div class="footer-brand">
+        <p>Share Food. Share Kindness.</p>
 
-                <a href="index.html" class="logo">
-                    kind<span>link.</span>
-                </a>
-
-                <p>Share Food. Share Kindness.</p>
-
-                <small>
-                    Connecting hearts through simple acts of kindness.
-                </small>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h4>Explore</h4>
-
-                <a href="#home">Home</a>
-                <a href="#about">Our Story</a>
-                <a href="#services">What We Do</a>
-                <a href="#how">How It Works</a>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h4>Get Involved</h4>
-
-                <a href="pages/food-share/food-share.html">Food Share</a>
-                <a href="pages/volunteering/volunteering.html">Volunteering</a>
-                <a href="pages/login.html">Join KindLink</a>
-                <a href="pages/contact.html">Contact</a>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <span>© 2026 KindLink. All rights reserved.</span>
-
-            <span>Made with love and kindness ♥</span>
-
-        </div>
+        <span>© 2026 KindLink</span>
 
     </footer>
-
-
-    <button id="backToTop" aria-label="Back to top">↑</button>
 
 
     <script src="js/main.js"></script>
