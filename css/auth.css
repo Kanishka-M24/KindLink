@@ -61,9 +61,9 @@ button {
 
     background: linear-gradient(
         135deg,
-    #542923,
-    #783D32,
-    #A96853
+        #526B50,
+        #789078,
+        #A8B99A
 
     );
 }
@@ -530,11 +530,10 @@ button {
         padding: 0;
 
         background: linear-gradient(
-           135deg,
-         #542923,
-         #783D32,
-         #A96853
-
+         135deg,
+        #526B50,
+        #789078,
+        #A8B99A
         );
     }
 
