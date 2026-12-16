@@ -15,14 +15,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const organizationFields = document.getElementById("organizationFields");
     const volunteerFields = document.getElementById("volunteerFields");
 
-    // SWITCH TO REGISTER
+    // SWITCH FORMS
 
     function openRegister() {
         authCard.classList.add("active");
         clearMessages();
     }
-
-    // SWITCH TO LOGIN
 
     function openLogin() {
         authCard.classList.remove("active");
@@ -31,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     showRegister.addEventListener("click", openRegister);
     showLogin.addEventListener("click", openLogin);
-
     mobileShowRegister.addEventListener("click", openRegister);
     mobileShowLogin.addEventListener("click", openLogin);
 
@@ -39,7 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // PASSWORD VISIBILITY
 
     document.querySelectorAll(".toggle-password").forEach(button => {
-
         button.addEventListener("click", () => {
 
             const input = document.getElementById(button.dataset.target);
@@ -53,11 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         });
-
     });
 
 
-    // ROLE-BASED REGISTRATION FIELDS
+    // ROLE-BASED FIELDS
 
     function updateRoleFields() {
 
@@ -67,7 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
         organizationFields.hidden = role !== "organization";
         volunteerFields.hidden = role !== "volunteer";
 
-        // Clear old required rules
         document.querySelectorAll(
             "#individualFields input, #organizationFields input, #organizationFields textarea, #volunteerFields input"
         ).forEach(field => {
@@ -96,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
     registerRole.addEventListener("change", updateRoleFields);
 
 
-    // SHOW MESSAGES
+    // MESSAGES
 
     function showMessage(element, message, type) {
         element.textContent = message;
@@ -111,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // DEMO STORAGE
+    // STORAGE
 
     function getUsers() {
         return JSON.parse(localStorage.getItem("kindlinkUsers") || "[]");
@@ -122,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // REGISTRATION
+    // REGISTER
 
     const registerForm = document.getElementById("registerForm");
 
@@ -138,7 +132,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const email = document.getElementById("registerEmail").value.trim().toLowerCase();
         const password = document.getElementById("registerPassword").value;
         const confirmPassword = document.getElementById("confirmPassword").value;
-        const agreeTerms = document.getElementById("agreeTerms").checked;
 
         if (!role) {
             showMessage(message, "Please select your role.", "error");
@@ -152,11 +145,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (password !== confirmPassword) {
             showMessage(message, "Passwords do not match.", "error");
-            return;
-        }
-
-        if (!agreeTerms) {
-            showMessage(message, "Please accept the terms and conditions.", "error");
             return;
         }
 
@@ -188,13 +176,11 @@ document.addEventListener("DOMContentLoaded", () => {
             profile.interests = document.getElementById("volunteerInterests").value.trim();
         }
 
-        // DEMO ONLY: Do not store real passwords in localStorage.
-        // Use a secure backend with password hashing for a real application.
-
         const newUser = {
             id: Date.now(),
             role,
             email,
+            password,
             profile
         };
 
@@ -233,19 +219,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const users = getUsers();
 
-        const user = users.find(item => item.email === email);
+        const user = users.find(item =>
+            item.email === email && item.password === password
+        );
 
         if (!user) {
-            showMessage(message, "Account not found. Please register first.", "error");
+            showMessage(
+                message,
+                "Invalid email or password. Please try again.",
+                "error"
+            );
             return;
         }
 
-        // Demo mode: this frontend-only example does not authenticate passwords.
+        // SAVE CURRENT LOGIN SESSION
+
+        sessionStorage.setItem(
+            "kindlinkCurrentUser",
+            JSON.stringify({
+                id: user.id,
+                email: user.email,
+                role: user.role,
+                profile: user.profile
+            })
+        );
+
         showMessage(
             message,
-            "This demo has no secure login backend yet. Connect your backend to verify credentials.",
-            "error"
+            "Login successful! Welcome to KindLink.",
+            "success"
         );
+
+        // GO TO HOME PAGE
+
+        setTimeout(() => {
+            window.location.href = "../index.html";
+        }, 800);
 
     });
 
