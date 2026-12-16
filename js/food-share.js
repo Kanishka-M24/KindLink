@@ -1,136 +1,526 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-    // =========================================
-    // 1. MOBILE NAVIGATION
-    // =========================================
+    // =================================
+    // SCROLL REVEAL ANIMATION
+    // =================================
 
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.querySelector(".fs-nav-links");
+    const revealElements = document.querySelectorAll(".reveal");
 
-    if (menuToggle && navLinks) {
+    if ("IntersectionObserver" in window) {
 
-        menuToggle.addEventListener("click", function () {
+        const observer = new IntersectionObserver((entries) => {
 
-            const isOpen = navLinks.classList.toggle("fs-menu-open");
+            entries.forEach(entry => {
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
-
-        });
-
-        // Close menu after selecting a link
-
-        navLinks.querySelectorAll("a").forEach(link => {
-
-            link.addEventListener("click", function () {
-
-                navLinks.classList.remove("fs-menu-open");
-                menuToggle.setAttribute("aria-expanded", "false");
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
 
             });
 
+        }, {
+            threshold: 0.12
         });
 
-    }
-
-
-    // =========================================
-    // 2. NAVBAR SCROLL EFFECT
-    // =========================================
-
-    const navbar = document.querySelector(".fs-navbar");
-
-    function updateNavbar() {
-
-        if (!navbar) return;
-
-        if (window.scrollY > 30) {
-            navbar.classList.add("fs-scrolled");
-        } else {
-            navbar.classList.remove("fs-scrolled");
-        }
-
-    }
-
-    window.addEventListener("scroll", updateNavbar, { passive: true });
-
-    updateNavbar();
-
-
-    // =========================================
-    // 3. SCROLL REVEAL ANIMATIONS
-    // =========================================
-
-    const revealElements = document.querySelectorAll(".fs-reveal");
-
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-
         revealElements.forEach(element => {
-            element.classList.add("fs-visible");
+            observer.observe(element);
         });
 
     } else {
 
-        const revealObserver = new IntersectionObserver(
-            function (entries, observer) {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("fs-visible");
-
-                        observer.unobserve(entry.target);
-
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.12,
-                rootMargin: "0px 0px -35px 0px"
-            }
-        );
-
         revealElements.forEach(element => {
-            revealObserver.observe(element);
+            element.classList.add("visible");
         });
 
     }
 
 
-    // =========================================
-    // 4. SMOOTH INTERNAL NAVIGATION
-    // =========================================
+    // =================================
+    // DATE VALIDATION
+    // =================================
 
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
+    const donationForm = document.getElementById("donationForm");
+    const formMessage = document.getElementById("formMessage");
 
-        link.addEventListener("click", function (event) {
+    const preparedDate = document.getElementById("preparedDate");
+    const expiryTime = document.getElementById("expiryTime");
 
-            const targetId = this.getAttribute("href");
+    function updateDateLimits() {
 
-            if (!targetId || targetId === "#") return;
+        const now = new Date();
 
-            const target = document.querySelector(targetId);
+        const localDateTime = new Date(
+            now.getTime() - now.getTimezoneOffset() * 60000
+        ).toISOString();
 
-            if (target) {
+        preparedDate.max = localDateTime.slice(0, 10);
+        expiryTime.min = localDateTime.slice(0, 16);
 
-                event.preventDefault();
+    }
 
-                target.scrollIntoView({
-                    behavior: prefersReducedMotion ? "auto" : "smooth",
-                    block: "start"
-                });
+    updateDateLimits();
 
+
+    // =================================
+    // FOOD DONATION FORM
+    // =================================
+
+    donationForm.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        const donation = {
+
+            id: Date.now(),
+
+            donorName: document
+                .getElementById("donorName")
+                .value.trim(),
+
+            foodName: document
+                .getElementById("foodName")
+                .value.trim(),
+
+            category: document
+                .getElementById("foodCategory")
+                .value,
+
+            quantity: document
+                .getElementById("quantity")
+                .value.trim(),
+
+            preparedDate: preparedDate.value,
+
+            expiryTime: expiryTime.value,
+
+            address: document
+                .getElementById("foodAddress")
+                .value.trim(),
+
+            description: document
+                .getElementById("foodDescription")
+                .value.trim(),
+
+            createdAt: new Date().toISOString()
+
+        };
+
+
+        const now = new Date();
+
+        const prepared = new Date(
+            donation.preparedDate + "T00:00:00"
+        );
+
+        const collectionDeadline = new Date(
+            donation.expiryTime
+        );
+
+
+        // VALIDATE PREPARATION DATE
+
+        if (prepared > now) {
+
+            showMessage(
+                "Preparation date cannot be in the future.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // VALIDATE COLLECTION DEADLINE
+
+        if (collectionDeadline <= now) {
+
+            showMessage(
+                "Please choose a future collection deadline.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // GET EXISTING DONATIONS
+
+        let donations = [];
+
+        try {
+
+            donations = JSON.parse(
+                localStorage.getItem("kindlinkDonations") || "[]"
+            );
+
+            if (!Array.isArray(donations)) {
+                donations = [];
             }
+
+        } catch (error) {
+
+            donations = [];
+
+        }
+
+
+        // SAVE DONATION
+
+        donations.unshift(donation);
+
+        try {
+
+            localStorage.setItem(
+                "kindlinkDonations",
+                JSON.stringify(donations)
+            );
+
+        } catch (error) {
+
+            showMessage(
+                "Unable to save your donation. Please try again.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        // DISPLAY NEW DONATION
+
+        addDonationCard(donation);
+
+        showMessage(
+            "Your donation has been saved in this browser successfully!",
+            "success"
+        );
+
+
+        donationForm.reset();
+
+        updateDateLimits();
+
+    });
+
+
+    // =================================
+    // MESSAGE FUNCTION
+    // =================================
+
+    function showMessage(message, type) {
+
+        formMessage.textContent = message;
+
+        if (type === "success") {
+            formMessage.style.color = "#58714e";
+        } else {
+            formMessage.style.color = "#a34b3c";
+        }
+
+    }
+
+
+    // =================================
+    // CREATE DONATION CARD
+    // =================================
+
+    function addDonationCard(donation) {
+
+        const foodGrid = document.getElementById("foodGrid");
+
+        const card = document.createElement("article");
+
+        card.className = "food-card visible";
+        card.dataset.category = donation.category;
+
+
+        // IMAGE AREA
+
+        const image = document.createElement("div");
+
+        image.className = "food-card-image";
+
+        const placeholder = document.createElement("div");
+
+        placeholder.style.cssText = `
+            height: 100%;
+            display: grid;
+            place-items: center;
+            background: #e8dfd1;
+            font-size: 45px;
+        `;
+
+        placeholder.textContent = "🥗";
+
+
+        const category = document.createElement("span");
+
+        category.className = "category-label";
+        category.textContent = donation.category;
+
+        image.append(placeholder, category);
+
+
+        // CARD CONTENT
+
+        const content = document.createElement("div");
+
+        content.className = "food-card-content";
+
+
+        const label = document.createElement("span");
+
+        label.className = "food-location";
+        label.textContent = "NEW COMMUNITY DONATION";
+
+
+        const title = document.createElement("h3");
+
+        title.textContent = donation.foodName;
+
+
+        const description = document.createElement("p");
+
+        description.textContent =
+            donation.description ||
+            "Shared by a KindLink community member.";
+
+
+        // QUANTITY
+
+        const quantityRow = createDetailRow(
+            "Quantity",
+            donation.quantity
+        );
+
+
+        // COLLECTION DEADLINE
+
+        const collectionRow = createDetailRow(
+            "Collect before",
+            new Date(donation.expiryTime).toLocaleString()
+        );
+
+
+        // PICKUP ADDRESS
+
+        const addressRow = createDetailRow(
+            "Pickup",
+            donation.address
+        );
+
+
+        // DONOR NAME
+
+        const donorRow = createDetailRow(
+            "Donor",
+            donation.donorName
+        );
+
+
+        content.append(
+            label,
+            title,
+            description,
+            quantityRow,
+            collectionRow,
+            addressRow,
+            donorRow
+        );
+
+
+        card.append(image, content);
+
+        foodGrid.prepend(card);
+
+        applyFilters();
+
+    }
+
+
+    // =================================
+    // CREATE DETAIL ROW
+    // =================================
+
+    function createDetailRow(labelText, valueText) {
+
+        const row = document.createElement("div");
+
+        row.className = "food-details";
+
+
+        const label = document.createElement("span");
+
+        label.textContent = labelText;
+
+
+        const value = document.createElement("strong");
+
+        value.textContent = valueText;
+
+
+        row.append(label, value);
+
+        return row;
+
+    }
+
+
+    // =================================
+    // LOAD SAVED DONATIONS
+    // =================================
+
+    try {
+
+        const savedDonations = JSON.parse(
+            localStorage.getItem("kindlinkDonations") || "[]"
+        );
+
+        if (Array.isArray(savedDonations)) {
+
+            savedDonations.forEach(donation => {
+
+                if (
+                    donation &&
+                    donation.foodName &&
+                    donation.category &&
+                    donation.quantity &&
+                    donation.expiryTime &&
+                    new Date(donation.expiryTime) > new Date()
+                ) {
+
+                    addDonationCard(donation);
+
+                }
+
+            });
+
+        }
+
+    } catch (error) {
+
+        console.warn(
+            "Could not load saved KindLink donations."
+        );
+
+    }
+
+
+    // =================================
+    // CATEGORY FILTERS
+    // =================================
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    const searchInput = document.getElementById("searchFood");
+
+    let selectedCategory = "All";
+
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            selectedCategory = button.dataset.filter;
+
+            applyFilters();
 
         });
 
     });
+
+
+    // =================================
+    // SEARCH
+    // =================================
+
+    searchInput.addEventListener("input", () => {
+
+        applyFilters();
+
+    });
+
+
+    // =================================
+    // APPLY FILTERS AND SEARCH
+    // =================================
+
+    function applyFilters() {
+
+        const cards = document.querySelectorAll(".food-card");
+
+        const searchTerm = searchInput.value.toLowerCase();
+
+        let visibleCount = 0;
+
+
+        cards.forEach(card => {
+
+            const category = card.dataset.category;
+
+            const text = card.textContent.toLowerCase();
+
+
+            const matchesCategory =
+                selectedCategory === "All" ||
+                category === selectedCategory;
+
+
+            const matchesSearch =
+                text.includes(searchTerm);
+
+
+            const shouldShow =
+                matchesCategory && matchesSearch;
+
+
+            card.style.display = shouldShow ? "" : "none";
+
+
+            if (shouldShow) {
+                visibleCount++;
+            }
+
+        });
+
+
+        // EMPTY SEARCH MESSAGE
+
+        let emptyMessage = document.querySelector(".empty-message");
+
+
+        if (visibleCount === 0) {
+
+            if (!emptyMessage) {
+
+                emptyMessage = document.createElement("p");
+
+                emptyMessage.className = "empty-message";
+
+                emptyMessage.textContent =
+                    "No donations found. Try another search or category.";
+
+                document
+                    .getElementById("foodGrid")
+                    .appendChild(emptyMessage);
+
+            }
+
+        } else if (emptyMessage) {
+
+            emptyMessage.remove();
+
+        }
+
+    }
 
 });
