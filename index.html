@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>KindLink — Kindness in Motion</title>
+    <title>KindLink | Share Food. Share Kindness.</title>
+    <meta name="description" content="Share food, volunteer your time, and make a difference with KindLink.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,106 +39,139 @@
 
     <main>
 
-        <!-- HERO -->
+        <!-- ==================================
+             CINEMATIC HERO
+        =================================== -->
+
         <section class="hero" id="home">
 
-            <div class="hero-background">
+            <!-- BACKGROUND SLIDESHOW -->
+            <div class="hero-slideshow">
 
-                <img
-                    src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=2000&q=90"
-                    alt="People coming together to help their community">
+                <div class="hero-slide slide-one active">
+                    <img
+                        src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=2200&q=90"
+                        alt="Community food donation">
+                </div>
+
+                <div class="hero-slide slide-two">
+                    <img
+                        src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=2200&q=90"
+                        alt="Volunteers helping together">
+                </div>
+
+                <div class="hero-slide slide-three">
+                    <img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=90"
+                        alt="Fresh food prepared for sharing">
+                </div>
 
             </div>
 
-            <div class="hero-shade"></div>
-
+            <!-- IMAGE OVERLAYS -->
+            <div class="hero-overlay"></div>
+            <div class="hero-light"></div>
             <div class="hero-grain"></div>
 
 
+            <!-- HERO CONTENT -->
             <div class="hero-content">
 
                 <div class="hero-eyebrow">
                     <span class="eyebrow-line"></span>
-                    A COMMUNITY THAT CARES
-                    <span class="eyebrow-star">✳</span>
+                    <span>TOGETHER, WE MAKE A DIFFERENCE</span>
                 </div>
 
                 <h1 class="hero-title">
-                    Kindness<br>
-                    looks good<br>
-                    <em>in motion.</em>
+                    A world made<br>
+                    better by <em>kindness.</em>
                 </h1>
 
                 <p class="hero-description">
-                    Small actions. Open hearts. A better tomorrow.
-                    Discover simple ways to make a meaningful
-                    difference in someone's life.
+                    Every little act of kindness creates a ripple.
+                    Share what you can, give your time and
+                    make someone's world a little brighter.
                 </p>
 
-                <a href="#food" class="hero-button">
-                    Explore ways to help
-                    <span>↓</span>
-                </a>
+                <div class="hero-actions">
 
-            </div>
+                    <a href="#food" class="hero-button">
+                        Discover KindLink
+                        <span>↗</span>
+                    </a>
 
+                    <a href="#volunteer" class="hero-text-link">
+                        Explore ways to help <span>↓</span>
+                    </a>
 
-            <!-- FLOATING IMAGE -->
-            <div class="floating-photo">
-
-                <img
-                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=85"
-                    alt="Fresh food ready to be shared">
-
-                <div class="floating-photo-caption">
-                    <span>SHARE A MEAL</span>
-                    <span>♥</span>
                 </div>
 
             </div>
 
 
-            <!-- DECORATIVE CIRCLE -->
-            <div class="hero-circle">
-                <div class="circle-inner">
+            <!-- FLOATING GLASS CARD -->
+            <div class="hero-floating-card">
+
+                <div class="floating-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=85"
+                        alt="Fresh food ready to share">
+                </div>
+
+                <div class="floating-card-content">
+                    <span>A SIMPLE ACT</span>
+                    <h3>Can mean<br>everything.</h3>
+                    <div class="floating-heart">♥</div>
+                </div>
+
+            </div>
+
+
+            <!-- DECORATIVE ORBIT -->
+            <div class="hero-orbit">
+
+                <div class="orbit-text">
                     <span>✳</span>
-                    <p>Give a little.<br>Change a lot.</p>
+                    <span>SHARE</span>
+                    <span>♥</span>
+                    <span>CARE</span>
                 </div>
+
             </div>
 
 
-            <div class="hero-footer">
-                <span>01 / KINDNESS STARTS HERE</span>
-                <span>SCROLL TO DISCOVER ↓</span>
+            <!-- SLIDE CONTROLS -->
+            <div class="hero-controls">
+
+                <div class="hero-counter">
+                    <span id="currentSlide">01</span>
+                    <span class="counter-line"></span>
+                    <span>03</span>
+                </div>
+
+                <div class="hero-dots">
+                    <button class="hero-dot active" data-slide="0" aria-label="Show slide 1"></button>
+                    <button class="hero-dot" data-slide="1" aria-label="Show slide 2"></button>
+                    <button class="hero-dot" data-slide="2" aria-label="Show slide 3"></button>
+                </div>
+
             </div>
 
-        </section>
 
-
-        <!-- INTRO STRIP -->
-        <section class="intro-strip">
-
-            <div class="intro-heading">
-                <span class="small-label">THE POWER OF TOGETHERNESS</span>
-
-                <h2>
-                    There is more than one way<br>
-                    to <em>make a difference.</em>
-                </h2>
-            </div>
-
-            <div class="intro-side">
-                <span class="intro-symbol">✳</span>
-                <p>
-                    Choose what speaks to you.
-                    Every contribution counts.
-                </p>
+            <!-- HERO FOOTER -->
+            <div class="hero-bottom">
+                <span>01 — KINDNESS STARTS HERE</span>
+                <span class="scroll-indicator">SCROLL TO EXPLORE ↓</span>
             </div>
 
         </section>
 
 
-        <!-- FOOD DONATION -->
+
+        <!-- ==================================
+             FOOD DONATION
+        =================================== -->
+
         <section class="feature-section food-section" id="food">
 
             <div class="feature-image food-image">
@@ -187,7 +221,11 @@
         </section>
 
 
-        <!-- VOLUNTEERING -->
+
+        <!-- ==================================
+             VOLUNTEERING
+        =================================== -->
+
         <section class="feature-section volunteer-section" id="volunteer">
 
             <div class="feature-content volunteer-content">
@@ -235,38 +273,8 @@
 
         </section>
 
-
-        <!-- FINAL MESSAGE -->
-        <section class="closing-section">
-
-            <div class="closing-orbit orbit-one"></div>
-            <div class="closing-orbit orbit-two"></div>
-
-            <div class="closing-content">
-
-                <span class="small-label">THIS IS YOUR MOMENT</span>
-
-                <h2>
-                    The world needs<br>
-                    more <em>kindness.</em>
-                </h2>
-
-                <p>
-                    Be part of the change. Start with one small action.
-                </p>
-
-                <a href="pages/login.html" class="closing-button">
-                    Become a part of KindLink <span>↗</span>
-                </a>
-
-            </div>
-
-            <span class="closing-star star-one">✳</span>
-            <span class="closing-star star-two">✳</span>
-
-        </section>
-
     </main>
+
 
 
     <!-- FOOTER -->
