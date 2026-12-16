@@ -1,48 +1,35 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =====================================
-    // EXISTING HERO ANIMATIONS
-    // =====================================
+    // ==========================================
+    // 1. HERO ANIMATIONS
+    // ==========================================
 
     const hero = document.querySelector(".hero");
-    const imageContainer = document.getElementById("heroImageContainer");
+    const heroImageContainer = document.getElementById("heroImageContainer");
     const particlesContainer = document.getElementById("particles");
 
-    const prefersReducedMotion = window.matchMedia(
+    const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // FLOATING PARTICLES
-    if (!prefersReducedMotion && particlesContainer) {
+    if (!reducedMotion && particlesContainer) {
 
         for (let i = 0; i < 35; i++) {
-
             const particle = document.createElement("span");
 
             particle.className = "particle";
             particle.style.left = Math.random() * 100 + "%";
+            particle.style.top = Math.random() * 100 + "%";
+            particle.style.animationDelay = Math.random() * 5 + "s";
             particle.style.animationDuration =
-                (7 + Math.random() * 10) + "s";
-            particle.style.animationDelay =
-                (Math.random() * 10) + "s";
-            particle.style.opacity = Math.random() * 0.7 + 0.2;
-
-            const size = 2 + Math.random() * 4;
-
-            particle.style.width = size + "px";
-            particle.style.height = size + "px";
+                4 + Math.random() * 6 + "s";
 
             particlesContainer.appendChild(particle);
         }
     }
 
-    // MOUSE PARALLAX
-    if (
-        hero &&
-        imageContainer &&
-        !prefersReducedMotion &&
-        window.matchMedia("(pointer: fine)").matches
-    ) {
+    if (!reducedMotion && hero && heroImageContainer) {
 
         hero.addEventListener("mousemove", (event) => {
 
@@ -51,76 +38,90 @@ document.addEventListener("DOMContentLoaded", () => {
             const x = (event.clientX - rect.left) / rect.width - 0.5;
             const y = (event.clientY - rect.top) / rect.height - 0.5;
 
-            imageContainer.style.transform = `
-                rotateY(${x * 8}deg)
-                rotateX(${-y * 8}deg)
-                translateY(${y * -8}px)
-            `;
+            heroImageContainer.style.transform =
+                `translate(${x * 12}px, ${y * 12}px)`;
         });
 
         hero.addEventListener("mouseleave", () => {
-
-            imageContainer.style.transform =
-                "rotateY(0deg) rotateX(0deg) translateY(0)";
+            heroImageContainer.style.transform = "translate(0, 0)";
         });
-    }
-
-    // SPARKLE MOUSE EFFECT
-    let lastSpark = 0;
-
-    if (hero) {
 
         hero.addEventListener("mousemove", (event) => {
 
-            if (prefersReducedMotion) return;
+            if (Math.random() > 0.88) {
 
-            const now = Date.now();
+                const sparkle = document.createElement("span");
 
-            if (now - lastSpark < 90) return;
+                sparkle.className = "mouse-sparkle";
+                sparkle.textContent = "✦";
 
-            lastSpark = now;
+                sparkle.style.left = event.clientX + "px";
+                sparkle.style.top = event.clientY + "px";
 
-            const sparkle = document.createElement("span");
+                document.body.appendChild(sparkle);
 
-            sparkle.textContent = "✦";
-            sparkle.style.position = "absolute";
-            sparkle.style.left = event.pageX + "px";
-            sparkle.style.top = event.pageY + "px";
-            sparkle.style.color = "#ffad75";
-            sparkle.style.fontSize = "12px";
-            sparkle.style.pointerEvents = "none";
-            sparkle.style.zIndex = "20";
-            sparkle.style.textShadow = "0 0 12px #ffad75";
-            sparkle.style.animation =
-                "sparkleDisappear .8s ease forwards";
-
-            document.body.appendChild(sparkle);
-
-            setTimeout(() => sparkle.remove(), 800);
+                setTimeout(() => sparkle.remove(), 900);
+            }
         });
     }
 
-    const sparkleStyle = document.createElement("style");
+    if (!document.getElementById("sparkle-animation-style")) {
 
-    sparkleStyle.textContent = `
-        @keyframes sparkleDisappear {
-            0% {
-                opacity: 1;
-                transform: scale(.5) rotate(0deg);
+        const style = document.createElement("style");
+
+        style.id = "sparkle-animation-style";
+
+        style.textContent = `
+            .mouse-sparkle {
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                color: #d5baff;
+                font-size: 15px;
+                animation: sparkleDisappear 0.9s ease forwards;
             }
-            100% {
-                opacity: 0;
-                transform: scale(2) rotate(100deg) translateY(-25px);
+
+            @keyframes sparkleDisappear {
+                0% {
+                    opacity: 1;
+                    transform: scale(0) rotate(0deg);
+                }
+                100% {
+                    opacity: 0;
+                    transform: scale(1.8) translateY(-20px) rotate(90deg);
+                }
             }
-        }
-    `;
 
-    document.head.appendChild(sparkleStyle);
+            .particle {
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background: #c9a8ff;
+                opacity: 0.5;
+                pointer-events: none;
+                animation: particleFloat 6s ease-in-out infinite alternate;
+            }
+
+            @keyframes particleFloat {
+                from {
+                    transform: translateY(0);
+                    opacity: 0.2;
+                }
+                to {
+                    transform: translateY(-35px);
+                    opacity: 0.8;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+    }
 
 
-    // =====================================
-    // ORGANIZATION EVENT FORM
-    // =====================================
+    // ==========================================
+    // 2. ELEMENT REFERENCES
+    // ==========================================
 
     const eventForm = document.getElementById("eventForm");
     const eventImage = document.getElementById("eventImage");
@@ -133,410 +134,822 @@ document.addEventListener("DOMContentLoaded", () => {
     const eventSearch = document.getElementById("eventSearch");
     const categoryFilter = document.getElementById("categoryFilter");
 
-    const STORAGE_KEY = "kindlinkVolunteeringEvents";
+    const eventDateInput = document.getElementById("eventDate");
+
+    const EVENTS_KEY = "kindlinkVolunteeringEvents";
+    const APPLICATIONS_KEY = "kindlinkVolunteerApplications";
 
     let uploadedImage = "";
 
-    // Set minimum event date to today
-    const eventDateInput = document.getElementById("eventDate");
 
-    const today = new Date();
-    const localToday = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, "0"),
-        String(today.getDate()).padStart(2, "0")
-    ].join("-");
+    // ==========================================
+    // 3. DATE VALIDATION
+    // ==========================================
 
-    eventDateInput.min = localToday;
+    function getLocalToday() {
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    if (eventDateInput) {
+        eventDateInput.min = getLocalToday();
+    }
 
 
-    // =====================================
-    // GET SAVED EVENTS
-    // =====================================
+    // ==========================================
+    // 4. LOCAL STORAGE FUNCTIONS
+    // ==========================================
 
     function getEvents() {
 
         try {
-            const savedEvents = localStorage.getItem(STORAGE_KEY);
-            const parsedEvents = savedEvents
-                ? JSON.parse(savedEvents)
-                : [];
 
-            return Array.isArray(parsedEvents) ? parsedEvents : [];
+            const events = JSON.parse(
+                localStorage.getItem(EVENTS_KEY) || "[]"
+            );
+
+            return Array.isArray(events) ? events : [];
 
         } catch (error) {
 
-            console.error("Could not read saved events:", error);
+            console.error("Unable to read events:", error);
             return [];
         }
     }
 
+    function saveEvents(events) {
 
-    // =====================================
-    // IMAGE PREVIEW
-    // =====================================
+        try {
 
-    eventImage.addEventListener("change", () => {
-
-        const file = eventImage.files[0];
-
-        uploadedImage = "";
-        imagePreview.removeAttribute("src");
-        imagePreview.style.display = "none";
-
-        if (!file) return;
-
-        if (!file.type.startsWith("image/")) {
-
-            showMessage("Please select a valid image file.", "error");
-            eventImage.value = "";
-            return;
-        }
-
-        // Limit image size to 2 MB for localStorage
-        if (file.size > 2 * 1024 * 1024) {
-
-            showMessage(
-                "Image size must be below 2 MB. Please choose a smaller image.",
-                "error"
+            localStorage.setItem(
+                EVENTS_KEY,
+                JSON.stringify(events)
             );
 
-            eventImage.value = "";
-            return;
+            return true;
+
+        } catch (error) {
+
+            console.error("Unable to save events:", error);
+            return false;
         }
+    }
 
-        const reader = new FileReader();
+    function getApplications() {
 
-        reader.onload = (event) => {
+        try {
 
-            uploadedImage = event.target.result;
+            const applications = JSON.parse(
+                localStorage.getItem(APPLICATIONS_KEY) || "[]"
+            );
 
-            imagePreview.src = uploadedImage;
-            imagePreview.style.display = "block";
-        };
+            return Array.isArray(applications)
+                ? applications
+                : [];
 
-        reader.onerror = () => {
+        } catch (error) {
 
-            showMessage("Unable to read this image. Please try another.", "error");
-        };
+            console.error("Unable to read applications:", error);
+            return [];
+        }
+    }
 
-        reader.readAsDataURL(file);
-    });
+    function saveApplications(applications) {
 
+        try {
 
-    // =====================================
-    // FORM MESSAGE
-    // =====================================
+            localStorage.setItem(
+                APPLICATIONS_KEY,
+                JSON.stringify(applications)
+            );
 
-    function showMessage(message, type) {
+            return true;
 
-        formMessage.textContent = message;
-        formMessage.className = "form-message " + type;
+        } catch (error) {
+
+            console.error("Unable to save applications:", error);
+            return false;
+        }
     }
 
 
-    // =====================================
-    // SUBMIT EVENT
-    // =====================================
+    // ==========================================
+    // 5. FORM MESSAGE
+    // ==========================================
 
-    eventForm.addEventListener("submit", (event) => {
+    function showMessage(message, type) {
 
-        event.preventDefault();
+        if (!formMessage) return;
 
-        const organizationName =
-            document.getElementById("organizationName").value.trim();
+        formMessage.textContent = message;
+        formMessage.className = "form-message " + type;
 
-        const organizationType =
-            document.getElementById("organizationType").value;
+        formMessage.style.display = "block";
 
-        const contactName =
-            document.getElementById("contactName").value.trim();
-
-        const contactEmail =
-            document.getElementById("contactEmail").value.trim();
-
-        const contactPhone =
-            document.getElementById("contactPhone").value.trim();
-
-        const eventTitle =
-            document.getElementById("eventTitle").value.trim();
-
-        const eventCategory =
-            document.getElementById("eventCategory").value;
-
-        const eventLocation =
-            document.getElementById("eventLocation").value.trim();
-
-        const date =
-            document.getElementById("eventDate").value;
-
-        const volunteerCount =
-            Number(document.getElementById("volunteerCount").value);
-
-        const description =
-            document.getElementById("eventDescription").value.trim();
+        formMessage.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
 
 
-        // Additional validation
-        if (
-            !organizationName ||
-            !organizationType ||
-            !contactName ||
-            !contactEmail ||
-            !contactPhone ||
-            !eventTitle ||
-            !eventCategory ||
-            !eventLocation ||
-            !date ||
-            !description
-        ) {
+    // ==========================================
+    // 6. EVENT IMAGE PREVIEW
+    // ==========================================
 
-            showMessage("Please complete all required fields.", "error");
-            return;
-        }
+    if (eventImage) {
 
-        if (!/^[0-9+\-\s]{7,15}$/.test(contactPhone)) {
+        eventImage.addEventListener("change", function () {
 
-            showMessage("Please enter a valid phone number.", "error");
-            return;
-        }
+            const file = this.files[0];
 
-        if (!Number.isInteger(volunteerCount) ||
-            volunteerCount < 1 ||
-            volunteerCount > 10000) {
+            uploadedImage = "";
 
-            showMessage("Please enter a valid number of volunteers.", "error");
-            return;
-        }
+            if (!file) {
 
-        if (date < localToday) {
+                if (imagePreview) {
+                    imagePreview.removeAttribute("src");
+                    imagePreview.style.display = "none";
+                }
 
-            showMessage("Please select a future date for your event.", "error");
-            return;
-        }
+                return;
+            }
 
+            if (!file.type.startsWith("image/")) {
 
-        const newEvent = {
+                alert("Please select a valid image file.");
 
-            id: Date.now(),
+                this.value = "";
+                return;
+            }
 
-            organizationName,
-            organizationType,
-            contactName,
-            contactEmail,
-            contactPhone,
+            if (file.size > 2 * 1024 * 1024) {
 
-            eventTitle,
-            eventCategory,
-            eventLocation,
-            eventDate: date,
-            volunteerCount,
-            description,
+                alert("Image size must be less than 2 MB.");
 
-            image: uploadedImage,
+                this.value = "";
+                return;
+            }
 
-            createdAt: new Date().toISOString()
-        };
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                uploadedImage = event.target.result;
+
+                if (imagePreview) {
+
+                    imagePreview.src = uploadedImage;
+                    imagePreview.style.display = "block";
+                }
+            };
+
+            reader.onerror = function () {
+                alert("Unable to read the selected image.");
+            };
+
+            reader.readAsDataURL(file);
+        });
+    }
 
 
-        // Save event
-        try {
+    // ==========================================
+    // 7. ORGANIZATION EVENT SUBMISSION
+    // ==========================================
+
+    if (eventForm) {
+
+        eventForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const organizationName =
+                document.getElementById("organizationName").value.trim();
+
+            const organizationType =
+                document.getElementById("organizationType").value;
+
+            const contactName =
+                document.getElementById("contactName").value.trim();
+
+            const contactEmail =
+                document.getElementById("contactEmail").value.trim();
+
+            const contactPhone =
+                document.getElementById("contactPhone").value.trim();
+
+            const eventTitle =
+                document.getElementById("eventTitle").value.trim();
+
+            const eventCategory =
+                document.getElementById("eventCategory").value;
+
+            const eventLocation =
+                document.getElementById("eventLocation").value.trim();
+
+            const eventDate =
+                document.getElementById("eventDate").value;
+
+            const volunteerCount = Number(
+                document.getElementById("volunteerCount").value
+            );
+
+            const eventDescription =
+                document.getElementById("eventDescription").value.trim();
+
+
+            // Required field validation
+
+            if (
+                !organizationName ||
+                !organizationType ||
+                !contactName ||
+                !contactEmail ||
+                !contactPhone ||
+                !eventTitle ||
+                !eventCategory ||
+                !eventLocation ||
+                !eventDate ||
+                !eventDescription
+            ) {
+
+                showMessage(
+                    "Please fill in all required fields.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // Phone validation
+
+            const phonePattern = /^[0-9+\-\s]{7,15}$/;
+
+            if (!phonePattern.test(contactPhone)) {
+
+                showMessage(
+                    "Please enter a valid phone number.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // Volunteer count validation
+
+            if (
+                !Number.isInteger(volunteerCount) ||
+                volunteerCount < 1 ||
+                volunteerCount > 10000
+            ) {
+
+                showMessage(
+                    "Please enter a valid volunteer count.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // Date validation
+
+            if (eventDate < getLocalToday()) {
+
+                showMessage(
+                    "Event date cannot be in the past.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // Create event object
+
+            const newEvent = {
+
+                id: Date.now().toString(),
+
+                organizationName,
+                organizationType,
+                contactName,
+                contactEmail,
+                contactPhone,
+
+                eventTitle,
+                eventCategory,
+                eventLocation,
+                eventDate,
+
+                volunteerCount,
+                eventDescription,
+
+                image: uploadedImage,
+
+                createdAt: new Date().toISOString()
+            };
+
+
+            // Save event
 
             const events = getEvents();
 
             events.unshift(newEvent);
 
-            localStorage.setItem(
-                STORAGE_KEY,
-                JSON.stringify(events)
-            );
+            if (!saveEvents(events)) {
 
-        } catch (error) {
+                showMessage(
+                    "Unable to save event. Browser storage may be full.",
+                    "error"
+                );
 
-            console.error("Event saving failed:", error);
+                return;
+            }
+
+
+            // Reset form
+
+            eventForm.reset();
+
+            uploadedImage = "";
+
+            if (imagePreview) {
+
+                imagePreview.removeAttribute("src");
+                imagePreview.style.display = "none";
+            }
+
+            if (eventDateInput) {
+                eventDateInput.min = getLocalToday();
+            }
 
             showMessage(
-                "Unable to save this event. Try using a smaller image or removing the image.",
-                "error"
+                "Your volunteering event has been posted successfully!",
+                "success"
             );
 
-            return;
-        }
+            renderEvents();
 
+            setTimeout(() => {
 
-        showMessage(
-            "Your event has been successfully added to KindLink!",
-            "success"
-        );
+                const exploreSection =
+                    document.getElementById("explore-events");
 
-        eventForm.reset();
+                if (exploreSection) {
 
-        uploadedImage = "";
-        imagePreview.removeAttribute("src");
-        imagePreview.style.display = "none";
+                    exploreSection.scrollIntoView({
+                        behavior: "smooth"
+                    });
+                }
 
-        renderEvents();
+            }, 1200);
 
-        // Show newly submitted event
-        document.getElementById("explore-events").scrollIntoView({
-            behavior: prefersReducedMotion ? "auto" : "smooth"
         });
-    });
+    }
 
 
-    // =====================================
-    // CREATE EVENT CARD
-    // =====================================
+    // ==========================================
+    // 8. CREATE EVENT CARD
+    // ==========================================
 
     function createEventCard(event) {
 
         const card = document.createElement("article");
+
         card.className = "event-card";
 
-        const imageWrap = document.createElement("div");
-        imageWrap.className = "event-card-image-wrap";
+
+        // Event image
+
+        const imageWrapper = document.createElement("div");
+
+        imageWrapper.className = "event-image-wrapper";
 
         const image = document.createElement("img");
+
         image.className = "event-card-image";
-        image.alt = event.eventTitle;
 
-        if (event.image) {
+        image.src = event.image ||
+            "../../images/volunteer-hero.jpeg";
 
-            image.src = event.image;
+        image.alt = event.eventTitle || "Volunteering event";
 
-        } else {
+        image.onerror = function () {
 
-            image.src = "../images/volunteer-hero.jpeg";
-        }
+            this.onerror = null;
+            this.src = "../../images/volunteer-hero.jpeg";
+        };
+
+
+        // Category
 
         const category = document.createElement("span");
-        category.className = "event-category";
-        category.textContent = event.eventCategory;
 
-        imageWrap.append(image, category);
+        category.className = "event-category";
+        category.textContent = event.eventCategory || "Other";
+
+        imageWrapper.append(image, category);
+
+
+        // Event content
 
         const content = document.createElement("div");
+
         content.className = "event-card-content";
 
+
         const title = document.createElement("h3");
+
         title.textContent = event.eventTitle;
 
+
         const organization = document.createElement("p");
+
         organization.className = "event-organization";
-        organization.textContent = "✦ " + event.organizationName;
+
+        organization.textContent =
+            "✦ " + event.organizationName;
+
 
         const description = document.createElement("p");
+
         description.className = "event-description";
-        description.textContent = event.description;
+
+        description.textContent = event.eventDescription;
+
 
         const details = document.createElement("div");
+
         details.className = "event-details";
 
-        const formattedDate = new Date(
-            event.eventDate + "T00:00:00"
-        ).toLocaleDateString("en-IN", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
 
-        const detailItems = [
-            ["📍", event.eventLocation],
-            ["📅", formattedDate],
-            ["🏢", event.organizationType]
-        ];
+        const location = document.createElement("span");
 
-        detailItems.forEach(([icon, value]) => {
+        location.textContent = "📍 " + event.eventLocation;
 
-            const detail = document.createElement("div");
-            detail.className = "event-detail";
 
-            const iconElement = document.createElement("span");
-            iconElement.textContent = icon;
+        const date = document.createElement("span");
 
-            const valueElement = document.createElement("span");
-            valueElement.textContent = value;
+        date.textContent = "📅 " + formatDate(event.eventDate);
 
-            detail.append(iconElement, valueElement);
-            details.appendChild(detail);
-        });
+
+        details.append(location, date);
+
 
         const volunteers = document.createElement("div");
+
         volunteers.className = "event-volunteers";
+
         volunteers.textContent =
             "✧ Looking for " + event.volunteerCount + " volunteers";
+
+
+        // Join button
+
+        const joinButton = document.createElement("button");
+
+        joinButton.type = "button";
+
+        joinButton.className = "join-event-button";
+
+
+        const currentUser = getCurrentUser();
+
+        const alreadyJoined = currentUser
+            ? hasJoined(event.id, currentUser.id)
+            : false;
+
+        joinButton.textContent = alreadyJoined
+            ? "Already Joined ✓"
+            : "Join This Event ↗";
+
+        joinButton.disabled = alreadyJoined;
+
+
+        joinButton.addEventListener("click", () => {
+
+            handleJoinEvent(event, joinButton);
+
+        });
+
 
         content.append(
             title,
             organization,
             description,
             details,
-            volunteers
+            volunteers,
+            joinButton
         );
 
-        card.append(imageWrap, content);
+        card.append(imageWrapper, content);
 
         return card;
     }
 
 
-    // =====================================
-    // DISPLAY EVENTS
-    // =====================================
+    // ==========================================
+    // 9. DATE FORMAT
+    // ==========================================
 
-    function renderEvents() {
+    function formatDate(dateString) {
 
-        const events = getEvents();
+        if (!dateString) return "Date not available";
 
-        const searchValue =
-            eventSearch.value.trim().toLowerCase();
+        const date = new Date(dateString + "T00:00:00");
 
-        const selectedCategory =
-            categoryFilter.value;
-
-        const filteredEvents = events.filter((event) => {
-
-            const matchesSearch =
-                event.eventTitle.toLowerCase().includes(searchValue) ||
-                event.organizationName.toLowerCase().includes(searchValue) ||
-                event.eventLocation.toLowerCase().includes(searchValue);
-
-            const matchesCategory =
-                selectedCategory === "All" ||
-                event.eventCategory === selectedCategory;
-
-            return matchesSearch && matchesCategory;
-        });
-
-        eventsGrid.replaceChildren();
-
-        if (filteredEvents.length === 0) {
-
-            emptyEvents.style.display = "block";
-            return;
+        if (Number.isNaN(date.getTime())) {
+            return dateString;
         }
 
-        emptyEvents.style.display = "none";
-
-        filteredEvents.forEach((event) => {
-
-            eventsGrid.appendChild(createEventCard(event));
+        return date.toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
         });
     }
 
 
-    // =====================================
-    // SEARCH AND FILTER
-    // =====================================
+    // ==========================================
+    // 10. GET CURRENT USER
+    // ==========================================
 
-    eventSearch.addEventListener("input", renderEvents);
+    function getCurrentUser() {
 
-    categoryFilter.addEventListener("change", renderEvents);
+        try {
+
+            return JSON.parse(
+                sessionStorage.getItem("kindlinkCurrentUser") || "null"
+            );
+
+        } catch (error) {
+
+            console.error("Unable to read current user:", error);
+
+            return null;
+        }
+    }
 
 
-    // =====================================
-    // INITIAL DISPLAY
-    // =====================================
+    // ==========================================
+    // 11. CHECK EXISTING APPLICATION
+    // ==========================================
+
+    function hasJoined(eventId, userId) {
+
+        const applications = getApplications();
+
+        return applications.some(application =>
+
+            String(application.eventId) === String(eventId) &&
+            String(application.userId) === String(userId)
+
+        );
+    }
+
+
+    // ==========================================
+    // 12. VOLUNTEER JOIN EVENT
+    // ==========================================
+
+    function handleJoinEvent(event, joinButton) {
+
+        const currentUser = getCurrentUser();
+
+
+        // Login check
+
+        if (!currentUser) {
+
+            alert("Please sign in to join this volunteering event.");
+
+            window.location.href = "../login.html";
+
+            return;
+        }
+
+
+        // Role check
+
+        if (currentUser.role !== "volunteer") {
+
+            alert(
+                "Only registered volunteers can join volunteering events."
+            );
+
+            return;
+        }
+
+
+        // Duplicate application check
+
+        if (hasJoined(event.id, currentUser.id)) {
+
+            alert("You have already joined this event.");
+
+            joinButton.textContent = "Already Joined ✓";
+            joinButton.disabled = true;
+
+            return;
+        }
+
+
+        // Application object
+
+        const application = {
+
+            id: Date.now().toString(),
+
+            eventId: event.id,
+            eventTitle: event.eventTitle,
+
+            userId: currentUser.id,
+            volunteerEmail: currentUser.email,
+
+            volunteerName:
+                currentUser.profile?.fullName ||
+                currentUser.profile?.name ||
+                "Volunteer",
+
+            appliedAt: new Date().toISOString()
+        };
+
+
+        // Save application
+
+        const applications = getApplications();
+
+        applications.push(application);
+
+        if (!saveApplications(applications)) {
+
+            alert(
+                "Unable to save your application. Please try again."
+            );
+
+            return;
+        }
+
+
+        // Update button
+
+        joinButton.textContent = "Already Joined ✓";
+        joinButton.disabled = true;
+
+        alert(
+            "Your interest has been recorded successfully!"
+        );
+    }
+
+
+    // ==========================================
+    // 13. RENDER EVENTS
+    // ==========================================
+
+    function renderEvents() {
+
+        if (!eventsGrid || !emptyEvents) return;
+
+        const events = getEvents();
+
+        const searchText = eventSearch
+            ? eventSearch.value.trim().toLowerCase()
+            : "";
+
+        const selectedCategory = categoryFilter
+            ? categoryFilter.value
+            : "All";
+
+
+        // Filter events
+
+        const filteredEvents = events.filter(event => {
+
+            const matchesSearch =
+
+                (event.eventTitle || "")
+                    .toLowerCase()
+                    .includes(searchText) ||
+
+                (event.organizationName || "")
+                    .toLowerCase()
+                    .includes(searchText) ||
+
+                (event.eventLocation || "")
+                    .toLowerCase()
+                    .includes(searchText) ||
+
+                (event.eventDescription || "")
+                    .toLowerCase()
+                    .includes(searchText);
+
+
+            const matchesCategory =
+
+                selectedCategory === "All" ||
+                event.eventCategory === selectedCategory;
+
+
+            return matchesSearch && matchesCategory;
+
+        });
+
+
+        // Clear previous cards
+
+        eventsGrid.innerHTML = "";
+
+
+        // Empty state
+
+        if (filteredEvents.length === 0) {
+
+            emptyEvents.style.display = "block";
+
+            if (events.length > 0) {
+
+                const emptyTitle =
+                    emptyEvents.querySelector("h3");
+
+                const emptyDescription =
+                    emptyEvents.querySelector("p");
+
+                if (emptyTitle) {
+                    emptyTitle.textContent = "No Matching Events";
+                }
+
+                if (emptyDescription) {
+                    emptyDescription.textContent =
+                        "Try another search or category.";
+                }
+
+            } else {
+
+                const emptyTitle =
+                    emptyEvents.querySelector("h3");
+
+                const emptyDescription =
+                    emptyEvents.querySelector("p");
+
+                if (emptyTitle) {
+                    emptyTitle.textContent = "No Events Found";
+                }
+
+                if (emptyDescription) {
+                    emptyDescription.textContent =
+                        "Be the first organization to share a volunteering event!";
+                }
+            }
+
+            return;
+        }
+
+
+        emptyEvents.style.display = "none";
+
+
+        // Display event cards
+
+        filteredEvents.forEach(event => {
+
+            const card = createEventCard(event);
+
+            eventsGrid.appendChild(card);
+
+        });
+
+    }
+
+
+    // ==========================================
+    // 14. SEARCH AND CATEGORY FILTER
+    // ==========================================
+
+    if (eventSearch) {
+
+        eventSearch.addEventListener("input", renderEvents);
+
+    }
+
+    if (categoryFilter) {
+
+        categoryFilter.addEventListener("change", renderEvents);
+
+    }
+
+
+    // ==========================================
+    // 15. INITIAL LOAD
+    // ==========================================
 
     renderEvents();
 
