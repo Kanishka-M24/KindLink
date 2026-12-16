@@ -1,15 +1,17 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 
+/* =========================================
+   KINDLINK AUTHENTICATION DESIGN
+========================================= */
+
 :root {
-    --green: #164C3B;
-    --dark: #10382D;
-    --orange: #E99B65;
-    --cream: #FAF9F4;
-    --white: #FFFFFF;
-    --text: #263B32;
-    --muted: #89948D;
-    --border: #E6E9E2;
+    --purple: #8065FF;
+    --purple-dark: #6047DC;
+    --coral: #FF9188;
+    --navy: #101329;
+    --ink: #20233E;
+    --muted: #9296AA;
     --font: 'DM Sans', sans-serif;
     --heading: 'Playfair Display', serif;
 }
@@ -20,537 +22,864 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
     font-family: var(--font);
-    background: var(--cream);
-    color: var(--text);
+    background: #17152F;
+    color: var(--ink);
 }
 
-button, input, select, textarea {
-    font-family: inherit;
+button,
+input,
+select,
+textarea {
+    font: inherit;
 }
 
-button {
-    cursor: pointer;
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* ==========================================
-   MAIN BACKGROUND
-========================================== */
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   MAIN PAGE BACKGROUND
+========================================= */
 
 .auth-shell {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 35px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(16, 56, 45, 0.76),
-            rgba(22, 76, 59, 0.58)
-        ),
-        url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1600")
-        center/cover no-repeat fixed;
-}
-
-/* ==========================================
-   AUTHENTICATION CARD
-========================================== */
-
-.auth-card {
-    width: min(1100px, 100%);
-    min-height: 700px;
-    height: min(800px, calc(100vh - 70px));
+    padding: 45px 20px;
     position: relative;
     overflow: hidden;
-    border-radius: 20px;
-    background: white;
-    box-shadow: 0 25px 80px rgba(0,0,0,.22);
+    isolation: isolate;
 }
 
-/* ==========================================
-   FORM PANELS
-========================================== */
+.auth-background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
 
-.form-panel {
-    position: absolute;
-    top: 0;
-    width: 50%;
-    height: 100%;
-    overflow-y: auto;
-
-    /* DIFFERENT BACKGROUND FOR BOTH FORMS */
     background:
         linear-gradient(
-            rgba(250, 249, 244, 0.91),
-            rgba(250, 249, 244, 0.96)
+            120deg,
+            rgba(8, 10, 28, 0.18),
+            rgba(25, 18, 57, 0.12)
         ),
-        url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1200")
+        url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1800")
         center/cover no-repeat;
 
+    transform: scale(1.02);
+}
+
+.auth-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(128, 101, 255, 0.10),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(255, 145, 136, 0.08),
+            transparent 32%
+        );
+}
+
+
+/* =========================================
+   MAIN AUTH CARD
+========================================= */
+
+.auth-card {
+    width: min(1080px, 100%);
+    min-height: 690px;
+
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: #FAFAFE;
+
+    border-radius: 24px;
+    overflow: hidden;
+
+    box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================
+   FORM PANELS
+========================================= */
+
+.form-panel {
+    min-width: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 48px;
+
     transition:
-        transform .85s cubic-bezier(.77,0,.18,1),
-        opacity .65s ease;
+        opacity 0.45s ease,
+        transform 0.65s ease;
 }
 
 .login-panel {
-    left: 0;
-    z-index: 2;
+    grid-column: 1;
+    grid-row: 1;
 }
 
 .register-panel {
-    left: 0;
-    z-index: 1;
-    opacity: 0;
-    transform: translateX(0);
-    pointer-events: none;
+    grid-column: 2;
+    grid-row: 1;
 }
 
-.auth-card.active .login-panel {
-    transform: translateX(100%);
-    opacity: 0;
-    pointer-events: none;
+.auth-form {
+    width: 100%;
+    max-width: 390px;
 }
 
-.auth-card.active .register-panel {
-    transform: translateX(100%);
-    opacity: 1;
-    z-index: 3;
-    pointer-events: auto;
-}
 
-/* ==========================================
-   FORM CONTENT
-========================================== */
+/* =========================================
+   FORM HEADING
+========================================= */
 
-.form-content {
-    position: relative;
-    z-index: 1;
-    width: min(390px, 82%);
-    margin: 0 auto;
-    padding: 65px 0 35px;
-}
+.form-eyebrow {
+    display: block;
 
-.register-content {
-    padding-top: 32px;
-}
+    color: var(--purple);
 
-.mobile-logo {
-    display: none;
-}
-
-.form-icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    background: #E7EFE8;
-    color: var(--green);
-    border-radius: 14px;
-    font-size: 25px;
-    margin-bottom: 22px;
-}
-
-.form-subtitle {
-    color: #B77C4E;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 2.5px;
-    margin-bottom: 12px;
+    letter-spacing: 2px;
+
+    margin-bottom: 13px;
 }
 
-.form-content h1 {
+.auth-form h1 {
     font-family: var(--heading);
-    font-size: clamp(34px, 3.5vw, 44px);
+
+    font-size: clamp(30px, 3vw, 39px);
+    line-height: 1.2;
+
+    color: #191D38;
     font-weight: 600;
-    color: var(--dark);
 }
 
-.form-content h1 span {
-    color: var(--orange);
+.auth-form h1 span {
+    color: var(--purple);
     font-style: italic;
 }
 
-.form-description {
+.form-intro {
     color: var(--muted);
+
     font-size: 12px;
-    line-height: 1.8;
-    margin: 12px 0 28px;
+    line-height: 1.7;
+
+    margin: 11px 0 26px;
 }
 
-/* ==========================================
-   INPUT FIELDS
-========================================== */
+
+/* =========================================
+   FORM INPUTS
+========================================= */
 
 .form-group {
     margin-bottom: 17px;
+    min-width: 0;
 }
 
 .form-group label,
-.password-label label {
+.label-row label {
     display: block;
+
+    color: #373B57;
+
     font-size: 11px;
     font-weight: 700;
-    color: #43574B;
+
     margin-bottom: 8px;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
+    display: block;
+
     width: 100%;
+    min-width: 0;
     height: 48px;
+
     padding: 0 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: rgba(255,255,255,.96);
-    color: var(--text);
-    outline: none;
+
+    border: 1px solid #E5E6EF;
+    border-radius: 9px;
+
+    background: #FFFFFF;
+    color: #282B46;
+
     font-size: 12px;
-    transition: .3s;
+
+    outline: none;
+
+    transition: all 0.25s ease;
 }
 
 .form-group textarea {
+    height: auto;
     min-height: 85px;
-    padding-top: 13px;
+
+    padding: 12px 14px;
     resize: vertical;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #B1BBB4;
+    color: #B0B3C2;
+    font-size: 11px;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: var(--green);
-    box-shadow: 0 0 0 4px rgba(22,76,59,.07);
+    border-color: var(--purple);
+
+    box-shadow:
+        0 0 0 4px rgba(128, 101, 255, 0.10);
 }
 
 .form-group select {
+    appearance: none;
     cursor: pointer;
+
+    padding-right: 36px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238065FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 14px center;
 }
 
-/* ==========================================
-   PASSWORD
-========================================== */
 
-.password-wrapper {
+/* =========================================
+   FORGOT PASSWORD
+========================================= */
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.forgot-link {
+    color: var(--purple);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: var(--coral);
+}
+
+
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
+
+.password-box {
     position: relative;
 }
 
-.password-wrapper input {
+.password-box input {
     padding-right: 60px;
 }
 
-.toggle-password {
+.password-toggle {
     position: absolute;
-    right: 12px;
+
     top: 50%;
+    right: 13px;
+
     transform: translateY(-50%);
-    background: none;
+
     border: none;
-    color: var(--green);
+    background: transparent;
+
+    color: var(--purple);
+
     font-size: 10px;
     font-weight: 800;
-}
 
-/* ==========================================
-   REMEMBER ME
-========================================== */
-
-.remember-row {
-    margin: 18px 0 22px;
-}
-
-.remember-label {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #78857C;
-    font-size: 11px;
     cursor: pointer;
 }
 
-.remember-label input {
-    accent-color: var(--green);
+.password-toggle:hover {
+    color: var(--coral);
 }
 
-/* ==========================================
-   BUTTON
-========================================== */
 
-.auth-button {
+/* =========================================
+   CHECKBOXES
+========================================= */
+
+.remember-option,
+.terms-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    color: #85899E;
+
+    font-size: 10px;
+    line-height: 1.6;
+
+    cursor: pointer;
+}
+
+.remember-option {
+    margin: 4px 0 22px;
+}
+
+.terms-option {
+    margin: 8px 0 18px;
+}
+
+.remember-option input,
+.terms-option input {
+    width: 15px;
+    height: 15px;
+
+    margin-top: 1px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--purple);
+}
+
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.primary-button {
     width: 100%;
-    height: 51px;
+    height: 50px;
+
     border: none;
-    border-radius: 8px;
-    background: var(--green);
+    border-radius: 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
     color: white;
+
+    background:
+        linear-gradient(
+            110deg,
+            #7055F4,
+            #987DFF
+        );
+
+    box-shadow:
+        0 9px 22px rgba(128, 101, 255, 0.23);
+
     font-size: 12px;
     font-weight: 800;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
+    cursor: pointer;
 
-    transition: .3s;
+    transition: all 0.3s ease;
 }
 
-.auth-button span {
+.primary-button span {
     font-size: 19px;
-    transition: .3s;
+    transition: transform 0.3s ease;
 }
 
-.auth-button:hover {
-    background: var(--dark);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(22,76,59,.16);
+.primary-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 14px 28px rgba(128, 101, 255, 0.32);
 }
 
-.auth-button:hover span {
+.primary-button:hover span {
     transform: translateX(5px);
 }
 
-/* ==========================================
-   FORM MESSAGE
-========================================== */
-
-.form-message {
-    min-height: 18px;
-    margin-top: 12px;
-    font-size: 11px;
-    line-height: 1.5;
+.primary-button:active {
+    transform: scale(0.98);
 }
 
-.form-message.success {
-    color: var(--green);
+
+/* =========================================
+   REGISTRATION FORM
+========================================= */
+
+.register-form .form-intro {
+    margin-bottom: 19px;
 }
 
-.form-message.error {
-    color: #C44B4B;
+.register-form .form-group {
+    margin-bottom: 12px;
 }
 
-/* ==========================================
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.role-fields[hidden] {
+    display: none !important;
+}
+
+.role-fields {
+    animation: fieldEnter 0.3s ease both;
+}
+
+
+/* =========================================
+   ACCOUNT DETAILS DIVIDER
+========================================= */
+
+.form-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 17px 0;
+}
+
+.form-divider::before,
+.form-divider::after {
+    content: "";
+
+    height: 1px;
+    flex: 1;
+
+    background: #E5E6EF;
+}
+
+.form-divider span {
+    white-space: nowrap;
+
+    color: #9699AC;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================
    SLIDING WELCOME PANEL
-========================================== */
+========================================= */
 
 .welcome-panel {
     position: absolute;
+
     z-index: 5;
+
     top: 0;
     left: 50%;
+
     width: 50%;
     height: 100%;
+
     overflow: hidden;
 
-    background: var(--green);
+    color: white;
 
-    transition: transform .85s cubic-bezier(.77,0,.18,1);
+    /*
+       CLEAR FOOD DONATION IMAGE
+       Reduced overlay opacity
+    */
+
+    background:
+        url("https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1600")
+        center/cover no-repeat;
+
+    transition:
+        transform 0.85s cubic-bezier(0.77, 0, 0.18, 1);
 }
 
-.auth-card.active .welcome-panel {
-    transform: translateX(-100%);
-}
 
-/* ORIGINAL KINDLINK BACKGROUND */
+/* LIGHT IMAGE OVERLAY */
 
-.welcome-background {
+.welcome-panel::before {
+    content: "";
+
     position: absolute;
     inset: 0;
 
     background:
         linear-gradient(
-            180deg,
-            rgba(9,39,29,.35),
-            rgba(9,39,29,.88)
-        ),
-        url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1200")
-        center/cover no-repeat;
-
-    transform: scale(1.02);
+            135deg,
+            rgba(20, 15, 50, 0.22),
+            rgba(20, 15, 50, 0.38)
+        );
 }
 
-/* ==========================================
-   WELCOME CONTENT
-========================================== */
+
+/* =========================================
+   PANEL CONTENT
+========================================= */
 
 .welcome-content {
     position: absolute;
+
     inset: 0;
     z-index: 2;
-    padding: 45px 9%;
+
+    padding: 43px 9%;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 
-    color: white;
-
     transition:
-        opacity .35s ease,
-        transform .5s ease;
+        opacity 0.35s ease,
+        transform 0.55s ease;
+}
+
+.welcome-login {
+    opacity: 1;
+    transform: translateX(0);
 }
 
 .welcome-register {
     opacity: 0;
+
+    transform: translateX(35px);
+
     pointer-events: none;
-    transform: translateX(25px);
 }
 
-.auth-card.active .welcome-login {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(-25px);
-}
 
-.auth-card.active .welcome-register {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(0);
-}
+/* =========================================
+   PANEL LOGO
+========================================= */
 
-.welcome-logo {
-    font-size: 30px;
+.panel-logo {
+    width: fit-content;
+
+    color: white;
+
+    font-size: 27px;
     font-weight: 800;
-    letter-spacing: -1.5px;
+    letter-spacing: -1px;
+
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 
-.welcome-logo span {
-    color: var(--orange);
+.panel-logo span {
+    color: var(--coral);
 }
 
-.welcome-message {
-    max-width: 430px;
+
+/* =========================================
+   PANEL MESSAGE
+========================================= */
+
+.welcome-copy {
+    max-width: 390px;
+    margin: auto 0;
 }
 
-.welcome-tag {
-    color: #F1C49F;
-    font-size: 10px;
+.panel-tag {
+    display: block;
+
+    color: #F1DFFF;
+
+    font-size: 9px;
     font-weight: 800;
     letter-spacing: 2px;
-    line-height: 1.8;
-    margin-bottom: 23px;
+
+    margin-bottom: 22px;
 }
 
-.welcome-message h2 {
+.welcome-copy h2 {
     font-family: var(--heading);
-    font-size: clamp(37px, 4vw, 55px);
-    line-height: 1.18;
+
+    font-size: clamp(34px, 3.6vw, 48px);
     font-weight: 600;
+    line-height: 1.2;
+
+    text-shadow:
+        0 3px 15px rgba(0,0,0,0.2);
 }
 
-.welcome-message h2 span {
-    color: #F0B889;
-    font-style: italic;
+.welcome-copy h2 em {
+    color: var(--coral);
+    font-weight: 500;
 }
 
-.welcome-message > p:not(.welcome-tag) {
-    max-width: 350px;
-    margin-top: 22px;
-    color: rgba(255,255,255,.82);
-    font-size: 13px;
+.welcome-copy p {
+    max-width: 310px;
+
+    color: rgba(255,255,255,0.95);
+
+    font-size: 12px;
     line-height: 1.9;
+
+    margin-top: 20px;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,0.3);
 }
 
-/* ==========================================
-   OUTLINE BUTTON
-========================================== */
+
+/* =========================================
+   PANEL BUTTON
+========================================= */
+
+.panel-action p {
+    font-size: 11px;
+
+    color: white;
+
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,0.3);
+}
 
 .outline-button {
-    margin-top: 30px;
-    padding: 14px 22px;
-    border: 1px solid rgba(255,255,255,.7);
-    border-radius: 7px;
+    min-width: 165px;
+    height: 43px;
+
+    padding: 0 19px;
+
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.08);
+
     color: white;
-    background: transparent;
+
     font-size: 11px;
-    font-weight: 800;
-    transition: .3s;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(5px);
+
+    transition: all 0.3s ease;
 }
 
 .outline-button span {
     margin-left: 10px;
-    font-size: 16px;
 }
 
 .outline-button:hover {
     background: white;
-    color: var(--green);
+    color: var(--purple-dark);
+
+    transform: translateY(-3px);
 }
 
-.welcome-footer {
-    font-size: 11px;
-    color: rgba(255,255,255,.8);
-    letter-spacing: .3px;
+
+/* =========================================
+   PANEL FOOTER
+========================================= */
+
+.panel-footer {
+    color: rgba(255,255,255,0.9);
+
+    font-size: 10px;
+    letter-spacing: 0.5px;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,0.3);
 }
 
-/* ==========================================
+
+/* =========================================
+   SLIDING ANIMATION
+========================================= */
+
+.auth-card.show-register .welcome-panel {
+    transform: translateX(-100%);
+}
+
+.auth-card.show-register .welcome-login {
+    opacity: 0;
+
+    transform: translateX(-35px);
+
+    pointer-events: none;
+}
+
+.auth-card.show-register .welcome-register {
+    opacity: 1;
+
+    transform: translateX(0);
+
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   FORM VISIBILITY ANIMATION
+========================================= */
+
+.login-panel,
+.register-panel {
+    transition:
+        opacity 0.45s ease,
+        transform 0.65s ease;
+}
+
+.auth-card.show-register .login-panel {
+    opacity: 0;
+
+    transform: translateX(-25px);
+
+    pointer-events: none;
+}
+
+.auth-card:not(.show-register) .register-panel {
+    opacity: 0;
+
+    transform: translateX(25px);
+
+    pointer-events: none;
+}
+
+.auth-card.show-register .register-panel {
+    opacity: 1;
+
+    transform: translateX(0);
+
+    pointer-events: auto;
+}
+
+
+/* =========================================
    MOBILE SWITCH
-========================================== */
+========================================= */
 
-.mobile-switch {
+.mobile-switch,
+.mobile-logo {
     display: none;
 }
 
-/* ==========================================
-   TABLET
-========================================== */
 
-@media (max-width: 850px) {
+/* =========================================
+   PAGE FOOTER
+========================================= */
+
+.page-credit {
+    position: absolute;
+
+    bottom: 15px;
+
+    color: rgba(255,255,255,0.75);
+
+    font-size: 9px;
+    letter-spacing: 1.6px;
+}
+
+.page-credit span {
+    color: var(--coral);
+}
+
+
+/* =========================================
+   FIELD ANIMATION
+========================================= */
+
+@keyframes fieldEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
 
     .auth-shell {
-        padding: 20px;
+        padding: 25px 15px;
     }
 
     .auth-card {
-        height: calc(100vh - 40px);
-        min-height: 650px;
+        min-height: 720px;
     }
 
-    .form-content {
-        width: 84%;
+    .form-panel {
+        padding: 35px 25px;
     }
 
     .welcome-content {
         padding: 35px 8%;
     }
 
-    .welcome-message h2 {
-        font-size: 38px;
+    .welcome-copy h2 {
+        font-size: 34px;
     }
+
 }
 
-/* ==========================================
-   MOBILE
-========================================== */
 
-@media (max-width: 650px) {
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 680px) {
 
     .auth-shell {
-        display: block;
-        padding: 0;
-        background:
-            linear-gradient(
-                rgba(16,56,45,.35),
-                rgba(16,56,45,.35)
-            ),
-            url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1000")
-            center/cover fixed;
+        min-height: 100vh;
+
+        padding: 18px 12px 40px;
+
+        align-items: flex-start;
     }
 
     .auth-card {
-        width: 100%;
-        min-height: 100vh;
-        height: auto;
-        border-radius: 0;
+        display: block;
+
+        min-height: auto;
+
+        border-radius: 18px;
         overflow: hidden;
-        box-shadow: none;
     }
 
     .welcome-panel {
@@ -558,89 +887,107 @@ button {
     }
 
     .form-panel {
-        position: relative;
-        width: 100%;
-        min-height: 100vh;
-        height: auto;
-        overflow: visible;
-        padding: 25px 0;
-        transform: none !important;
-        transition: none;
-    }
-
-    .login-panel {
-        display: block;
-    }
-
-    .register-panel {
         display: none;
-        opacity: 1;
-        pointer-events: auto;
+
+        min-height: 650px;
+
+        padding: 32px 24px;
     }
 
-    .auth-card.active .login-panel {
+    .auth-card:not(.show-register) .login-panel {
+        display: flex;
+    }
+
+    .auth-card.show-register .register-panel {
+        display: flex;
+    }
+
+    .auth-card.show-register .login-panel {
         display: none;
-        opacity: 1;
     }
 
-    .auth-card.active .register-panel {
-        display: block;
-        transform: none;
+    .auth-card:not(.show-register) .register-panel {
+        display: none;
     }
 
-    .form-content,
-    .register-content {
-        width: 86%;
-        padding: 20px 0 35px;
+    .auth-form {
+        max-width: 430px;
     }
 
     .mobile-logo {
-        display: block;
-        padding: 10px 7%;
-        font-size: 25px;
+        display: inline-block;
+
+        color: #242541;
+
+        font-size: 24px;
         font-weight: 800;
-        color: var(--green);
+
+        margin-bottom: 34px;
     }
 
     .mobile-logo span {
-        color: var(--orange);
-    }
-
-    .form-content h1 {
-        font-size: 37px;
+        color: var(--purple);
     }
 
     .mobile-switch {
         display: block;
+
         text-align: center;
-        color: var(--muted);
+
+        color: #8D91A5;
+
         font-size: 11px;
-        margin-top: 24px;
+
+        margin-top: 22px;
     }
 
-    .mobile-switch button {
-        border: none;
-        background: transparent;
-        color: var(--green);
+    .mobile-switch a {
+        color: var(--purple);
         font-weight: 800;
-        margin-left: 5px;
+
+        margin-left: 4px;
     }
+
+    .page-credit {
+        bottom: 12px;
+    }
+
 }
 
-/* SMALL MOBILE */
 
-@media (max-width: 380px) {
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
-    .form-content h1 {
-        font-size: 32px;
+@media (max-width: 430px) {
+
+    .form-panel {
+        padding: 28px 19px;
     }
 
-    .form-group input,
-    .form-group select {
-        height: 45px;
+    .auth-form h1 {
+        font-size: 31px;
     }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
 }
 
-[hidden] {
-    display: none !important;
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
