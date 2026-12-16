@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Donor Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/food-donor-dashboard.css">
+    <script src="../js/food-donor-dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="../index.html" class="brand">
+                KindLink<span>.</span>
+            </a>
+
+            <div class="profile-mini">
+                <div class="profile-avatar">D</div>
+                <div>
+                    <strong>Food Donor</strong>
+                    <small>Donor Account</small>
+                </div>
+            </div>
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <nav class="side-nav">
+                <a href="#overview" class="active">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="#my-donations">
+                    <span>🥗</span> My Donations
+                </a>
+
+                <a href="#add-donation">
+                    <span>＋</span> Add Donation
+                </a>
+
+                <a href="#requests">
+                    <span>↗</span> Collection Requests
+                </a>
+            </nav>
+
+            <p class="menu-label">ACCOUNT</p>
+
+            <nav class="side-nav">
+                <a href="#profile">
+                    <span>♙</span> My Profile
+                </a>
+
+                <a href="../index.html">
+                    <span>⌂</span> Back to Website
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-message">
+                    <span>💜</span>
+                    <strong>Your kindness matters.</strong>
+                    <p>Every responsible donation can make a difference.</p>
+                </div>
+
+                <a href="login.html" class="logout-link">
+                    ↪ Log Out
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle sidebar">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    Dashboard <span>/</span> Overview
+                </div>
+
+                <div class="topbar-right">
+                    <div class="today-date" id="todayDate"></div>
+                    <div class="top-avatar">D</div>
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+            <section class="dashboard-section" id="overview">
+
+                <div class="welcome-row">
+                    <div>
+                        <span class="eyebrow">DONOR WORKSPACE</span>
+                        <h1>Welcome back, <span>Food Donor!</span></h1>
+                        <p>Here's what's happening with your food donations.</p>
+                    </div>
+
+                    <a href="#add-donation" class="add-button">
+                        <span>＋</span> Add New Donation
+                    </a>
+                </div>
+
+
+                <!-- STAT CARDS -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Donations</span>
+                            <span class="stat-icon lavender">🥗</span>
+                        </div>
+                        <h2 id="totalDonations">0</h2>
+                        <p>All your listed donations</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Available</span>
+                            <span class="stat-icon coral">◉</span>
+                        </div>
+                        <h2 id="availableDonations">0</h2>
+                        <p>Currently open for requests</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending Requests</span>
+                            <span class="stat-icon yellow">↗</span>
+                        </div>
+                        <h2 id="pendingRequests">0</h2>
+                        <p>Awaiting your review</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Completed</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <h2 id="completedDonations">0</h2>
+                        <p>Successfully completed</p>
+                    </article>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+                <div class="section-title">
+                    <div>
+                        <span class="eyebrow">QUICK ACTIONS</span>
+                        <h2>What would you like to do?</h2>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="#add-donation" class="quick-card">
+                        <div class="quick-icon">＋</div>
+                        <div>
+                            <strong>List Food</strong>
+                            <p>Add surplus food details.</p>
+                        </div>
+                        <span class="quick-arrow">↗</span>
+                    </a>
+
+                    <a href="#my-donations" class="quick-card">
+                        <div class="quick-icon">▤</div>
+                        <div>
+                            <strong>View Donations</strong>
+                            <p>Manage your food listings.</p>
+                        </div>
+                        <span class="quick-arrow">↗</span>
+                    </a>
+
+                    <a href="#requests" class="quick-card">
+                        <div class="quick-icon">♡</div>
+                        <div>
+                            <strong>Review Requests</strong>
+                            <p>Check organization requests.</p>
+                        </div>
+                        <span class="quick-arrow">↗</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- MY DONATIONS -->
+            <section class="dashboard-section" id="my-donations">
+
+                <div class="section-title">
+                    <div>
+                        <span class="eyebrow">YOUR FOOD LISTINGS</span>
+                        <h2>My Donations</h2>
+                        <p>Manage and monitor your listed food donations.</p>
+                    </div>
+
+                    <a href="#add-donation" class="text-link">
+                        + Add Donation
+                    </a>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>FOOD ITEM</th>
+                                <th>QUANTITY</th>
+                                <th>AVAILABLE UNTIL</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="donationTableBody">
+
+                            <tr class="empty-row">
+                                <td colspan="5">
+                                    <div class="empty-state">
+                                        <span>🥗</span>
+                                        <strong>No donations yet</strong>
+                                        <p>Your food listings will appear here.</p>
+                                        <a href="#add-donation">Add your first donation</a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADD DONATION -->
+            <section class="dashboard-section" id="add-donation">
+
+                <div class="section-title">
+                    <div>
+                        <span class="eyebrow">SHARE SOMETHING GOOD</span>
+                        <h2>Add a Food Donation</h2>
+                        <p>Provide accurate details so organizations can review your listing.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-container">
+
+                    <form id="donationForm">
+
+                        <div class="form-heading">
+                            <span>🍲</span>
+                            <div>
+                                <h3>Food Information</h3>
+                                <p>Tell us about the food you want to share.</p>
+                            </div>
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="foodName">Food Name *</label>
+                                <input type="text" id="foodName"
+                                    placeholder="Example: Vegetable Rice"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="foodCategory">Food Category *</label>
+                                <select id="foodCategory" required>
+                                    <option value="">Select category</option>
+                                    <option>Cooked Meals</option>
+                                    <option>Fruits & Vegetables</option>
+                                    <option>Bakery Items</option>
+                                    <option>Packaged Food</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="foodQuantity">Quantity *</label>
+                                <input type="number" id="foodQuantity"
+                                    min="1" placeholder="Example: 20" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="quantityUnit">Quantity Unit *</label>
+                                <select id="quantityUnit" required>
+                                    <option value="">Select unit</option>
+                                    <option>Servings</option>
+                                    <option>Kg</option>
+                                    <option>Packets</option>
+                                    <option>Boxes</option>
+                                    <option>Litres</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="preparedAt">Prepared Date & Time *</label>
+                                <input type="datetime-local" id="preparedAt" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="availableUntil">Collection Deadline *</label>
+                                <input type="datetime-local" id="availableUntil" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="storageDetails">Storage Conditions *</label>
+                                <textarea id="storageDetails"
+                                    rows="3"
+                                    placeholder="Explain how the food has been stored."
+                                    required></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="ingredients">Ingredients *</label>
+                                <textarea id="ingredients"
+                                    rows="3"
+                                    placeholder="List the main ingredients."
+                                    required></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="allergens">Allergen Information *</label>
+                                <textarea id="allergens"
+                                    rows="2"
+                                    placeholder="Mention known allergens, or state 'None known' only if accurate."
+                                    required></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="pickupAddress">Collection Address *</label>
+                                <textarea id="pickupAddress"
+                                    rows="2"
+                                    placeholder="Enter the collection address."
+                                    required></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="foodNotes">Additional Notes</label>
+                                <textarea id="foodNotes"
+                                    rows="3"
+                                    placeholder="Any other important information?"></textarea>
+                            </div>
+
+                        </div>
+
+
+                        <div class="safety-confirmation">
+
+                            <h4>🛡️ Food Safety Declaration</h4>
+
+                            <p>
+                                I confirm that the information provided is
+                                accurate to the best of my knowledge. I will
+                                not list food that I suspect is unsafe to eat.
+                                I understand that organizations must review
+                                food information and follow appropriate
+                                food-safety checks before collection.
+                            </p>
+
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="safetyAgreement" required>
+                                <span>I agree to this food-safety declaration. *</span>
+                            </label>
+
+                        </div>
+
+
+                        <div class="form-actions">
+                            <button type="reset" class="cancel-button">
+                                Clear Form
+                            </button>
+
+                            <button type="submit" class="submit-button">
+                                Publish Donation <span>↗</span>
+                            </button>
+                        </div>
+
+                        <p class="form-message" id="formMessage"
+                            aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- COLLECTION REQUESTS -->
+            <section class="dashboard-section" id="requests">
+
+                <div class="section-title">
+                    <div>
+                        <span class="eyebrow">ORGANIZATION CONNECTIONS</span>
+                        <h2>Collection Requests</h2>
+                        <p>Review requests submitted by recipient organizations.</p>
+                    </div>
+                </div>
+
+                <div class="request-empty">
+                    <div>📬</div>
+                    <h3>No requests yet</h3>
+                    <p>
+                        When an organization requests one of your donations,
+                        its details will appear here.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE -->
+            <section class="dashboard-section" id="profile">
+
+                <div class="section-title">
+                    <div>
+                        <span class="eyebrow">YOUR ACCOUNT</span>
+                        <h2>My Profile</h2>
+                        <p>Your donor account information.</p>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-avatar large">D</div>
+                    <div>
+                        <h3>Food Donor</h3>
+                        <p>Donor profile details will be connected to your registered account.</p>
+                        <span class="profile-status">Donor Account</span>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <span>© 2026 KindLink</span>
+                <span>Share Food. Share Kindness. <strong>♥</strong></span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

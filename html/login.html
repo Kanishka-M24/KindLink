@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | KindLink</title>
+
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+
+    <div class="auth-page">
+
+        <!-- LEFT VISUAL SECTION -->
+        <section class="auth-visual">
+
+            <div class="visual-overlay"></div>
+
+            <div class="visual-content">
+
+                <a href="../index.html" class="auth-logo">
+                    Kind<span>Link</span>
+                </a>
+
+                <div class="visual-message">
+
+                    <span class="visual-tag">
+                        A LITTLE KINDNESS GOES A LONG WAY
+                    </span>
+
+                    <h1>
+                        Be the reason
+                        <span>someone smiles today.</span>
+                    </h1>
+
+                    <p>
+                        Every small act of kindness creates
+                        a ripple of positive change.
+                        Welcome back to a community that cares.
+                    </p>
+
+                </div>
+
+                <div class="visual-footer">
+                    <span>♥</span>
+                    Together, let's make a difference.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+        <section class="auth-form-section">
+
+            <div class="auth-top">
+                <a href="../index.html">← Back to Home</a>
+            </div>
+
+            <div class="login-container">
+
+                <div class="form-heading">
+
+                    <span class="form-icon">✦</span>
+
+                    <p class="form-subtitle">WELCOME BACK</p>
+
+                    <h2>Sign in to <span>KindLink.</span></h2>
+
+                    <p class="form-description">
+                        Continue your journey of making a difference.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <!-- USER ROLE -->
+                    <div class="form-group">
+
+                        <label for="userRole">
+                            I am signing in as
+                        </label>
+
+                        <select id="userRole" name="userRole" required>
+
+                            <option value="" disabled selected>
+                                Select your role
+                            </option>
+
+                            <option value="donor">
+                                Food Donor
+                            </option>
+
+                            <option value="ngo">
+                                NGO / Food Recipient
+                            </option>
+
+                            <option value="volunteer">
+                                Volunteer
+                            </option>
+
+                            <option value="organization">
+                                Organization
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+
+                        <div class="password-label">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <a href="#" class="forgot-link">
+                                Forgot password?
+                            </a>
+
+                        </div>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REMEMBER ME -->
+                    <div class="remember-row">
+
+                        <label class="remember-label">
+
+                            <input type="checkbox" id="rememberMe">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+                    <button type="submit" class="auth-submit">
+                        Sign In <span>→</span>
+                    </button>
+
+
+                    <!-- REGISTER LINK -->
+                    <p class="signup-text">
+                        Don't have an account?
+                        <a href="register.html">
+                            Create an account
+                        </a>
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <div class="auth-bottom">
+                © 2026 KindLink. Made with kindness.
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script src="../js/auth.js"></script>
+
+</body>
+</html>

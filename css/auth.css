@@ -1,0 +1,918 @@
+
+/* ==========================================
+   KINDLINK AUTHENTICATION DESIGN SYSTEM
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --auth-green: #164C3B;
+    --auth-dark: #10382D;
+    --auth-orange: #E99B65;
+    --auth-cream: #FAF9F4;
+    --auth-white: #FFFFFF;
+    --auth-text: #263B32;
+    --auth-muted: #89948D;
+    --auth-border: #E6E9E2;
+    --auth-font: 'DM Sans', sans-serif;
+    --auth-heading: 'Playfair Display', serif;
+}
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--auth-font);
+    background: var(--auth-cream);
+    color: var(--auth-text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.auth-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   LEFT VISUAL PANEL
+========================================== */
+
+.auth-visual {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(9, 39, 29, 0.35),
+            rgba(9, 39, 29, 0.88)
+        ),
+        url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1200")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: stretch;
+}
+
+.visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(16, 56, 45, 0.35),
+        transparent 65%
+    );
+}
+
+.visual-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    padding: 48px 9% 38px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-logo {
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.auth-logo span {
+    color: var(--auth-orange);
+}
+
+.visual-message {
+    max-width: 530px;
+    animation: authFade 0.9s ease;
+}
+
+.visual-tag {
+    display: inline-block;
+    color: #F1C49F;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.visual-message h1 {
+    color: white;
+    font-family: var(--auth-heading);
+    font-size: clamp(42px, 4.3vw, 63px);
+    line-height: 1.16;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.visual-message h1 span {
+    display: block;
+    color: #F0B889;
+    font-style: italic;
+}
+
+.visual-message p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+    line-height: 2;
+    max-width: 390px;
+    margin-top: 25px;
+}
+
+.visual-footer {
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+.visual-footer span {
+    color: var(--auth-orange);
+    margin-right: 8px;
+    font-size: 17px;
+}
+
+
+/* ==========================================
+   RIGHT FORM PANEL
+========================================== */
+
+.auth-form-section {
+    min-height: 100vh;
+    position: relative;
+
+    padding: 35px 9% 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(233, 155, 101, 0.09),
+            transparent 32%
+        ),
+        var(--auth-cream);
+}
+
+.auth-top {
+    position: absolute;
+    top: 38px;
+    right: 9%;
+}
+
+.auth-top a {
+    font-size: 12px;
+    font-weight: 600;
+    color: #7A887F;
+    transition: 0.3s;
+}
+
+.auth-top a:hover {
+    color: var(--auth-green);
+}
+
+
+/* ==========================================
+   LOGIN CONTAINER
+========================================== */
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    margin: 45px auto 35px;
+    animation: authFade 0.8s ease;
+}
+
+.form-heading {
+    margin-bottom: 37px;
+}
+
+.form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: #E7EFE8;
+    color: var(--auth-green);
+
+    border-radius: 13px;
+    font-size: 22px;
+
+    margin-bottom: 26px;
+}
+
+.form-subtitle {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #B77C4E;
+    margin-bottom: 13px;
+}
+
+.form-heading h2 {
+    font-family: var(--auth-heading);
+    font-size: clamp(30px, 3vw, 39px);
+    font-weight: 600;
+    letter-spacing: -0.7px;
+    color: var(--auth-dark);
+}
+
+.form-heading h2 span {
+    color: var(--auth-orange);
+    font-style: italic;
+}
+
+.form-description {
+    color: var(--auth-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+
+/* ==========================================
+   FORM FIELDS
+========================================== */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group > label,
+.password-label label {
+    display: block;
+    color: #43574B;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 53px;
+
+    padding: 0 16px;
+
+    background: white;
+    border: 1px solid var(--auth-border);
+    border-radius: 8px;
+
+    color: var(--auth-text);
+    font-size: 12px;
+
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #B1BBB4;
+}
+
+.form-group select {
+    appearance: none;
+    cursor: pointer;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23164C3B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 17px center;
+
+    padding-right: 40px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--auth-green);
+    box-shadow: 0 0 0 4px rgba(22, 76, 59, 0.07);
+}
+
+
+/* ==========================================
+   PASSWORD FIELD
+========================================== */
+
+.password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.password-label label {
+    margin-bottom: 0;
+}
+
+.forgot-link {
+    color: #B77C4E;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.forgot-link:hover {
+    color: var(--auth-green);
+}
+
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+
+    border: none;
+    background: transparent;
+
+    color: var(--auth-green);
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: var(--auth-orange);
+}
+
+
+/* ==========================================
+   REMEMBER ME
+========================================== */
+
+.remember-row {
+    display: flex;
+    align-items: center;
+    margin: 3px 0 25px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #78857C;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.remember-label input {
+    accent-color: var(--auth-green);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.auth-submit {
+    width: 100%;
+    height: 54px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--auth-green);
+    color: white;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    transition: all 0.3s ease;
+}
+
+.auth-submit span {
+    font-size: 19px;
+    transition: transform 0.3s;
+}
+
+.auth-submit:hover {
+    background: var(--auth-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(22, 76, 59, 0.17);
+}
+
+.auth-submit:hover span {
+    transform: translateX(5px);
+}
+
+.auth-submit:active {
+    transform: scale(0.98);
+}
+
+
+/* ==========================================
+   SIGNUP TEXT
+========================================== */
+
+.signup-text {
+    text-align: center;
+    color: #89948D;
+    font-size: 11px;
+    margin-top: 28px;
+}
+
+.signup-text a {
+    color: var(--auth-green);
+    font-weight: 800;
+    margin-left: 4px;
+}
+
+.signup-text a:hover {
+    color: var(--auth-orange);
+}
+
+
+/* ==========================================
+   BOTTOM FOOTER
+========================================== */
+
+.auth-bottom {
+    text-align: center;
+    color: #A4ADA6;
+    font-size: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes authFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 950px) {
+
+    .auth-page {
+        grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .visual-content {
+        padding: 40px 8%;
+    }
+
+    .auth-form-section {
+        padding: 35px 7%;
+    }
+
+    .visual-message h1 {
+        font-size: 43px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 700px) {
+
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        min-height: 310px;
+    }
+
+    .visual-content {
+        padding: 25px 7%;
+    }
+
+    .auth-logo {
+        font-size: 26px;
+    }
+
+    .visual-message {
+        margin: 35px 0;
+    }
+
+    .visual-tag {
+        font-size: 9px;
+        margin-bottom: 12px;
+    }
+
+    .visual-message h1 {
+        font-size: 37px;
+    }
+
+    .visual-message p {
+        font-size: 12px;
+        margin-top: 12px;
+    }
+
+    .visual-footer {
+        font-size: 10px;
+    }
+
+    .auth-form-section {
+        min-height: 650px;
+        padding: 80px 7% 25px;
+    }
+
+    .auth-top {
+        top: 25px;
+        right: 7%;
+    }
+
+    .login-container {
+        margin: 0 auto 35px;
+    }
+
+    .form-heading h2 {
+        font-size: 33px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+    .visual-message h1 {
+        font-size: 32px;
+    }
+
+    .form-heading h2 {
+        font-size: 29px;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 49px;
+    }
+
+}
+
+/* =========================================
+   KINDLINK REGISTRATION PAGE
+========================================= */
+
+/* Registration layout */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+}
+
+.auth-form-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 55px 7%;
+    background: #FAF9F4;
+    overflow-y: auto;
+}
+
+.auth-form-wrapper {
+    width: 100%;
+    max-width: 560px;
+    margin: auto;
+    padding: 20px 0;
+}
+
+
+/* Heading */
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-eyebrow {
+    display: inline-block;
+    color: #E18C54;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.form-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: #164C3B;
+    font-size: 34px;
+    margin-bottom: 9px;
+}
+
+.form-heading p {
+    color: #777D76;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Form groups */
+
+#registerForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+    min-width: 0;
+}
+
+#registerForm label {
+    color: #294C3E;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#registerForm input:not([type="checkbox"]),
+#registerForm select,
+#registerForm textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #E3E7DF;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #263C32;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+#registerForm input:not([type="checkbox"]),
+#registerForm select {
+    height: 47px;
+}
+
+#registerForm textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+#registerForm input:focus,
+#registerForm select:focus,
+#registerForm textarea:focus {
+    border-color: #39856A;
+    box-shadow: 0 0 0 3px rgba(57, 133, 106, 0.10);
+}
+
+#registerForm input::placeholder,
+#registerForm textarea::placeholder {
+    color: #A5ACA5;
+    font-size: 12px;
+}
+
+
+/* Two-column fields */
+
+#registerForm .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+
+/* Role-specific fields */
+
+#registerForm .role-fields[hidden] {
+    display: none !important;
+}
+
+#registerForm .role-fields {
+    animation: registerFade 0.3s ease;
+}
+
+@keyframes registerFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Divider */
+
+#registerForm .form-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 23px 0;
+}
+
+#registerForm .form-divider::before,
+#registerForm .form-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #E5E8E1;
+}
+
+#registerForm .form-divider span {
+    color: #8B958C;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+
+/* Terms and conditions */
+
+#registerForm .form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 7px 0 23px;
+}
+
+#registerForm .form-checkbox input {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    accent-color: #164C3B;
+    flex-shrink: 0;
+}
+
+#registerForm .form-checkbox label {
+    color: #777D76;
+    font-size: 11px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+
+/* Create account button */
+
+#registerForm .auth-button {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 9px;
+    background: #164C3B;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+#registerForm .auth-button:hover {
+    background: #10382D;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(22, 76, 59, 0.18);
+}
+
+#registerForm .auth-button span {
+    font-size: 19px;
+}
+
+
+/* Sign in link */
+
+#registerForm .auth-switch {
+    text-align: center;
+    color: #7C847D;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+#registerForm .auth-switch a {
+    color: #164C3B;
+    font-weight: 800;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+#registerForm .auth-switch a:hover {
+    color: #E18C54;
+}
+
+
+/* Back home */
+
+.auth-form-wrapper .back-home {
+    display: inline-block;
+    margin-top: 23px;
+    color: #7C847D;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-form-wrapper .back-home:hover {
+    color: #164C3B;
+}
+
+
+/* Registration responsive design */
+
+@media (max-width: 900px) {
+
+    .auth-visual {
+        display: none;
+    }
+
+    .auth-form-section {
+        width: 100%;
+        padding: 40px 7%;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .auth-form-section {
+        padding: 30px 6%;
+    }
+
+    .auth-form-wrapper {
+        padding: 10px 0;
+    }
+
+    .form-heading h2 {
+        font-size: 29px;
+    }
+
+    #registerForm .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
