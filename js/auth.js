@@ -1,6 +1,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // ELEMENTS
+
     const authCard = document.getElementById("authCard");
 
     const showRegister = document.getElementById("showRegister");
@@ -9,13 +11,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const mobileShowRegister = document.getElementById("mobileShowRegister");
     const mobileShowLogin = document.getElementById("mobileShowLogin");
 
-    const registerRole = document.getElementById("registerRole");
+    const registerForm = document.getElementById("registerForm");
+    const loginForm = document.getElementById("loginForm");
 
-    const individualFields = document.getElementById("individualFields");
-    const organizationFields = document.getElementById("organizationFields");
-    const volunteerFields = document.getElementById("volunteerFields");
 
-    // SWITCH FORMS
+    // SWITCH BETWEEN LOGIN AND REGISTER
 
     function openRegister() {
         authCard.classList.add("active");
@@ -29,13 +29,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     showRegister.addEventListener("click", openRegister);
     showLogin.addEventListener("click", openLogin);
+
     mobileShowRegister.addEventListener("click", openRegister);
     mobileShowLogin.addEventListener("click", openLogin);
+
+
+    // OPEN REGISTER DIRECTLY USING URL PARAMETER
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("mode") === "register") {
+        openRegister();
+    }
 
 
     // PASSWORD VISIBILITY
 
     document.querySelectorAll(".toggle-password").forEach(button => {
+
         button.addEventListener("click", () => {
 
             const input = document.getElementById(button.dataset.target);
@@ -49,76 +60,61 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         });
+
     });
-
-
-    // ROLE-BASED FIELDS
-
-    function updateRoleFields() {
-
-        const role = registerRole.value;
-
-        individualFields.hidden = role === "organization" || !role;
-        organizationFields.hidden = role !== "organization";
-        volunteerFields.hidden = role !== "volunteer";
-
-        document.querySelectorAll(
-            "#individualFields input, #organizationFields input, #organizationFields textarea, #volunteerFields input"
-        ).forEach(field => {
-            field.required = false;
-        });
-
-        if (role === "donor" || role === "ngo") {
-            document.getElementById("fullName").required = true;
-            document.getElementById("phone").required = true;
-            document.getElementById("address").required = true;
-        }
-
-        if (role === "volunteer") {
-            document.getElementById("fullName").required = true;
-            document.getElementById("phone").required = true;
-            document.getElementById("volunteerSkills").required = true;
-        }
-
-        if (role === "organization") {
-            document.getElementById("organizationName").required = true;
-            document.getElementById("organizationPhone").required = true;
-            document.getElementById("organizationAddress").required = true;
-        }
-    }
-
-    registerRole.addEventListener("change", updateRoleFields);
 
 
     // MESSAGES
 
     function showMessage(element, message, type) {
+
         element.textContent = message;
         element.className = "form-message " + type;
+
     }
 
     function clearMessages() {
+
         document.querySelectorAll(".form-message").forEach(message => {
+
             message.textContent = "";
             message.className = "form-message";
+
         });
+
     }
 
 
     // STORAGE
 
     function getUsers() {
-        return JSON.parse(localStorage.getItem("kindlinkUsers") || "[]");
+
+        return JSON.parse(
+            localStorage.getItem("kindlinkUsers") || "[]"
+        );
+
     }
 
     function saveUsers(users) {
-        localStorage.setItem("kindlinkUsers", JSON.stringify(users));
+
+        localStorage.setItem(
+            "kindlinkUsers",
+            JSON.stringify(users)
+        );
+
+    }
+
+
+    // NORMALIZE PHONE NUMBER
+
+    function normalizePhone(phone) {
+
+        return phone.replace(/\D/g, "");
+
     }
 
 
     // REGISTER
-
-    const registerForm = document.getElementById("registerForm");
 
     registerForm.addEventListener("submit", event => {
 
@@ -126,66 +122,134 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const message = document.getElementById("registerMessage");
 
-        updateRoleFields();
+        const name = document.getElementById("fullName").value.trim();
 
-        const role = registerRole.value;
-        const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+        const email = document.getElementById("registerEmail")
+            .value.trim().toLowerCase();
+
+        const phone = document.getElementById("phone").value.trim();
+
+        const normalizedPhone = normalizePhone(phone);
+
         const password = document.getElementById("registerPassword").value;
+
         const confirmPassword = document.getElementById("confirmPassword").value;
 
-        if (!role) {
-            showMessage(message, "Please select your role.", "error");
+
+        // VALIDATION
+
+        if (!name || !email || !phone || !password || !confirmPassword) {
+
+            showMessage(
+                message,
+                "Please fill in all the required fields.",
+                "error"
+            );
+
             return;
+
+        }
+
+        if (normalizedPhone.length < 10 || normalizedPhone.length > 15) {
+
+            showMessage(
+                message,
+                "Please enter a valid phone number.",
+                "error"
+            );
+
+            return;
+
         }
 
         if (password.length < 8) {
-            showMessage(message, "Password must contain at least 8 characters.", "error");
+
+            showMessage(
+                message,
+                "Password must contain at least 8 characters.",
+                "error"
+            );
+
             return;
+
         }
 
         if (password !== confirmPassword) {
-            showMessage(message, "Passwords do not match.", "error");
+
+            showMessage(
+                message,
+                "Passwords do not match.",
+                "error"
+            );
+
             return;
+
         }
+
+
+        // CHECK EXISTING USERS
 
         const users = getUsers();
 
-        if (users.some(user => user.email === email)) {
-            showMessage(message, "This email is already registered.", "error");
+        const emailExists = users.some(user =>
+            user.email === email
+        );
+
+        const phoneExists = users.some(user =>
+            normalizePhone(user.phone) === normalizedPhone
+        );
+
+
+        if (emailExists) {
+
+            showMessage(
+                message,
+                "This email address is already registered.",
+                "error"
+            );
+
             return;
+
         }
 
-        let profile = {};
+        if (phoneExists) {
 
-        if (role === "donor" || role === "ngo" || role === "volunteer") {
-            profile.name = document.getElementById("fullName").value.trim();
-            profile.phone = document.getElementById("phone").value.trim();
-            profile.address = document.getElementById("address").value.trim();
+            showMessage(
+                message,
+                "This phone number is already registered.",
+                "error"
+            );
+
+            return;
+
         }
 
-        if (role === "organization") {
-            profile.name = document.getElementById("organizationName").value.trim();
-            profile.phone = document.getElementById("organizationPhone").value.trim();
-            profile.address = document.getElementById("organizationAddress").value.trim();
-            profile.registrationNumber = document.getElementById("registrationNumber").value.trim();
-            profile.description = document.getElementById("organizationDescription").value.trim();
-        }
 
-        if (role === "volunteer") {
-            profile.skills = document.getElementById("volunteerSkills").value.trim();
-            profile.interests = document.getElementById("volunteerInterests").value.trim();
-        }
+        // CREATE ACCOUNT
 
         const newUser = {
+
             id: Date.now(),
-            role,
-            email,
-            password,
-            profile
+
+            name: name,
+
+            email: email,
+
+            phone: phone,
+
+            password: password,
+
+            createdAt: new Date().toISOString()
+
         };
 
+
         users.push(newUser);
+
         saveUsers(users);
+
+
+        // SUCCESS MESSAGE
 
         showMessage(
             message,
@@ -193,20 +257,26 @@ document.addEventListener("DOMContentLoaded", () => {
             "success"
         );
 
+
+        // RESET FORM
+
         registerForm.reset();
-        updateRoleFields();
+
+
+        // MOVE TO LOGIN
 
         setTimeout(() => {
+
             openLogin();
+
             document.getElementById("loginEmail").value = email;
+
         }, 1200);
 
     });
 
 
-    // LOGIN
-
-    const loginForm = document.getElementById("loginForm");
+    // LOGIN USING EMAIL OR PHONE NUMBER
 
     loginForm.addEventListener("submit", event => {
 
@@ -214,35 +284,63 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const message = document.getElementById("loginMessage");
 
-        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const identifier = document.getElementById("loginEmail")
+            .value.trim().toLowerCase();
+
         const password = document.getElementById("loginPassword").value;
+
 
         const users = getUsers();
 
-        const user = users.find(item =>
-            item.email === email && item.password === password
-        );
+
+        // FIND USER BY EMAIL OR PHONE
+
+        const user = users.find(item => {
+
+            const emailMatch = item.email === identifier;
+
+            const phoneMatch =
+                normalizePhone(item.phone) === normalizePhone(identifier);
+
+            return (emailMatch || phoneMatch) &&
+                   item.password === password;
+
+        });
+
 
         if (!user) {
+
             showMessage(
                 message,
-                "Invalid email or password. Please try again.",
+                "Invalid email/phone number or password.",
                 "error"
             );
+
             return;
+
         }
 
-        // SAVE CURRENT LOGIN SESSION
+
+        // SAVE LOGIN SESSION
 
         sessionStorage.setItem(
+
             "kindlinkCurrentUser",
+
             JSON.stringify({
+
                 id: user.id,
+
+                name: user.name,
+
                 email: user.email,
-                role: user.role,
-                profile: user.profile
+
+                phone: user.phone
+
             })
+
         );
+
 
         showMessage(
             message,
@@ -250,14 +348,15 @@ document.addEventListener("DOMContentLoaded", () => {
             "success"
         );
 
-        // GO TO HOME PAGE
+
+        // REDIRECT TO HOME PAGE
 
         setTimeout(() => {
+
             window.location.href = "../index.html";
+
         }, 800);
 
     });
-
-    updateRoleFields();
 
 });
