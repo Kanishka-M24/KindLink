@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================
-    // 1. GET HTML ELEMENTS
+    // 1. HTML ELEMENTS
     // =====================================
 
     const authCard = document.getElementById("authCard");
@@ -19,25 +19,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const accountType = document.getElementById("accountType");
     const ngoFields = document.getElementById("ngoFields");
 
+
     // =====================================
     // 2. SWITCH BETWEEN LOGIN AND REGISTER
     // =====================================
 
     function clearMessages() {
+
         document.querySelectorAll(".form-message").forEach(message => {
             message.textContent = "";
             message.className = "form-message";
         });
+
     }
 
     function openRegister() {
+
         authCard.classList.add("active");
         clearMessages();
+
     }
 
     function openLogin() {
+
         authCard.classList.remove("active");
         clearMessages();
+
     }
 
     showRegister?.addEventListener("click", openRegister);
@@ -46,12 +53,15 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileShowRegister?.addEventListener("click", openRegister);
     mobileShowLogin?.addEventListener("click", openLogin);
 
+
     // Open register panel from register.html?mode=register
+
     const params = new URLSearchParams(window.location.search);
 
     if (params.get("mode") === "register") {
         openRegister();
     }
+
 
     // =====================================
     // 3. PASSWORD VISIBILITY
@@ -66,16 +76,21 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!input) return;
 
             if (input.type === "password") {
+
                 input.type = "text";
                 button.textContent = "Hide";
+
             } else {
+
                 input.type = "password";
                 button.textContent = "Show";
+
             }
 
         });
 
     });
+
 
     // =====================================
     // 4. MESSAGE FUNCTION
@@ -90,8 +105,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+
     // =====================================
-    // 5. LOCAL STORAGE FUNCTIONS
+    // 5. LOCAL STORAGE
     // =====================================
 
     function getUsers() {
@@ -122,29 +138,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // Support older user records
+
+    // =====================================
+    // 6. HELPER FUNCTIONS
+    // =====================================
+
     function getUserPhone(user) {
-        return String(user.phone || user.profile?.phone || "");
+
+        return String(
+            user.phone || user.profile?.phone || ""
+        );
+
     }
 
     function getUserName(user) {
+
         return user.name || user.profile?.name || "";
+
     }
 
     function normalizePhone(phone) {
+
         return String(phone || "").replace(/\D/g, "");
+
     }
 
+
     // =====================================
-    // 6. NGO FIELD TOGGLE
+    // 7. NGO FIELD TOGGLE
     // =====================================
 
     function updateNGOFields() {
 
         const isNGO = accountType.value === "ngo";
 
+        // Show NGO fields only for NGO accounts
         ngoFields.hidden = !isNGO;
 
+        // Enable or disable NGO fields
         const ngoInputs = ngoFields.querySelectorAll(
             "input, select, textarea"
         );
@@ -154,11 +185,15 @@ document.addEventListener("DOMContentLoaded", () => {
             input.disabled = !isNGO;
 
             if (
+                input.id === "address" ||
                 input.id === "organizationName" ||
                 input.id === "registrationNumber" ||
-                input.id === "organizationType"
+                input.id === "organizationType" ||
+                input.id === "verificationDocument"
             ) {
+
                 input.required = isNGO;
+
             }
 
         });
@@ -167,11 +202,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     accountType.addEventListener("change", updateNGOFields);
 
-    // Set correct initial state
+    // Initial state
     updateNGOFields();
 
+
     // =====================================
-    // 7. REGISTRATION
+    // 8. REGISTRATION
     // =====================================
 
     registerForm.addEventListener("submit", event => {
@@ -181,7 +217,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const message = document.getElementById("registerMessage");
 
         // Common details
-        const accountTypeValue = accountType.value;
+
+        const selectedAccountType = accountType.value;
 
         const name = document.getElementById("fullName")
             .value.trim();
@@ -194,16 +231,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const normalizedPhone = normalizePhone(phone);
 
-        const address = document.getElementById("address")
-            .value.trim();
-
         const password = document.getElementById("registerPassword")
             .value;
 
         const confirmPassword = document.getElementById("confirmPassword")
             .value;
 
+        const isNGO = selectedAccountType === "ngo";
+
+
         // NGO details
+
+        const address = document.getElementById("address")
+            .value.trim();
+
         const organizationName = document.getElementById("organizationName")
             .value.trim();
 
@@ -214,60 +255,111 @@ document.addEventListener("DOMContentLoaded", () => {
             .value;
 
         const organizationDescription =
-            document.getElementById("organizationDescription").value.trim();
+            document.getElementById("organizationDescription")
+                .value.trim();
 
         const verificationDocument =
             document.getElementById("verificationDocument").files[0];
 
-        const isNGO = accountTypeValue === "ngo";
 
         // ---------------------------------
         // VALIDATION
         // ---------------------------------
 
-        if (!accountTypeValue) {
-            showMessage(message, "Please select your account type.", "error");
+        if (!selectedAccountType) {
+
+            showMessage(
+                message,
+                "Please select your account type.",
+                "error"
+            );
+
             return;
+
         }
 
-        if (!name || !email || !phone || !address || !password || !confirmPassword) {
-            showMessage(message, "Please fill in all required fields.", "error");
+        if (!name || !email || !phone || !password || !confirmPassword) {
+
+            showMessage(
+                message,
+                "Please fill in all required fields.",
+                "error"
+            );
+
             return;
+
         }
 
         if (!/^[0-9]{10}$/.test(normalizedPhone)) {
-            showMessage(message, "Please enter a valid 10-digit phone number.", "error");
+
+            showMessage(
+                message,
+                "Please enter a valid 10-digit phone number.",
+                "error"
+            );
+
             return;
+
         }
 
         if (password.length < 8) {
-            showMessage(message, "Password must contain at least 8 characters.", "error");
+
+            showMessage(
+                message,
+                "Password must contain at least 8 characters.",
+                "error"
+            );
+
             return;
+
         }
 
         if (password !== confirmPassword) {
-            showMessage(message, "Passwords do not match.", "error");
+
+            showMessage(
+                message,
+                "Passwords do not match.",
+                "error"
+            );
+
             return;
+
         }
+
+
+        // ---------------------------------
+        // NGO VALIDATION
+        // ---------------------------------
 
         if (isNGO) {
 
-            if (!organizationName || !registrationNumber || !organizationType) {
+            if (
+                !address ||
+                !organizationName ||
+                !registrationNumber ||
+                !organizationType
+            ) {
+
                 showMessage(
                     message,
                     "Please complete all required organization details.",
                     "error"
                 );
+
                 return;
+
             }
 
             if (!verificationDocument) {
+
                 showMessage(
                     message,
                     "Please upload your organization's registration document.",
                     "error"
                 );
+
                 return;
+
             }
 
             const allowedTypes = [
@@ -277,15 +369,19 @@ document.addEventListener("DOMContentLoaded", () => {
             ];
 
             if (!allowedTypes.includes(verificationDocument.type)) {
+
                 showMessage(
                     message,
                     "Please upload a PDF, JPG or PNG document.",
                     "error"
                 );
+
                 return;
+
             }
 
         }
+
 
         // ---------------------------------
         // CHECK EXISTING USERS
@@ -298,29 +394,37 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         if (emailExists) {
+
             showMessage(
                 message,
                 "This email address is already registered.",
                 "error"
             );
+
             return;
+
         }
+
 
         const phoneExists = users.some(user =>
             normalizePhone(getUserPhone(user)) === normalizedPhone
         );
 
         if (phoneExists) {
+
             showMessage(
                 message,
                 "This phone number is already registered.",
                 "error"
             );
+
             return;
+
         }
 
+
         // ---------------------------------
-        // CREATE USER PROFILE
+        // CREATE USER
         // ---------------------------------
 
         const newUser = {
@@ -335,13 +439,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
             password: password,
 
-            role: accountTypeValue,
+            role: selectedAccountType,
 
             profile: {
+
                 name: name,
+
                 email: email,
+
                 phone: phone,
-                address: address
+
+                // Individual accounts do not have an address
+                address: isNGO ? address : ""
+
             },
 
             organization: isNGO ? {
@@ -354,7 +464,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 description: organizationDescription,
 
-                // Actual document upload needs backend storage.
                 documentFileName: verificationDocument.name,
 
                 verificationStatus: "pending"
@@ -365,12 +474,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         };
 
+
         users.push(newUser);
 
         saveUsers(users);
 
+
         // ---------------------------------
-        // SUCCESS
+        // SUCCESS MESSAGE
         // ---------------------------------
 
         showMessage(
@@ -381,13 +492,16 @@ document.addEventListener("DOMContentLoaded", () => {
             "success"
         );
 
+
         const registeredEmail = email;
 
         registerForm.reset();
 
         updateNGOFields();
 
+
         // Move to login panel
+
         setTimeout(() => {
 
             openLogin();
@@ -398,8 +512,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+
     // =====================================
-    // 8. LOGIN USING EMAIL OR PHONE
+    // 9. LOGIN USING EMAIL OR PHONE
     // =====================================
 
     loginForm.addEventListener("submit", event => {
@@ -415,11 +530,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const normalizedPhone = normalizePhone(identifier);
 
-        const password = document.getElementById("loginPassword").value;
+        const password = document.getElementById("loginPassword")
+            .value;
+
 
         const users = getUsers();
 
-        // Find matching user
+
+        // Find matching account
+
         const user = users.find(item => {
 
             const emailMatch =
@@ -434,6 +553,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
+
         if (!user) {
 
             showMessage(
@@ -446,8 +566,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
+
         // ---------------------------------
-        // SAVE CURRENT USER SESSION
+        // SAVE LOGIN SESSION
         // ---------------------------------
 
         const currentUser = {
@@ -462,20 +583,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
             role: user.role || "individual",
 
-            profile: user.profile || {
-                name: getUserName(user),
-                email: user.email,
-                phone: getUserPhone(user)
-            },
+            profile: user.profile || {},
 
             organization: user.organization || null
 
         };
 
+
         sessionStorage.setItem(
             "kindlinkCurrentUser",
             JSON.stringify(currentUser)
         );
+
 
         showMessage(
             message,
@@ -483,7 +602,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "success"
         );
 
+
         // Redirect to homepage
+
         setTimeout(() => {
 
             window.location.href = "../index.html";
