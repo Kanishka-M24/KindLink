@@ -685,3 +685,33 @@ button {
 [hidden] {
     display: none !important;
 }
+
+/* NGO DETAILS */
+
+#ngoFields {
+    margin-top: 12px;
+    animation: fadeInFields 0.35s ease;
+}
+
+#ngoFields[hidden] {
+    display: none;
+}
+
+#ngoFields small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #777;
+}
+
+@keyframes fadeInFields {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -393,3 +393,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+// ACCOUNT TYPE FIELD TOGGLE
+
+const accountType = document.getElementById("accountType");
+const ngoFields = document.getElementById("ngoFields");
+
+const organizationName = document.getElementById("organizationName");
+const registrationNumber = document.getElementById("registrationNumber");
+const organizationType = document.getElementById("organizationType");
+const verificationDocument = document.getElementById("verificationDocument");
+
+accountType.addEventListener("change", function () {
+
+    const isNGO = this.value === "ngo";
+
+    ngoFields.hidden = !isNGO;
+
+    organizationName.required = isNGO;
+    registrationNumber.required = isNGO;
+    organizationType.required = isNGO;
+    verificationDocument.required = isNGO;
+
+});
