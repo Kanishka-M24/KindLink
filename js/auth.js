@@ -15,7 +15,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const loginForm = document.getElementById("loginForm");
 
 
-    // SWITCH BETWEEN LOGIN AND REGISTER
+    // SWITCH FORMS
+
+    function clearMessages() {
+        document.querySelectorAll(".form-message").forEach(message => {
+            message.textContent = "";
+            message.className = "form-message";
+        });
+    }
 
     function openRegister() {
         authCard.classList.add("active");
@@ -27,14 +34,14 @@ document.addEventListener("DOMContentLoaded", () => {
         clearMessages();
     }
 
-    showRegister.addEventListener("click", openRegister);
-    showLogin.addEventListener("click", openLogin);
+    showRegister?.addEventListener("click", openRegister);
+    showLogin?.addEventListener("click", openLogin);
 
-    mobileShowRegister.addEventListener("click", openRegister);
-    mobileShowLogin.addEventListener("click", openLogin);
+    mobileShowRegister?.addEventListener("click", openRegister);
+    mobileShowLogin?.addEventListener("click", openLogin);
 
 
-    // OPEN REGISTER DIRECTLY USING URL PARAMETER
+    // OPEN REGISTER FROM register.html?mode=register
 
     const params = new URLSearchParams(window.location.search);
 
@@ -50,6 +57,8 @@ document.addEventListener("DOMContentLoaded", () => {
         button.addEventListener("click", () => {
 
             const input = document.getElementById(button.dataset.target);
+
+            if (!input) return;
 
             if (input.type === "password") {
                 input.type = "text";
@@ -68,19 +77,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function showMessage(element, message, type) {
 
+        if (!element) return;
+
         element.textContent = message;
         element.className = "form-message " + type;
-
-    }
-
-    function clearMessages() {
-
-        document.querySelectorAll(".form-message").forEach(message => {
-
-            message.textContent = "";
-            message.className = "form-message";
-
-        });
 
     }
 
@@ -89,9 +89,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getUsers() {
 
-        return JSON.parse(
-            localStorage.getItem("kindlinkUsers") || "[]"
-        );
+        try {
+            const users = JSON.parse(
+                localStorage.getItem("kindlinkUsers") || "[]"
+            );
+
+            return Array.isArray(users) ? users : [];
+
+        } catch (error) {
+
+            console.error("Unable to read saved users:", error);
+            return [];
+
+        }
 
     }
 
@@ -105,11 +115,25 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // NORMALIZE PHONE NUMBER
+    // SUPPORT OLD AND NEW USER DATA
+
+    function getUserPhone(user) {
+
+        return String(
+            user.phone || user.profile?.phone || ""
+        );
+
+    }
+
+    function getUserName(user) {
+
+        return user.name || user.profile?.name || "";
+
+    }
 
     function normalizePhone(phone) {
 
-        return phone.replace(/\D/g, "");
+        return String(phone || "").replace(/\D/g, "");
 
     }
 
@@ -142,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             showMessage(
                 message,
-                "Please fill in all the required fields.",
+                "Please fill in all required fields.",
                 "error"
             );
 
@@ -187,18 +211,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // CHECK EXISTING USERS
-
         const users = getUsers();
 
+
+        // CHECK DUPLICATE EMAIL
+
         const emailExists = users.some(user =>
-            user.email === email
+            String(user.email || "").toLowerCase() === email
         );
-
-        const phoneExists = users.some(user =>
-            normalizePhone(user.phone) === normalizedPhone
-        );
-
 
         if (emailExists) {
 
@@ -211,6 +231,13 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
 
         }
+
+
+        // CHECK DUPLICATE PHONE
+
+        const phoneExists = users.some(user =>
+            normalizePhone(getUserPhone(user)) === normalizedPhone
+        );
 
         if (phoneExists) {
 
@@ -225,7 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // CREATE ACCOUNT
+        // CREATE NEW USER
 
         const newUser = {
 
@@ -249,16 +276,12 @@ document.addEventListener("DOMContentLoaded", () => {
         saveUsers(users);
 
 
-        // SUCCESS MESSAGE
-
         showMessage(
             message,
             "Account created successfully! You can now sign in.",
             "success"
         );
 
-
-        // RESET FORM
 
         registerForm.reset();
 
@@ -276,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // LOGIN USING EMAIL OR PHONE NUMBER
+    // LOGIN USING EMAIL OR PHONE
 
     loginForm.addEventListener("submit", event => {
 
@@ -285,7 +308,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const message = document.getElementById("loginMessage");
 
         const identifier = document.getElementById("loginEmail")
-            .value.trim().toLowerCase();
+            .value.trim();
+
+        const normalizedIdentifier = identifier.toLowerCase();
+
+        const normalizedPhone = normalizePhone(identifier);
 
         const password = document.getElementById("loginPassword").value;
 
@@ -293,14 +320,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const users = getUsers();
 
 
-        // FIND USER BY EMAIL OR PHONE
+        // FIND MATCHING USER
 
         const user = users.find(item => {
 
-            const emailMatch = item.email === identifier;
+            const emailMatch =
+                String(item.email || "").toLowerCase() === normalizedIdentifier;
 
             const phoneMatch =
-                normalizePhone(item.phone) === normalizePhone(identifier);
+                normalizePhone(getUserPhone(item)) === normalizedPhone &&
+                normalizedPhone.length >= 10;
 
             return (emailMatch || phoneMatch) &&
                    item.password === password;
@@ -323,22 +352,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // SAVE LOGIN SESSION
 
+        const currentUser = {
+
+            id: user.id,
+
+            name: getUserName(user),
+
+            email: user.email,
+
+            phone: getUserPhone(user),
+
+            role: user.role || null,
+
+            profile: user.profile || {}
+
+        };
+
+
         sessionStorage.setItem(
-
             "kindlinkCurrentUser",
-
-            JSON.stringify({
-
-                id: user.id,
-
-                name: user.name,
-
-                email: user.email,
-
-                phone: user.phone
-
-            })
-
+            JSON.stringify(currentUser)
         );
 
 
