@@ -3,189 +3,186 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        http-equiv="refresh"
-        content="0; url=login.html?mode=register"
-    >
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>KindLink | Register</title>
+    <title>KindLink | Create Account</title>
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-    <p>Redirecting to KindLink registration...</p>
+<div class="auth-shell">
+    <main class="auth-card register-card">
 
-    <a href="login.html?mode=register">
-        Continue
-    </a>
+        <section class="form-panel register-panel">
+            <a class="mobile-logo" href="../index.html">Kind<span>Link.</span></a>
 
+            <div class="form-content register-content">
+                <div class="form-icon">✦</div>
+                <p class="form-subtitle">JOIN OUR COMMUNITY</p>
+                <h1>Create <span>Account</span></h1>
+                <p class="form-description">
+                    Become part of a community that believes in kindness.
+                </p>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="accountType">Account Type</label>
+                        <select id="accountType" required>
+                            <option value="">Select account type</option>
+                            <option value="individual">Individual</option>
+                            <option value="ngo">NGO / Organization</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName"
+                               placeholder="Enter your full name"
+                               autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email ID</label>
+                        <input type="email" id="registerEmail"
+                               placeholder="Enter your email address"
+                               autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone"
+                               placeholder="Enter your phone number"
+                               autocomplete="tel" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" rows="2"
+                                  placeholder="Enter your address"
+                                  autocomplete="street-address" required></textarea>
+                    </div>
+
+                    <div id="ngoFields" hidden>
+                        <div class="ngo-heading">
+                            <span>ORGANIZATION DETAILS</span>
+                            <p>Provide your organization's information.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organizationName">Organization Name</label>
+                            <input type="text" id="organizationName"
+                                   placeholder="Enter organization name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registrationNumber">Registration Number</label>
+                            <input type="text" id="registrationNumber"
+                                   placeholder="Enter registration number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organizationType">Organization Type</label>
+                            <select id="organizationType">
+                                <option value="">Select organization type</option>
+                                <option value="NGO">NGO</option>
+                                <option value="Charitable Trust">Charitable Trust</option>
+                                <option value="Foundation">Foundation</option>
+                                <option value="Community Organization">Community Organization</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organizationDescription">About Organization</label>
+                            <textarea id="organizationDescription" rows="3"
+                                      placeholder="Briefly describe your organization"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="verificationDocument">Verification Document</label>
+                            <input type="file" id="verificationDocument"
+                                   accept=".pdf,.jpg,.jpeg,.png">
+                            <small>
+                                Select a document for future verification.
+                                This demo does not upload or securely store it.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="registerPassword"
+                                   placeholder="Create a password"
+                                   autocomplete="new-password" required>
+                            <button type="button" class="toggle-password"
+                                    data-target="registerPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword"
+                                   placeholder="Confirm your password"
+                                   autocomplete="new-password" required>
+                            <button type="button" class="toggle-password"
+                                    data-target="confirmPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="remember-row">
+                        <label class="remember-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            I agree to the terms and conditions
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Create Account <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="registerMessage"
+                       aria-live="polite"></p>
+                </form>
+
+                <p class="mobile-switch">
+                    Already have an account?
+                    <a href="login.html">Sign In</a>
+                </p>
+            </div>
+        </section>
+
+        <aside class="welcome-panel">
+            <div class="welcome-content">
+                <a class="welcome-logo" href="../index.html">
+                    Kind<span>Link.</span>
+                </a>
+
+                <div class="welcome-message">
+                    <p class="welcome-tag">YOU BELONG HERE</p>
+                    <h2>Be The Reason<br><span>Someone Smiles.</span></h2>
+                    <p>
+                        Join our community. Share food,
+                        support people and create meaningful change.
+                    </p>
+                    <a href="login.html" class="outline-button">
+                        Sign In →
+                    </a>
+                </div>
+
+                <p class="welcome-footer">
+                    Share Food. Share Kindness.
+                </p>
+            </div>
+        </aside>
+
+    </main>
+</div>
+
+<script src="../js/auth.js"></script>
 </body>
 </html>
-
-<!-- REGISTER FORM -->
-<section class="form-panel register-panel">
-
-    <div class="mobile-logo">Kind<span>Link.</span></div>
-
-    <div class="form-content register-content">
-
-        <div class="form-icon">✦</div>
-
-        <p class="form-subtitle">JOIN OUR COMMUNITY</p>
-
-        <h1>Create <span>Account</span></h1>
-
-        <p class="form-description">
-            Join KindLink and become part of a community
-            that believes in sharing and caring.
-        </p>
-
-        <form id="registerForm">
-
-            <!-- ACCOUNT TYPE -->
-            <div class="form-group">
-                <label for="accountType">Account Type</label>
-
-                <select id="accountType" required>
-                    <option value="">Choose account type</option>
-                    <option value="individual">Individual</option>
-                    <option value="ngo">NGO / Organization</option>
-                </select>
-            </div>
-
-            <!-- COMMON DETAILS -->
-            <div class="form-group">
-                <label for="fullName">Full Name / Contact Person</label>
-                <input type="text" id="fullName"
-                       placeholder="Enter your full name" required>
-            </div>
-
-            <div class="form-group">
-                <label for="registerEmail">Email Address</label>
-                <input type="email" id="registerEmail"
-                       placeholder="Enter your email" required>
-            </div>
-
-            <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone"
-                       placeholder="Enter phone number"
-                       pattern="[0-9]{10}" maxlength="10" required>
-            </div>
-
-            <div class="form-group">
-                <label for="address">Address</label>
-                <textarea id="address"
-                          placeholder="Enter your address"
-                          required></textarea>
-            </div>
-
-            <!-- NGO DETAILS -->
-            <div id="ngoFields" hidden>
-
-                <div class="form-group">
-                    <label for="organizationName">
-                        Organization / NGO Name
-                    </label>
-                    <input type="text" id="organizationName"
-                           placeholder="Enter organization name">
-                </div>
-
-                <div class="form-group">
-                    <label for="registrationNumber">
-                        NGO Registration Number
-                    </label>
-                    <input type="text" id="registrationNumber"
-                           placeholder="Enter registration number">
-                </div>
-
-                <div class="form-group">
-                    <label for="organizationType">
-                        Organization Type
-                    </label>
-
-                    <select id="organizationType">
-                        <option value="">Select organization type</option>
-                        <option value="NGO">NGO</option>
-                        <option value="Charitable Trust">Charitable Trust</option>
-                        <option value="Non-Profit Organization">
-                            Non-Profit Organization
-                        </option>
-                        <option value="Community Organization">
-                            Community Organization
-                        </option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="organizationDescription">
-                        About Your Organization
-                    </label>
-                    <textarea id="organizationDescription"
-                              placeholder="Describe your organization"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="verificationDocument">
-                        Registration Document
-                    </label>
-                    <input type="file" id="verificationDocument"
-                           accept=".pdf,.jpg,.jpeg,.png">
-                    <small>Upload your organization's registration proof.</small>
-                </div>
-
-            </div>
-
-            <!-- PASSWORD -->
-            <div class="form-group">
-                <label for="registerPassword">Password</label>
-
-                <div class="password-wrapper">
-                    <input type="password" id="registerPassword"
-                           placeholder="Create a password" required>
-                    <button type="button" class="toggle-password"
-                            data-target="registerPassword">Show</button>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="confirmPassword">Confirm Password</label>
-
-                <div class="password-wrapper">
-                    <input type="password" id="confirmPassword"
-                           placeholder="Confirm your password" required>
-                    <button type="button" class="toggle-password"
-                            data-target="confirmPassword">Show</button>
-                </div>
-            </div>
-
-            <!-- TERMS -->
-            <div class="remember-row">
-                <label class="remember-label">
-                    <input type="checkbox" id="agreeTerms" required>
-                    I agree to the terms and conditions
-                </label>
-            </div>
-
-            <button type="submit" class="auth-button">
-                Create Account <span>→</span>
-            </button>
-
-            <p class="form-message" id="registerMessage"></p>
-
-        </form>
-
-        <p class="mobile-switch">
-            Already have an account?
-            <button type="button" id="mobileShowLogin">
-                Sign In
-            </button>
-        </p>
-
-    </div>
-
-</section>
