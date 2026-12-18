@@ -76,10 +76,12 @@
                     </div>
 
                     <div class="remember-row">
+
                         <label class="remember-label">
                             <input type="checkbox" id="rememberMe">
                             Remember me
                         </label>
+
                     </div>
 
                     <button type="submit" class="auth-button">
@@ -124,6 +126,7 @@
 
                     <!-- ACCOUNT TYPE -->
                     <div class="form-group">
+
                         <label for="accountType">Account Type</label>
 
                         <select id="accountType" required>
@@ -131,11 +134,13 @@
                             <option value="individual">Individual</option>
                             <option value="ngo">NGO / Organization</option>
                         </select>
+
                     </div>
 
 
                     <!-- COMMON DETAILS -->
                     <div class="form-group">
+
                         <label for="fullName">Full Name / Contact Person</label>
 
                         <input
@@ -145,9 +150,12 @@
                             autocomplete="name"
                             required
                         >
+
                     </div>
 
+
                     <div class="form-group">
+
                         <label for="registerEmail">Email ID</label>
 
                         <input
@@ -157,9 +165,12 @@
                             autocomplete="email"
                             required
                         >
+
                     </div>
 
+
                     <div class="form-group">
+
                         <label for="phone">Phone Number</label>
 
                         <input
@@ -171,17 +182,7 @@
                             maxlength="10"
                             required
                         >
-                    </div>
 
-                    <div class="form-group">
-                        <label for="address">Address</label>
-
-                        <textarea
-                            id="address"
-                            placeholder="Enter your full address"
-                            rows="3"
-                            required
-                        ></textarea>
                     </div>
 
 
@@ -189,6 +190,21 @@
                     <div id="ngoFields" hidden>
 
                         <div class="form-group">
+
+                            <label for="address">Organization Address</label>
+
+                            <textarea
+                                id="address"
+                                placeholder="Enter your organization's address"
+                                rows="3"
+                                disabled
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
                             <label for="organizationName">
                                 Organization / NGO Name
                             </label>
@@ -199,9 +215,12 @@
                                 placeholder="Enter organization name"
                                 disabled
                             >
+
                         </div>
 
+
                         <div class="form-group">
+
                             <label for="registrationNumber">
                                 NGO Registration Number
                             </label>
@@ -212,28 +231,43 @@
                                 placeholder="Enter registration number"
                                 disabled
                             >
+
                         </div>
 
+
                         <div class="form-group">
+
                             <label for="organizationType">
                                 Organization Type
                             </label>
 
                             <select id="organizationType" disabled>
+
                                 <option value="">Select organization type</option>
+
                                 <option value="NGO">NGO</option>
-                                <option value="Charitable Trust">Charitable Trust</option>
+
+                                <option value="Charitable Trust">
+                                    Charitable Trust
+                                </option>
+
                                 <option value="Non-Profit Organization">
                                     Non-Profit Organization
                                 </option>
+
                                 <option value="Community Organization">
                                     Community Organization
                                 </option>
+
                                 <option value="Other">Other</option>
+
                             </select>
+
                         </div>
 
+
                         <div class="form-group">
+
                             <label for="organizationDescription">
                                 About Your Organization
                             </label>
@@ -244,9 +278,12 @@
                                 rows="3"
                                 disabled
                             ></textarea>
+
                         </div>
 
+
                         <div class="form-group">
+
                             <label for="verificationDocument">
                                 Registration Document
                             </label>
@@ -261,6 +298,7 @@
                             <small>
                                 Upload your organization's registration proof.
                             </small>
+
                         </div>
 
                     </div>
@@ -268,6 +306,7 @@
 
                     <!-- PASSWORD -->
                     <div class="form-group">
+
                         <label for="registerPassword">Password</label>
 
                         <div class="password-wrapper">
@@ -287,11 +326,13 @@
                             >Show</button>
 
                         </div>
+
                     </div>
 
 
                     <!-- CONFIRM PASSWORD -->
                     <div class="form-group">
+
                         <label for="confirmPassword">Confirm Password</label>
 
                         <div class="password-wrapper">
@@ -311,15 +352,21 @@
                             >Show</button>
 
                         </div>
+
                     </div>
 
 
                     <!-- TERMS -->
                     <div class="remember-row">
+
                         <label class="remember-label">
+
                             <input type="checkbox" id="agreeTerms" required>
+
                             I agree to the terms and conditions
+
                         </label>
+
                     </div>
 
 
@@ -349,6 +396,7 @@
         <div class="welcome-panel">
 
             <div class="welcome-background"></div>
+
 
             <!-- LOGIN SIDE -->
             <div class="welcome-content welcome-login">
