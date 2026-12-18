@@ -1,90 +1,70 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const USERS_KEY = "kindlinkUsers";
-    const CURRENT_USER_KEY = "kindlinkCurrentUser";
+    // ELEMENTS
 
     const authCard = document.getElementById("authCard");
 
-    // --------------------------------
-    // SLIDING LOGIN / REGISTER PANEL
-    // --------------------------------
+    const showRegister = document.getElementById("showRegister");
+    const showLogin = document.getElementById("showLogin");
 
-    function showRegisterPanel() {
+    const mobileShowRegister = document.getElementById("mobileShowRegister");
+    const mobileShowLogin = document.getElementById("mobileShowLogin");
+
+    const registerForm = document.getElementById("registerForm");
+    const loginForm = document.getElementById("loginForm");
+
+
+    // SWITCH FORMS
+
+    function clearMessages() {
+        document.querySelectorAll(".form-message").forEach(message => {
+            message.textContent = "";
+            message.className = "form-message";
+        });
+    }
+
+    function openRegister() {
         authCard.classList.add("active");
-        history.replaceState(null, "", "#register");
+        clearMessages();
     }
 
-    function showLoginPanel() {
+    function openLogin() {
         authCard.classList.remove("active");
-        history.replaceState(null, "", location.pathname);
+        clearMessages();
     }
 
-    document.getElementById("showRegister")
-        ?.addEventListener("click", showRegisterPanel);
+    showRegister?.addEventListener("click", openRegister);
+    showLogin?.addEventListener("click", openLogin);
 
-    document.getElementById("showLogin")
-        ?.addEventListener("click", showLoginPanel);
+    mobileShowRegister?.addEventListener("click", openRegister);
+    mobileShowLogin?.addEventListener("click", openLogin);
 
-    document.querySelector(".mobile-register")
-        ?.addEventListener("click", showRegisterPanel);
 
-    document.querySelector(".mobile-login")
-        ?.addEventListener("click", showLoginPanel);
+    // OPEN REGISTER FROM register.html?mode=register
 
-    // Directly opening register.html or login.html#register
-    if (window.location.hash === "#register") {
-        showRegisterPanel();
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("mode") === "register") {
+        openRegister();
     }
 
-    // --------------------------------
-    // MESSAGE DISPLAY
-    // --------------------------------
 
-    function showMessage(element, message, type) {
-        if (!element) return;
-
-        element.textContent = message;
-        element.className = "form-message " + type;
-    }
-
-    // --------------------------------
-    // USER STORAGE
-    // --------------------------------
-
-    function getUsers() {
-        try {
-            return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
-        } catch {
-            return [];
-        }
-    }
-
-    function saveUsers(users) {
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    }
-
-    function normalizePhone(phone) {
-        return phone.replace(/\D/g, "");
-    }
-
-    // --------------------------------
-    // PASSWORD SHOW / HIDE
-    // --------------------------------
+    // PASSWORD VISIBILITY
 
     document.querySelectorAll(".toggle-password").forEach(button => {
 
         button.addEventListener("click", () => {
 
-            const target = document.getElementById(button.dataset.target);
+            const input = document.getElementById(button.dataset.target);
 
-            if (!target) return;
+            if (!input) return;
 
-            if (target.type === "password") {
-                target.type = "text";
+            if (input.type === "password") {
+                input.type = "text";
                 button.textContent = "Hide";
             } else {
-                target.type = "password";
+                input.type = "password";
                 button.textContent = "Show";
             }
 
@@ -92,266 +72,347 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // --------------------------------
-    // NGO FIELD VISIBILITY
-    // --------------------------------
 
-    const accountType = document.getElementById("accountType");
-    const ngoFields = document.getElementById("ngoFields");
+    // MESSAGES
 
-    if (accountType && ngoFields) {
+    function showMessage(element, message, type) {
 
-        const organizationName = document.getElementById("organizationName");
-        const registrationNumber = document.getElementById("registrationNumber");
-        const organizationType = document.getElementById("organizationType");
+        if (!element) return;
 
-        function updateNGOFields() {
+        element.textContent = message;
+        element.className = "form-message " + type;
 
-            const isNGO = accountType.value === "ngo";
-
-            ngoFields.hidden = !isNGO;
-
-            organizationName.required = isNGO;
-            registrationNumber.required = isNGO;
-            organizationType.required = isNGO;
-        }
-
-        accountType.addEventListener("change", updateNGOFields);
-
-        updateNGOFields();
     }
 
-    // --------------------------------
-    // REGISTRATION
-    // --------------------------------
 
-    const registerForm = document.getElementById("registerForm");
+    // STORAGE
 
-    if (registerForm) {
+    function getUsers() {
 
-        registerForm.addEventListener("submit", event => {
-
-            event.preventDefault();
-
-            const message = document.getElementById("registerMessage");
-
-            const type = accountType.value;
-            const fullName = document.getElementById("fullName").value.trim();
-            const email = document.getElementById("registerEmail").value.trim().toLowerCase();
-            const phone = document.getElementById("phone").value.trim();
-            const address = document.getElementById("address").value.trim();
-
-            const password = document.getElementById("registerPassword").value;
-            const confirmPassword = document.getElementById("confirmPassword").value;
-
-            const agreeTerms = document.getElementById("agreeTerms").checked;
-
-            if (!type) {
-                showMessage(message, "Please select an account type.", "error");
-                return;
-            }
-
-            if (fullName.length < 2) {
-                showMessage(message, "Please enter your full name.", "error");
-                return;
-            }
-
-            if (normalizePhone(phone).length < 10) {
-                showMessage(message, "Please enter a valid phone number.", "error");
-                return;
-            }
-
-            if (password.length < 8) {
-                showMessage(message, "Password must contain at least 8 characters.", "error");
-                return;
-            }
-
-            if (password !== confirmPassword) {
-                showMessage(message, "Passwords do not match.", "error");
-                return;
-            }
-
-            if (!agreeTerms) {
-                showMessage(message, "Please accept the terms and conditions.", "error");
-                return;
-            }
-
-            const users = getUsers();
-
-            const duplicate = users.some(user =>
-                user.email === email ||
-                normalizePhone(user.phone || "") === normalizePhone(phone)
+        try {
+            const users = JSON.parse(
+                localStorage.getItem("kindlinkUsers") || "[]"
             );
 
-            if (duplicate) {
-                showMessage(message, "An account with this email or phone already exists.", "error");
-                return;
-            }
+            return Array.isArray(users) ? users : [];
 
-            // ORGANIZATION INFORMATION
-            let organization = null;
+        } catch (error) {
 
-            if (type === "ngo") {
+            console.error("Unable to read saved users:", error);
+            return [];
 
-                const name = document.getElementById("organizationName").value.trim();
-                const registration = document.getElementById("registrationNumber").value.trim();
-                const orgType = document.getElementById("organizationType").value;
-                const description = document.getElementById("organizationDescription").value.trim();
+        }
 
-                const documentInput = document.getElementById("verificationDocument");
+    }
 
-                if (!name || !registration || !orgType) {
-                    showMessage(message, "Complete all required organization details.", "error");
-                    return;
-                }
+    function saveUsers(users) {
 
-                if (!documentInput.files.length) {
-                    showMessage(message, "Please select your verification document.", "error");
-                    return;
-                }
+        localStorage.setItem(
+            "kindlinkUsers",
+            JSON.stringify(users)
+        );
 
-                const file = documentInput.files[0];
-                const allowedTypes = [
-                    "application/pdf",
-                    "image/jpeg",
-                    "image/png"
-                ];
+    }
 
-                if (!allowedTypes.includes(file.type)) {
-                    showMessage(message, "Please select a PDF, JPG or PNG document.", "error");
-                    return;
-                }
 
-                if (file.size > 5 * 1024 * 1024) {
-                    showMessage(message, "Document must be smaller than 5 MB.", "error");
-                    return;
-                }
+    // SUPPORT OLD AND NEW USER DATA
 
-                organization = {
-                    name: name,
-                    registrationNumber: registration,
-                    type: orgType,
-                    description: description,
-                    verificationStatus: "pending"
-                };
-            }
+    function getUserPhone(user) {
 
-            // CREATE USER
-            const newUser = {
-                id: "KL" + Date.now(),
-                accountType: type,
-                fullName: fullName,
-                email: email,
-                phone: phone,
-                address: address,
-                password: password,
-                organization: organization,
-                createdAt: new Date().toISOString()
-            };
+        return String(
+            user.phone || user.profile?.phone || ""
+        );
 
-            users.push(newUser);
-            saveUsers(users);
+    }
+
+    function getUserName(user) {
+
+        return user.name || user.profile?.name || "";
+
+    }
+
+    function normalizePhone(phone) {
+
+        return String(phone || "").replace(/\D/g, "");
+
+    }
+
+
+    // REGISTER
+
+    registerForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const message = document.getElementById("registerMessage");
+
+        const name = document.getElementById("fullName").value.trim();
+
+        const email = document.getElementById("registerEmail")
+            .value.trim().toLowerCase();
+
+        const phone = document.getElementById("phone").value.trim();
+
+        const normalizedPhone = normalizePhone(phone);
+
+        const password = document.getElementById("registerPassword").value;
+
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+
+        // VALIDATION
+
+        if (!name || !email || !phone || !password || !confirmPassword) {
 
             showMessage(
                 message,
-                type === "ngo"
-                    ? "Account created! Organization verification is pending. Please sign in."
-                    : "Account created successfully! Please sign in.",
-                "success"
+                "Please fill in all required fields.",
+                "error"
             );
 
-            registerForm.reset();
-            updateNGOAfterReset();
+            return;
 
-            setTimeout(() => {
-                showLoginPanel();
-                document.getElementById("loginEmail").value = email;
-            }, 1800);
+        }
+
+        if (normalizedPhone.length < 10 || normalizedPhone.length > 15) {
+
+            showMessage(
+                message,
+                "Please enter a valid phone number.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (password.length < 8) {
+
+            showMessage(
+                message,
+                "Password must contain at least 8 characters.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (password !== confirmPassword) {
+
+            showMessage(
+                message,
+                "Passwords do not match.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        const users = getUsers();
+
+
+        // CHECK DUPLICATE EMAIL
+
+        const emailExists = users.some(user =>
+            String(user.email || "").toLowerCase() === email
+        );
+
+        if (emailExists) {
+
+            showMessage(
+                message,
+                "This email address is already registered.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        // CHECK DUPLICATE PHONE
+
+        const phoneExists = users.some(user =>
+            normalizePhone(getUserPhone(user)) === normalizedPhone
+        );
+
+        if (phoneExists) {
+
+            showMessage(
+                message,
+                "This phone number is already registered.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        // CREATE NEW USER
+
+        const newUser = {
+
+            id: Date.now(),
+
+            name: name,
+
+            email: email,
+
+            phone: phone,
+
+            password: password,
+
+            createdAt: new Date().toISOString()
+
+        };
+
+
+        users.push(newUser);
+
+        saveUsers(users);
+
+
+        showMessage(
+            message,
+            "Account created successfully! You can now sign in.",
+            "success"
+        );
+
+
+        registerForm.reset();
+
+
+        // MOVE TO LOGIN
+
+        setTimeout(() => {
+
+            openLogin();
+
+            document.getElementById("loginEmail").value = email;
+
+        }, 1200);
+
+    });
+
+
+    // LOGIN USING EMAIL OR PHONE
+
+    loginForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const message = document.getElementById("loginMessage");
+
+        const identifier = document.getElementById("loginEmail")
+            .value.trim();
+
+        const normalizedIdentifier = identifier.toLowerCase();
+
+        const normalizedPhone = normalizePhone(identifier);
+
+        const password = document.getElementById("loginPassword").value;
+
+
+        const users = getUsers();
+
+
+        // FIND MATCHING USER
+
+        const user = users.find(item => {
+
+            const emailMatch =
+                String(item.email || "").toLowerCase() === normalizedIdentifier;
+
+            const phoneMatch =
+                normalizePhone(getUserPhone(item)) === normalizedPhone &&
+                normalizedPhone.length >= 10;
+
+            return (emailMatch || phoneMatch) &&
+                   item.password === password;
 
         });
 
-    }
 
-    function updateNGOAfterReset() {
-        if (accountType && ngoFields) {
-            ngoFields.hidden = true;
-        }
-    }
+        if (!user) {
 
-    // --------------------------------
-    // LOGIN
-    // --------------------------------
-
-    const loginForm = document.getElementById("loginForm");
-
-    if (loginForm) {
-
-        loginForm.addEventListener("submit", event => {
-
-            event.preventDefault();
-
-            const message = document.getElementById("loginMessage");
-
-            const identifier = document.getElementById("loginEmail")
-                .value.trim().toLowerCase();
-
-            const password = document.getElementById("loginPassword").value;
-
-            const users = getUsers();
-
-            const user = users.find(savedUser =>
-                savedUser.email === identifier ||
-                normalizePhone(savedUser.phone || "") === normalizePhone(identifier)
+            showMessage(
+                message,
+                "Invalid email/phone number or password.",
+                "error"
             );
 
-            if (!user || user.password !== password) {
-                showMessage(message, "Invalid email/phone number or password.", "error");
-                return;
-            }
+            return;
 
-            // Do not place the password in the login session.
-            const { password: savedPassword, ...safeUser } = user;
-
-            sessionStorage.setItem(
-                CURRENT_USER_KEY,
-                JSON.stringify(safeUser)
-            );
-
-            const rememberMe = document.getElementById("rememberMe").checked;
-
-            if (rememberMe) {
-                localStorage.setItem("kindlinkRememberedUser", identifier);
-            } else {
-                localStorage.removeItem("kindlinkRememberedUser");
-            }
-
-            showMessage(message, "Login successful! Redirecting...", "success");
-
-            setTimeout(() => {
-                window.location.href = "../index.html";
-            }, 1000);
-
-        });
-
-    }
-
-    // --------------------------------
-    // REMEMBERED EMAIL / PHONE
-    // --------------------------------
-
-    const rememberedUser = localStorage.getItem("kindlinkRememberedUser");
-    const loginEmail = document.getElementById("loginEmail");
-
-    if (rememberedUser && loginEmail) {
-
-        loginEmail.value = rememberedUser;
-
-        const rememberMe = document.getElementById("rememberMe");
-
-        if (rememberMe) {
-            rememberMe.checked = true;
         }
 
-    }
+
+        // SAVE LOGIN SESSION
+
+        const currentUser = {
+
+            id: user.id,
+
+            name: getUserName(user),
+
+            email: user.email,
+
+            phone: getUserPhone(user),
+
+            role: user.role || null,
+
+            profile: user.profile || {}
+
+        };
+
+
+        sessionStorage.setItem(
+            "kindlinkCurrentUser",
+            JSON.stringify(currentUser)
+        );
+
+
+        showMessage(
+            message,
+            "Login successful! Welcome to KindLink.",
+            "success"
+        );
+
+
+        // REDIRECT TO HOME PAGE
+
+        setTimeout(() => {
+
+            window.location.href = "../index.html";
+
+        }, 800);
+
+    });
+
+});
+
+// ACCOUNT TYPE FIELD TOGGLE
+
+const accountType = document.getElementById("accountType");
+const ngoFields = document.getElementById("ngoFields");
+
+const organizationName = document.getElementById("organizationName");
+const registrationNumber = document.getElementById("registrationNumber");
+const organizationType = document.getElementById("organizationType");
+const verificationDocument = document.getElementById("verificationDocument");
+
+accountType.addEventListener("change", function () {
+
+    const isNGO = this.value === "ngo";
+
+    ngoFields.hidden = !isNGO;
+
+    organizationName.required = isNGO;
+    registrationNumber.required = isNGO;
+    organizationType.required = isNGO;
+    verificationDocument.required = isNGO;
 
 });

@@ -4,95 +4,353 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KindLink | Login</title>
+
+    <title>KindLink | Login & Register</title>
+
     <link rel="stylesheet" href="../css/auth.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <div class="auth-shell">
-    <main class="auth-card">
 
-        <section class="form-panel">
-            <a class="mobile-logo" href="../index.html">Kind<span>Link.</span></a>
+    <div class="auth-card" id="authCard">
+
+        <!-- LOGIN FORM -->
+        <section class="form-panel login-panel">
+
+            <div class="mobile-logo">Kind<span>Link.</span></div>
 
             <div class="form-content">
+
                 <div class="form-icon">♡</div>
+
                 <p class="form-subtitle">WELCOME BACK</p>
+
                 <h1>Sign <span>In</span></h1>
+
                 <p class="form-description">
                     Welcome back! Continue spreading kindness with KindLink.
                 </p>
 
                 <form id="loginForm">
+
                     <div class="form-group">
                         <label for="loginEmail">Email ID or Phone Number</label>
-                        <input type="text" id="loginEmail"
-                               placeholder="Enter email or phone number"
-                               autocomplete="username" required>
+
+                        <input
+                            type="text"
+                            id="loginEmail"
+                            placeholder="Enter email or phone number"
+                            autocomplete="username"
+                            required
+                        >
                     </div>
 
                     <div class="form-group">
-                        <label for="loginPassword">Password</label>
+
+                        <div class="password-label">
+                            <label for="loginPassword">Password</label>
+                        </div>
+
                         <div class="password-wrapper">
-                            <input type="password" id="loginPassword"
-                                   placeholder="Enter your password"
-                                   autocomplete="current-password" required>
-                            <button type="button" class="toggle-password"
-                                    data-target="loginPassword">Show</button>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="loginPassword"
+                            >Show</button>
+
                         </div>
                     </div>
 
                     <div class="remember-row">
+
                         <label class="remember-label">
                             <input type="checkbox" id="rememberMe">
                             Remember me
                         </label>
+
                     </div>
 
                     <button type="submit" class="auth-button">
                         Sign In <span>→</span>
                     </button>
 
-                    <p class="form-message" id="loginMessage" aria-live="polite"></p>
+                    <p class="form-message" id="loginMessage"></p>
+
                 </form>
 
                 <p class="mobile-switch">
                     Don't have an account?
-                    <a href="register.html">Sign Up</a>
+
+                    <button type="button" id="mobileShowRegister">
+                        Sign Up
+                    </button>
                 </p>
+
             </div>
+
         </section>
 
-        <aside class="welcome-panel">
-            <div class="welcome-content">
-                <a class="welcome-logo" href="../index.html">
+
+        <!-- REGISTER FORM -->
+        <section class="form-panel register-panel">
+
+            <div class="mobile-logo">Kind<span>Link.</span></div>
+
+            <div class="form-content register-content">
+
+                <div class="form-icon">✦</div>
+
+                <p class="form-subtitle">JOIN OUR COMMUNITY</p>
+
+                <h1>Create <span>Account</span></h1>
+
+                <p class="form-description">
+                    Become a part of a community that believes in kindness.
+                </p>
+
+                <form id="registerForm">
+
+                    <!-- FULL NAME -->
+                    <div class="form-group">
+
+                        <label for="fullName">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+
+                        <label for="registerEmail">Email ID</label>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PHONE -->
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+
+                        <label for="registerPassword">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="registerPassword"
+                            >Show</button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="form-group">
+
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                            >Show</button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+                    <div class="remember-row">
+
+                        <label class="remember-label">
+
+                            <input type="checkbox" id="agreeTerms" required>
+
+                            I agree to the terms and conditions
+
+                        </label>
+
+                    </div>
+
+
+                    <button type="submit" class="auth-button">
+                        Create Account <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="registerMessage"></p>
+
+                </form>
+
+
+                <p class="mobile-switch">
+                    Already have an account?
+
+                    <button type="button" id="mobileShowLogin">
+                        Sign In
+                    </button>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SLIDING WELCOME PANEL -->
+        <div class="welcome-panel">
+
+            <div class="welcome-background"></div>
+
+
+            <!-- LOGIN SIDE -->
+            <div class="welcome-content welcome-login">
+
+                <div class="welcome-logo">
                     Kind<span>Link.</span>
-                </a>
+                </div>
 
                 <div class="welcome-message">
-                    <p class="welcome-tag">A LITTLE KINDNESS GOES A LONG WAY</p>
-                    <h2>Small Acts.<br><span>Big Changes.</span></h2>
+
+                    <p class="welcome-tag">
+                        A LITTLE KINDNESS GOES A LONG WAY
+                    </p>
+
+                    <h2>
+                        Small Acts.<br>
+                        <span>Big Changes.</span>
+                    </h2>
+
                     <p>
                         Every meal shared and every helping hand
                         creates a better tomorrow.
                     </p>
-                    <a href="register.html" class="outline-button">
-                        Create Account →
-                    </a>
+
+                    <button
+                        type="button"
+                        id="showRegister"
+                        class="outline-button"
+                    >
+                        Create Account <span>→</span>
+                    </button>
+
                 </div>
 
                 <p class="welcome-footer">
                     Together, we make kindness meaningful.
                 </p>
-            </div>
-        </aside>
 
-    </main>
+            </div>
+
+
+            <!-- REGISTER SIDE -->
+            <div class="welcome-content welcome-register">
+
+                <div class="welcome-logo">
+                    Kind<span>Link.</span>
+                </div>
+
+                <div class="welcome-message">
+
+                    <p class="welcome-tag">YOU BELONG HERE</p>
+
+                    <h2>
+                        Be The Reason<br>
+                        <span>Someone Smiles.</span>
+                    </h2>
+
+                    <p>
+                        Join our community. Share food,
+                        support people and create meaningful change.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="showLogin"
+                        class="outline-button"
+                    >
+                        Sign In <span>→</span>
+                    </button>
+
+                </div>
+
+                <p class="welcome-footer">
+                    Share Food. Share Kindness.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 
+
 <script src="../js/auth.js"></script>
+
 </body>
 </html>
