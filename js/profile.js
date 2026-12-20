@@ -1,409 +1,428 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =====================================
-    // 1. GET LOGGED-IN USER
-    // =====================================
+    // ==========================================
+    // 1. STORAGE KEYS
+    // ==========================================
 
-    const currentUser = JSON.parse(
-        sessionStorage.getItem("kindlinkCurrentUser") || "null"
-    );
+    const USERS_KEY = "kindlinkUsers";
+    const CURRENT_USER_KEY = "kindlinkCurrentUser";
 
+    // ==========================================
+    // 2. GET CURRENT USER
+    // ==========================================
+
+    function getCurrentUser() {
+        try {
+            return JSON.parse(
+                sessionStorage.getItem(CURRENT_USER_KEY) || "null"
+            );
+        } catch (error) {
+            console.error("Unable to read current user:", error);
+            return null;
+        }
+    }
+
+    let currentUser = getCurrentUser();
+
+    // Login required
     if (!currentUser) {
-        window.location.href = "login.html";
+        window.location.replace("login.html?next=profile.html");
         return;
     }
 
-    let users = [];
+    // ==========================================
+    // 3. GET REGISTERED USERS
+    // ==========================================
 
-    try {
-        users = JSON.parse(
-            localStorage.getItem("kindlinkUsers") || "[]"
-        );
+    function getUsers() {
+        try {
+            const users = JSON.parse(
+                localStorage.getItem(USERS_KEY) || "[]"
+            );
 
-        if (!Array.isArray(users)) users = [];
+            return Array.isArray(users) ? users : [];
 
-    } catch (error) {
-        users = [];
+        } catch (error) {
+            console.error("Unable to read users:", error);
+            return [];
+        }
     }
 
-    let user = users.find(item =>
-        String(item.id) === String(currentUser.id)
-    );
-
-    if (!user) {
-        alert("Your account could not be found. Please sign in again.");
-        sessionStorage.removeItem("kindlinkCurrentUser");
-        window.location.href = "login.html";
-        return;
+    function saveUsers(users) {
+        try {
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            return true;
+        } catch (error) {
+            console.error("Unable to save users:", error);
+            return false;
+        }
     }
 
+    // ==========================================
+    // 4. ELEMENT REFERENCES
+    // ==========================================
 
-    // =====================================
-    // 2. HTML ELEMENTS
-    // =====================================
+    const elements = {
 
-    const profileForm = document.getElementById("profileForm");
+        name: document.getElementById("profileName"),
+        email: document.getElementById("profileEmail"),
+        phone: document.getElementById("profilePhone"),
+        address: document.getElementById("profileAddress"),
 
-    const editBtn = document.getElementById("editBtn");
-    const cancelBtn = document.getElementById("cancelBtn");
-    const actionButtons = document.getElementById("actionButtons");
-    const logoutBtn = document.getElementById("logoutBtn");
-
-    const message = document.getElementById("profileMessage");
-
-    const ngoSection = document.getElementById("ngoSection");
-
-    const fields = {
-
-        fullName: document.getElementById("fullName"),
-        email: document.getElementById("email"),
-        phone: document.getElementById("phone"),
         accountType: document.getElementById("accountType"),
+        organizationSection: document.getElementById("organizationSection"),
 
         organizationName: document.getElementById("organizationName"),
         registrationNumber: document.getElementById("registrationNumber"),
         organizationType: document.getElementById("organizationType"),
-        address: document.getElementById("address"),
-        organizationDescription: document.getElementById("organizationDescription")
+        organizationDescription: document.getElementById("organizationDescription"),
+
+        verificationStatus: document.getElementById("verificationStatus"),
+
+        avatar: document.getElementById("profileAvatar"),
+
+        editButton: document.getElementById("editProfileBtn"),
+        saveButton: document.getElementById("saveProfileBtn"),
+        cancelButton: document.getElementById("cancelEditBtn"),
+
+        message: document.getElementById("profileMessage"),
+        logoutButton: document.getElementById("logoutBtn")
 
     };
 
+    // ==========================================
+    // 5. HELPER FUNCTIONS
+    // ==========================================
 
-    // =====================================
-    // 3. PROFILE DATA
-    // =====================================
-
-    function getProfile() {
-        return user.profile || {};
+    function setValue(element, value) {
+        if (element) {
+            element.value = value || "";
+        }
     }
 
-    function getOrganization() {
-        return user.organization || {};
+    function getValue(element) {
+        return element ? element.value.trim() : "";
     }
 
-    function isNGO() {
-        return user.role === "ngo";
+    function setText(element, value) {
+        if (element) {
+            element.textContent = value || "";
+        }
     }
 
-    function showMessage(text, type) {
-        message.textContent = text;
-        message.className = "message " + type;
+    function showMessage(message, success = true) {
+
+        if (!elements.message) return;
+
+        elements.message.textContent = message;
+
+        elements.message.style.color = success
+            ? "#237A50"
+            : "#C0392B";
+
+        elements.message.style.display = "block";
+
+        setTimeout(() => {
+            elements.message.style.display = "none";
+        }, 3500);
     }
 
+    // ==========================================
+    // 6. LOAD PROFILE DETAILS
+    // ==========================================
 
-    // =====================================
-    // 4. DISPLAY PROFILE
-    // =====================================
+    function loadProfile() {
 
-    function displayProfile() {
+        const profile = currentUser.profile || {};
+        const organization = currentUser.organization || {};
 
-        const profile = getProfile();
-        const organization = getOrganization();
+        const name =
+            currentUser.name ||
+            profile.name ||
+            "";
 
-        const name = user.name || profile.name || "User";
+        const email =
+            currentUser.email ||
+            profile.email ||
+            "";
 
-        fields.fullName.value = name;
-        fields.email.value = user.email || profile.email || "";
-        fields.phone.value = user.phone || profile.phone || "";
-        fields.accountType.value = isNGO()
-            ? "NGO / Organization"
-            : "Individual";
+        const phone =
+            currentUser.phone ||
+            profile.phone ||
+            "";
 
-        document.getElementById("sidebarName").textContent = name;
+        const address = profile.address || "";
 
-        document.getElementById("sidebarEmail").textContent =
-            fields.email.value;
+        setValue(elements.name, name);
+        setValue(elements.email, email);
+        setValue(elements.phone, phone);
+        setValue(elements.address, address);
 
-        document.getElementById("avatar").textContent =
-            name.charAt(0).toUpperCase();
+        // Account type
+        setText(
+            elements.accountType,
+            currentUser.role === "ngo"
+                ? "NGO / Organization"
+                : "Individual"
+        );
 
-        document.getElementById("sidebarRole").textContent =
-            fields.accountType.value;
-
-        document.getElementById("accountBadge").textContent =
-            fields.accountType.value;
-
-        const createdDate = user.createdAt
-            ? new Date(user.createdAt)
-            : null;
-
-        document.getElementById("memberSince").textContent =
-            createdDate && !isNaN(createdDate)
-                ? createdDate.toLocaleDateString("en-IN", {
-                    month: "short",
-                    year: "numeric"
-                })
-                : "Not available";
-
-
-        // NGO DETAILS
-
-        ngoSection.hidden = !isNGO();
-
-        if (isNGO()) {
-
-            fields.organizationName.value =
-                organization.name || "";
-
-            fields.registrationNumber.value =
-                organization.registrationNumber || "";
-
-            fields.organizationType.value =
-                organization.type || "";
-
-            fields.address.value =
-                profile.address || "";
-
-            fields.organizationDescription.value =
-                organization.description || "";
-
-            const status = organization.verificationStatus || "pending";
-
-            const badge = document.getElementById("verificationBadge");
-
-            const statusLabels = {
-                pending: "Pending Verification",
-                verified: "Verified Organization",
-                rejected: "Verification Rejected"
-            };
-
-            badge.textContent =
-                statusLabels[status] || "Pending Verification";
-
-            badge.className = "verification-badge " + status;
-
-            document.getElementById("documentName").textContent =
-                organization.documentFileName ||
-                "No document information available";
-
+        // Avatar initial
+        if (elements.avatar) {
+            elements.avatar.textContent =
+                name.charAt(0).toUpperCase() || "K";
         }
 
-    }
+        // NGO information
+        const isNGO = currentUser.role === "ngo";
 
+        if (elements.organizationSection) {
+            elements.organizationSection.hidden = !isNGO;
+        }
 
-    // =====================================
-    // 5. ENABLE / DISABLE EDITING
-    // =====================================
+        if (isNGO) {
 
-    function setEditing(enabled) {
+            setValue(
+                elements.organizationName,
+                organization.name
+            );
 
-        Object.values(fields).forEach(field => {
+            setValue(
+                elements.registrationNumber,
+                organization.registrationNumber
+            );
 
-            if (
-                field.id === "email" ||
-                field.id === "accountType"
-            ) {
-                field.disabled = true;
-                return;
-            }
+            setValue(
+                elements.organizationType,
+                organization.type
+            );
 
-            field.disabled = !enabled;
+            setValue(
+                elements.organizationDescription,
+                organization.description
+            );
 
-        });
-
-        editBtn.hidden = enabled;
-        actionButtons.hidden = !enabled;
-
-    }
-
-
-    // =====================================
-    // 6. SAVE ORIGINAL VALUES
-    // =====================================
-
-    function getFormSnapshot() {
-
-        return {
-            fullName: fields.fullName.value,
-            phone: fields.phone.value,
-            organizationName: fields.organizationName.value,
-            registrationNumber: fields.registrationNumber.value,
-            organizationType: fields.organizationType.value,
-            address: fields.address.value,
-            organizationDescription: fields.organizationDescription.value
-        };
-
-    }
-
-    let originalValues = {};
-
-
-    // =====================================
-    // 7. EDIT PROFILE
-    // =====================================
-
-    editBtn.addEventListener("click", () => {
-
-        originalValues = getFormSnapshot();
-
-        setEditing(true);
-
-        message.textContent = "";
-
-    });
-
-
-    // =====================================
-    // 8. CANCEL EDITING
-    // =====================================
-
-    cancelBtn.addEventListener("click", () => {
-
-        fields.fullName.value = originalValues.fullName;
-        fields.phone.value = originalValues.phone;
-
-        if (isNGO()) {
-
-            fields.organizationName.value = originalValues.organizationName;
-            fields.registrationNumber.value = originalValues.registrationNumber;
-            fields.organizationType.value = originalValues.organizationType;
-            fields.address.value = originalValues.address;
-            fields.organizationDescription.value =
-                originalValues.organizationDescription;
+            setText(
+                elements.verificationStatus,
+                organization.verificationStatus || "pending"
+            );
 
         }
 
         setEditing(false);
+    }
 
-        showMessage("Changes cancelled.", "success");
+    // ==========================================
+    // 7. EDIT MODE
+    // ==========================================
+
+    let originalValues = {};
+
+    function getEditableFields() {
+
+        const fields = [
+            elements.name,
+            elements.phone,
+            elements.address,
+            elements.organizationName,
+            elements.registrationNumber,
+            elements.organizationType,
+            elements.organizationDescription
+        ];
+
+        return fields.filter(Boolean);
+    }
+
+    function setEditing(editing) {
+
+        getEditableFields().forEach(field => {
+            field.disabled = !editing;
+        });
+
+        if (elements.editButton) {
+            elements.editButton.hidden = editing;
+        }
+
+        if (elements.saveButton) {
+            elements.saveButton.hidden = !editing;
+        }
+
+        if (elements.cancelButton) {
+            elements.cancelButton.hidden = !editing;
+        }
+    }
+
+    function captureOriginalValues() {
+
+        originalValues = {};
+
+        getEditableFields().forEach(field => {
+            originalValues[field.id] = field.value;
+        });
+
+    }
+
+    function restoreOriginalValues() {
+
+        getEditableFields().forEach(field => {
+
+            if (Object.prototype.hasOwnProperty.call(
+                originalValues,
+                field.id
+            )) {
+                field.value = originalValues[field.id];
+            }
+
+        });
+
+    }
+
+    // ==========================================
+    // 8. EDIT BUTTON
+    // ==========================================
+
+    elements.editButton?.addEventListener("click", () => {
+
+        captureOriginalValues();
+
+        setEditing(true);
+
+        showMessage("You can now edit your profile.", true);
 
     });
 
+    // ==========================================
+    // 9. CANCEL BUTTON
+    // ==========================================
 
-    // =====================================
-    // 9. SAVE PROFILE CHANGES
-    // =====================================
+    elements.cancelButton?.addEventListener("click", () => {
 
-    profileForm.addEventListener("submit", event => {
+        restoreOriginalValues();
 
-        event.preventDefault();
+        setEditing(false);
 
-        const name = fields.fullName.value.trim();
-        const phone = fields.phone.value.trim();
+        showMessage("Changes cancelled.", false);
 
-        if (!name) {
-            showMessage("Please enter your name.", "error");
+    });
+
+    // ==========================================
+    // 10. SAVE PROFILE
+    // ==========================================
+
+    elements.saveButton?.addEventListener("click", () => {
+
+        const name = getValue(elements.name);
+        const phone = getValue(elements.phone);
+        const address = getValue(elements.address);
+
+        if (!name || !phone) {
+            showMessage(
+                "Name and phone number are required.",
+                false
+            );
             return;
         }
 
-        if (!/^[0-9]{10}$/.test(phone)) {
-            showMessage("Enter a valid 10-digit phone number.", "error");
+        const users = getUsers();
+
+        const userIndex = users.findIndex(user =>
+            String(user.id) === String(currentUser.id)
+        );
+
+        if (userIndex === -1) {
+            showMessage(
+                "Your account could not be found. Please sign in again.",
+                false
+            );
             return;
         }
 
-        if (isNGO()) {
+        const user = users[userIndex];
 
-            if (
-                !fields.organizationName.value.trim() ||
-                !fields.registrationNumber.value.trim() ||
-                !fields.organizationType.value
-            ) {
-                showMessage(
-                    "Please complete all required organization details.",
-                    "error"
-                );
-                return;
-            }
-
-        }
-
-
-        // Update user details
-
+        // Update personal information
         user.name = name;
         user.phone = phone;
 
         user.profile = {
-            ...user.profile,
-            name: name,
+            ...(user.profile || {}),
+            name,
             email: user.email,
-            phone: phone
+            phone,
+            address
         };
 
-        if (isNGO()) {
+        // Update NGO information
+        if (user.role === "ngo") {
 
             user.organization = {
-                ...user.organization,
-                name: fields.organizationName.value.trim(),
-                registrationNumber:
-                    fields.registrationNumber.value.trim(),
-                type: fields.organizationType.value,
-                description:
-                    fields.organizationDescription.value.trim()
-            };
+                ...(user.organization || {}),
 
-            user.profile.address = fields.address.value.trim();
+                name: getValue(elements.organizationName),
+
+                registrationNumber:
+                    getValue(elements.registrationNumber),
+
+                type: getValue(elements.organizationType),
+
+                description:
+                    getValue(elements.organizationDescription)
+
+            };
 
         }
 
-
-        // Save to localStorage
-
-        const index = users.findIndex(item =>
-            String(item.id) === String(user.id)
-        );
-
-        if (index === -1) {
-            showMessage("Unable to update your account.", "error");
+        // Save all users
+        if (!saveUsers(users)) {
+            showMessage(
+                "Unable to save changes. Please try again.",
+                false
+            );
             return;
         }
 
-        users[index] = user;
-
-        localStorage.setItem(
-            "kindlinkUsers",
-            JSON.stringify(users)
-        );
-
-
-        // Update current login session
-
-        const updatedSession = {
+        // Update current session
+        currentUser = {
             ...currentUser,
             name: user.name,
-            email: user.email,
             phone: user.phone,
-            role: user.role,
             profile: user.profile,
-            organization: user.organization
+            organization: user.organization || null
         };
 
         sessionStorage.setItem(
-            "kindlinkCurrentUser",
-            JSON.stringify(updatedSession)
+            CURRENT_USER_KEY,
+            JSON.stringify(currentUser)
         );
 
-        displayProfile();
-        setEditing(false);
+        // Refresh display
+        loadProfile();
 
-        showMessage("Your profile has been updated successfully!", "success");
-
-    });
-
-
-    // =====================================
-    // 10. LOGOUT
-    // =====================================
-
-    logoutBtn.addEventListener("click", () => {
-
-        const confirmed = confirm("Are you sure you want to logout?");
-
-        if (!confirmed) return;
-
-        sessionStorage.removeItem("kindlinkCurrentUser");
-
-        window.location.href = "login.html";
+        showMessage("Your profile has been updated successfully!");
 
     });
 
+    // ==========================================
+    // 11. LOGOUT
+    // ==========================================
 
-    // =====================================
-    // 11. INITIALIZE
-    // =====================================
+    elements.logoutButton?.addEventListener("click", () => {
 
-    displayProfile();
-    setEditing(false);
+        const confirmLogout = confirm(
+            "Are you sure you want to log out?"
+        );
+
+        if (!confirmLogout) return;
+
+        sessionStorage.removeItem(CURRENT_USER_KEY);
+
+        window.location.replace("login.html");
+
+    });
+
+    // ==========================================
+    // 12. INITIALIZE PROFILE
+    // ==========================================
+
+    loadProfile();
 
 });
