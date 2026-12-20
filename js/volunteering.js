@@ -585,82 +585,87 @@ document.addEventListener("DOMContentLoaded", () => {
     // 12. APPLY FOR EVENT
     // ==========================================
 
-    function handleJoinEvent(event, joinButton) {
-        const currentUser = getCurrentUser();
+    
+function handleJoinEvent(event, joinButton) {
 
-        if (!currentUser) {
-            alert("Please sign in to apply for this volunteering event.");
-            window.location.href = "login.html";
-            return;
-        }
+    // Check whether the user is logged in
+    if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+    }
 
-        // Both individuals and NGOs can apply.
-        if (!canApply(currentUser)) {
-            alert("Your account type cannot apply for volunteering events.");
-            return;
-        }
+    // Check whether the account is allowed to apply
+    if (!canApply) {
+        alert("Your account cannot apply for this event.");
+        return;
+    }
 
-        if (String(event.organizationId) === String(currentUser.id)) {
-            alert("You cannot apply for an event published by your own organization.");
-            return;
-        }
+    // Prevent applying to your own organization's event
+    if (String(event.organizationId) === String(currentUser.id)) {
+        alert("You cannot apply to your own organization's event.");
+        return;
+    }
 
-        if (event.status && event.status !== "published") {
-            alert("This event is not currently accepting applications.");
-            return;
-        }
+    // Prevent applications to closed or unpublished events
+    if (event.status !== "published") {
+        alert(
+            event.status === "closed"
+                ? "This event is currently closed. Applications are not available."
+                : "This event is not currently accepting applications."
+        );
+        return;
+    }
 
-        if (event.eventDate < getLocalToday()) {
-            alert("Applications are closed because this event date has passed.");
-            return;
-        }
+    // Check event date
+    const eventDate = new Date(event.eventDate);
 
-        if (hasApplied(event.id, currentUser.id)) {
-            alert("You have already applied for this event.");
-            joinButton.textContent = "Application Submitted ✓";
-            joinButton.disabled = true;
-            return;
-        }
+    if (Number.isNaN(eventDate.getTime()) || eventDate < new Date()) {
+        alert("Applications for this event are no longer available.");
+        return;
+    }
 
-        const volunteerName =
-            currentUser.profile?.fullName ||
-            currentUser.profile?.name ||
-            currentUser.name ||
-            "KindLink Member";
+    // Prevent duplicate applications
+    if (hasApplied(event.id, currentUser.id)) {
+        alert("You have already applied for this event.");
+        return;
+    }
 
-        const application = {
-            id: Date.now().toString(),
+    // Save application
+    const applications = JSON.parse(
+        localStorage.getItem("kindlinkVolunteerApplications") || "[]"
+    );
 
-            eventId: event.id,
-            eventTitle: event.eventTitle,
-            organizationId: event.organizationId,
-            organizationName: event.organizationName,
+    const newApplication = {
+        id: Date.now().toString(),
+        eventId: event.id,
+        eventTitle: event.eventTitle,
+        organizationId: event.organizationId,
+        organizationName: event.organizationName,
+        userId: currentUser.id,
+        applicantName: currentUser.name,
+        applicantEmail: currentUser.email,
+        applicantPhone: currentUser.phone,
+        applicantRole: currentUser.role,
+        status: "pending",
+        appliedAt: new Date().toISOString()
+    };
 
-            userId: currentUser.id,
-            applicantName: volunteerName,
-            applicantEmail: currentUser.email || "",
-            applicantPhone: currentUser.phone || "",
-            applicantRole: currentUser.role,
+    applications.push(newApplication);
 
-            appliedAt: new Date().toISOString(),
-            status: "pending"
-        };
+    localStorage.setItem(
+        "kindlinkVolunteerApplications",
+        JSON.stringify(applications)
+    );
 
-        const applications = getApplications();
-        applications.push(application);
-
-        if (!saveApplications(applications)) {
-            alert("Unable to save your application. Please try again.");
-            return;
-        }
-
+    // Update Join button
+    if (joinButton) {
         joinButton.textContent = "Application Submitted ✓";
         joinButton.disabled = true;
-
-        alert(
-            "Your application has been submitted successfully! The organization will review it."
-        );
     }
+
+    alert("Your application has been submitted successfully!");
+}
+
 
 
     // ==========================================
