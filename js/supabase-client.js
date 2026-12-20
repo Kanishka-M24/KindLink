@@ -1,6 +1,7 @@
 
-const SUPABASE_URL = "https://vbekswohctuccecpogxa.supabase.co/rest/v1/";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_kghmEWtoNPsMOrsWI-hKmQ_MZi7qN0r";
+const SUPABASE_URL = "https://vbekswohctuccecpogxa.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_EXISTING_PUBLISHABLE_KEY";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
