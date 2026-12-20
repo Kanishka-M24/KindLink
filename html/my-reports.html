@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KindLink | My Reports</title>
+
+    <link rel="stylesheet" href="../css/my-reports.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Kind<span>Link.</span></a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="food-share.html">Food Share</a>
+            <a href="my-donations.html">My Donations</a>
+            <a href="my-requests.html">My Requests</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+    </header>
+
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+        <p class="eyebrow">HELP KEEP FOOD SHARING SAFE</p>
+
+        <h1>My <span>Reports</span></h1>
+
+        <p>
+            Keep track of the food concerns you have submitted
+            to help maintain a safer sharing community.
+        </p>
+    </section>
+
+
+    <!-- REPORT STATISTICS -->
+    <section class="stats-container">
+
+        <div class="stat-card">
+            <span>Total Reports</span>
+            <h2 id="totalReports">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending</span>
+            <h2 id="pendingReports">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Reviewed</span>
+            <h2 id="reviewedReports">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Resolved</span>
+            <h2 id="resolvedReports">0</h2>
+        </div>
+
+    </section>
+
+
+    <!-- REPORT FILTERS -->
+    <main class="reports-container">
+
+        <div class="reports-heading">
+            <div>
+                <h2>Your Submitted Reports</h2>
+                <p>View the concerns you have reported.</p>
+            </div>
+
+            <a href="food-share.html" class="report-button">
+                Explore Food
+            </a>
+        </div>
+
+
+        <!-- FILTER BUTTONS -->
+        <div class="filter-buttons">
+
+            <button class="filter-btn active" data-filter="all">
+                All Reports
+            </button>
+
+            <button class="filter-btn" data-filter="pending">
+                Pending
+            </button>
+
+            <button class="filter-btn" data-filter="reviewed">
+                Reviewed
+            </button>
+
+            <button class="filter-btn" data-filter="resolved">
+                Resolved
+            </button>
+
+        </div>
+
+
+        <!-- SEARCH -->
+        <div class="search-box">
+            <input
+                type="search"
+                id="reportSearch"
+                placeholder="Search by food name or concern..."
+            >
+        </div>
+
+
+        <!-- REPORT MESSAGES -->
+        <p id="reportsMessage" aria-live="polite"></p>
+
+
+        <!-- REPORT CARDS -->
+        <div class="reports-grid" id="myReportsGrid"></div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="emptyReports" hidden>
+            <h3>No Reports Found</h3>
+
+            <p>
+                You haven't submitted any food concerns yet.
+                Reports you submit will appear here.
+            </p>
+
+            <a href="food-share.html">Explore Food</a>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="../index.html" class="logo">Kind<span>Link.</span></a>
+
+        <p>Small acts of kindness. Big changes in the community.</p>
+
+        <p>© 2026 KindLink. Sharing is caring.</p>
+    </footer>
+
+
+    <script src="../js/my-reports.js"></script>
+
+</body>
+</html>
