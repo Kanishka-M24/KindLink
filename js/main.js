@@ -21,6 +21,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =================================
+       PROFILE BUTTON & LOGIN STATUS
+    ================================= */
+
+    const profileButton = document.getElementById("profileButton");
+    const joinButton = document.getElementById("joinButton");
+
+    let loggedInUser = null;
+
+    try {
+        loggedInUser = JSON.parse(
+            sessionStorage.getItem("kindlinkCurrentUser") || "null"
+        );
+    } catch (error) {
+        console.error("Unable to read current user session:", error);
+    }
+
+    if (loggedInUser) {
+
+        // User is logged in
+        if (joinButton) {
+            joinButton.textContent = "My Account";
+            joinButton.href = "html/profile.html";
+        }
+
+        if (profileButton) {
+            profileButton.href = "html/profile.html";
+            profileButton.style.display = "flex";
+        }
+
+    } else {
+
+        // User is not logged in
+        if (joinButton) {
+            joinButton.textContent = "Join Us";
+            joinButton.href = "html/login.html";
+        }
+
+        if (profileButton) {
+            profileButton.href = "html/login.html?next=profile.html";
+            profileButton.style.display = "flex";
+        }
+
+    }
+
+
+    /* =================================
        CINEMATIC HERO SLIDESHOW
     ================================= */
 
@@ -192,9 +238,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ================================= */
 
     const hero = document.querySelector(".hero");
-    const heroImage = document.querySelector(
-        ".hero-slide.active img"
-    );
 
     if (
         hero &&
