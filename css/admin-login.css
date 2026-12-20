@@ -1,0 +1,204 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --admin-green: #164C3B;
+    --admin-dark: #10382D;
+    --admin-orange: #E99B65;
+    --admin-cream: #FAF9F4;
+    --admin-text: #263B32;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--admin-cream);
+    color: var(--admin-text);
+}
+
+.admin-login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(233,155,101,.16), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(22,76,59,.13), transparent 30%),
+        var(--admin-cream);
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 48px 42px 30px;
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(22,76,59,.12);
+    border-radius: 22px;
+    box-shadow: 0 25px 70px rgba(16,56,45,.12);
+    animation: cardAppear .7s ease both;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 38px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--admin-green);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.admin-logo h1 {
+    color: var(--admin-green);
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+}
+
+.admin-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.admin-badge {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: rgba(233,155,101,.17);
+    color: #A75D2D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.admin-heading h2 {
+    margin-top: 18px;
+    color: var(--admin-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+}
+
+.admin-heading p {
+    margin-top: 10px;
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--admin-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #DCE5DF;
+    border-radius: 10px;
+    outline: none;
+    background: #FCFDFB;
+    color: var(--admin-text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: .3s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--admin-green);
+    box-shadow: 0 0 0 4px rgba(22,76,59,.09);
+}
+
+.login-message {
+    min-height: 20px;
+    margin-bottom: 12px;
+    color: #B33A3A;
+    text-align: center;
+    font-size: 13px;
+}
+
+#adminLoginButton {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--admin-green);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#adminLoginButton:hover {
+    background: var(--admin-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(16,56,45,.2);
+}
+
+.back-home {
+    display: block;
+    margin-top: 25px;
+    color: var(--admin-green);
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-home:hover {
+    color: var(--admin-orange);
+}
+
+.admin-login-card footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #EAEFEA;
+    color: #929C95;
+    text-align: center;
+    font-size: 11px;
+}
+
+@media (max-width: 480px) {
+    .admin-login-card {
+        padding: 38px 24px 25px;
+    }
+
+    .admin-heading h2 {
+        font-size: 29px;
+    }
+}
