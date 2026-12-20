@@ -590,7 +590,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!currentUser) {
             alert("Please sign in to apply for this volunteering event.");
-            window.location.href = "../login.html";
+            window.location.href = "login.html";
             return;
         }
 
