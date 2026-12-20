@@ -396,3 +396,27 @@ body {
 [hidden] {
     display: none !important;
 }
+
+/* Report Food Concern Link */
+
+.report-concern-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 12px 22px;
+    border: 1px solid #164C3B;
+    border-radius: 8px;
+    color: #164C3B;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.report-concern-link:hover {
+    background: #164C3B;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
