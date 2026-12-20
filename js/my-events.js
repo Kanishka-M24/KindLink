@@ -1,9 +1,12 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    // Storage keys
     const EVENTS_KEY = "kindlinkVolunteeringEvents";
     const APPLICATIONS_KEY = "kindlinkVolunteerApplications";
     const SESSION_KEY = "kindlinkCurrentUser";
 
+    // HTML elements
     const totalEventsEl = document.getElementById("totalEvents");
     const totalApplicantsEl = document.getElementById("totalApplicants");
     const approvedVolunteersEl = document.getElementById("approvedVolunteers");
@@ -11,18 +14,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const emptyEvents = document.getElementById("emptyEvents");
     const eventsMessage = document.getElementById("eventsMessage");
 
+    // Read localStorage safely
     function readStorage(key) {
         try {
-            return JSON.parse(localStorage.getItem(key)) || [];
+            const data = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(data) ? data : [];
         } catch {
             return [];
         }
     }
 
+    // Compare IDs safely
     function sameId(a, b) {
         return String(a) === String(b);
     }
 
+    // Prevent HTML injection when displaying stored values
     function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, char => ({
             "&": "&amp;",
@@ -33,15 +40,23 @@ document.addEventListener("DOMContentLoaded", () => {
         })[char]);
     }
 
-    const currentUser = JSON.parse(
-        sessionStorage.getItem(SESSION_KEY) || "null"
-    );
+    // Check login
+    let currentUser;
+
+    try {
+        currentUser = JSON.parse(
+            sessionStorage.getItem(SESSION_KEY) || "null"
+        );
+    } catch {
+        currentUser = null;
+    }
 
     if (!currentUser) {
         window.location.href = "login.html";
         return;
     }
 
+    // Only verified NGOs can access this page
     const isVerifiedNGO =
         currentUser.role === "ngo" &&
         currentUser.organization?.verificationStatus === "verified";
@@ -52,20 +67,24 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    // Get events created by the logged-in NGO
     function getMyEvents() {
         return readStorage(EVENTS_KEY).filter(event =>
             sameId(event.organizationId, currentUser.id)
         );
     }
 
+    // Get applications belonging to the logged-in NGO
     function getMyApplications() {
         return readStorage(APPLICATIONS_KEY).filter(application =>
             sameId(application.organizationId, currentUser.id)
         );
     }
 
+    // Update statistics
     function updateStatistics(events, applications) {
         totalEventsEl.textContent = events.length;
+
         totalApplicantsEl.textContent = applications.length;
 
         approvedVolunteersEl.textContent = applications.filter(
@@ -73,11 +92,13 @@ document.addEventListener("DOMContentLoaded", () => {
         ).length;
     }
 
+    // Render event cards
     function renderEvents() {
         const events = getMyEvents();
         const applications = getMyApplications();
 
         updateStatistics(events, applications);
+
         eventsGrid.innerHTML = "";
 
         if (events.length === 0) {
@@ -88,6 +109,8 @@ document.addEventListener("DOMContentLoaded", () => {
         emptyEvents.hidden = true;
 
         events.forEach(event => {
+
+            // Applications belonging to this event
             const eventApplications = applications.filter(application =>
                 sameId(application.eventId, event.id)
             );
@@ -100,48 +123,88 @@ document.addEventListener("DOMContentLoaded", () => {
                 application => application.status === "approved"
             ).length;
 
-            const image = event.image || event.imageData || event.eventImage;
+            // Event image
+            const image =
+                event.image ||
+                event.imageData ||
+                event.eventImage ||
+                "";
+
+            // Event status
+            const isClosed = event.status === "closed";
+
+            const statusText = isClosed ? "Closed" : "Open";
+
+            const statusClass = isClosed ? "closed" : "open";
 
             const card = document.createElement("article");
+
             card.className = "event-card";
 
             card.innerHTML = `
+
                 ${image ? `
-                    <img src="${image}" alt="${escapeHTML(event.eventTitle)}">
+                    <img
+                        src="${escapeHTML(image)}"
+                        alt="${escapeHTML(event.eventTitle)}"
+                    >
                 ` : ""}
 
                 <div class="event-card-content">
+
                     <span class="event-category">
                         ${escapeHTML(event.eventCategory || "Volunteering")}
                     </span>
 
+                    <span class="event-status ${statusClass}">
+                        ${statusText}
+                    </span>
+
                     <h3>${escapeHTML(event.eventTitle)}</h3>
 
-                    <p>${escapeHTML(event.eventDescription)}</p>
+                    <p>
+                        ${escapeHTML(event.eventDescription)}
+                    </p>
 
-                    <p>📍 ${escapeHTML(event.eventLocation)}</p>
+                    <p>
+                        📍 ${escapeHTML(event.eventLocation)}
+                    </p>
 
-                    <p>📅 ${escapeHTML(event.eventDate)}</p>
+                    <p>
+                        📅 ${escapeHTML(event.eventDate)}
+                    </p>
 
                     <p class="event-count">
                         Applicants: ${eventApplications.length}
                     </p>
 
-                    <p>Pending: ${pending}</p>
-                    <p>Approved: ${approved}</p>
+                    <p>
+                        Pending: ${pending}
+                    </p>
+
+                    <p>
+                        Approved: ${approved}
+                    </p>
 
                     <div class="event-card-actions">
-                        <a class="manage-btn"
-                           href="manage-volunteer-applications.html">
+
+                        <a
+                            class="manage-btn"
+                            href="manage-volunteer-applications.html"
+                        >
                             Manage Applications
                         </a>
 
-                        <button class="delete-btn"
-                                type="button"
-                                data-delete-event="${escapeHTML(event.id)}">
-                            Delete Event
+                        <button
+                            class="toggle-event-btn"
+                            type="button"
+                            data-toggle-event="${escapeHTML(event.id)}"
+                        >
+                            ${isClosed ? "Reopen Event" : "Close Event"}
                         </button>
+
                     </div>
+
                 </div>
             `;
 
@@ -149,57 +212,59 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Close or reopen an event
     eventsGrid.addEventListener("click", event => {
-        const deleteButton = event.target.closest("[data-delete-event]");
 
-        if (!deleteButton) return;
+        const toggleButton = event.target.closest("[data-toggle-event]");
 
-        const eventId = deleteButton.dataset.deleteEvent;
+        if (!toggleButton) return;
 
-        const confirmed = confirm(
-            "Are you sure you want to delete this event? Its applications will also be deleted."
-        );
-
-        if (!confirmed) return;
+        const eventId = toggleButton.dataset.toggleEvent;
 
         const events = readStorage(EVENTS_KEY);
-        const applications = readStorage(APPLICATIONS_KEY);
 
-        const eventToDelete = events.find(item =>
+        // Find the event and verify ownership
+        const selectedEvent = events.find(item =>
             sameId(item.id, eventId) &&
             sameId(item.organizationId, currentUser.id)
         );
 
-        if (!eventToDelete) {
-            eventsMessage.textContent = "Event not found or access denied.";
+        if (!selectedEvent) {
+            eventsMessage.textContent =
+                "Event not found or access denied.";
             return;
         }
 
-        const updatedEvents = events.filter(item =>
-            !(
-                sameId(item.id, eventId) &&
-                sameId(item.organizationId, currentUser.id)
-            )
+        const isClosed = selectedEvent.status === "closed";
+
+        const newStatus = isClosed ? "published" : "closed";
+
+        const confirmed = confirm(
+            isClosed
+                ? "Do you want to reopen this event?"
+                : "Do you want to close this event? Volunteers will no longer be able to apply."
         );
 
-        const updatedApplications = applications.filter(application =>
-            !(
-                sameId(application.eventId, eventId) &&
-                sameId(application.organizationId, currentUser.id)
-            )
-        );
+        if (!confirmed) return;
 
-        localStorage.setItem(EVENTS_KEY, JSON.stringify(updatedEvents));
+        // Update event status
+        selectedEvent.status = newStatus;
+
         localStorage.setItem(
-            APPLICATIONS_KEY,
-            JSON.stringify(updatedApplications)
+            EVENTS_KEY,
+            JSON.stringify(events)
         );
 
-        eventsMessage.textContent = "Event deleted successfully.";
+        eventsMessage.textContent = isClosed
+            ? "Event reopened successfully."
+            : "Event closed successfully.";
+
         renderEvents();
     });
 
+    // Refresh when storage changes in another tab
     window.addEventListener("storage", event => {
+
         if (
             event.key === EVENTS_KEY ||
             event.key === APPLICATIONS_KEY
@@ -208,5 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // Initial page load
     renderEvents();
+
 });
