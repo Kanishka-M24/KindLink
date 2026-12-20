@@ -1598,3 +1598,36 @@ a {
     font-weight: 600;
     margin-top: 12px;
 }
+
+/* =========================================
+   KINDLINK VOLUNTEERING ACCESS & FORM STATES
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.form-group input[readonly],
+.form-group select:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+    border-color: #a98aff55;
+}
+
+.join-event-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.form-message {
+    display: none;
+}
+
+.form-message.success {
+    color: #8de0b0;
+}
+
+.form-message.error {
+    color: #ff9d9d;
+}
