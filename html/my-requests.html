@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KindLink | My Food Requests</title>
+
+    <link rel="stylesheet" href="../css/my-requests.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="requests-navbar">
+
+        <a href="../index.html" class="logo">
+            kindlink<span>.</span>
+        </a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="food-share.html">Food Share</a>
+            <a href="incoming-requests.html">Incoming Requests</a>
+        </nav>
+
+        <button type="button" class="logout-button" id="logoutBtn">
+            Logout ↗
+        </button>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="requests-hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">YOUR FOOD SHARE ACTIVITY</span>
+
+            <h1>
+                My Food
+                <span>Requests.</span>
+            </h1>
+
+            <p>
+                Keep track of the food donations you've requested.
+                Your next meal could make a difference.
+            </p>
+
+        </div>
+
+        <div class="hero-decoration">
+            <span>✳</span>
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="requests-container">
+
+        <!-- PAGE INTRO -->
+        <div class="page-heading">
+
+            <div>
+                <span class="section-label">REQUEST HISTORY</span>
+                <h2>Track your requests</h2>
+                <p>All your food requests in one place.</p>
+            </div>
+
+            <a href="food-share.html#donations" class="browse-button">
+                Explore Food <span>↗</span>
+            </a>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+        <section class="request-stats">
+
+            <div class="stat-card">
+                <span class="stat-icon">◷</span>
+                <div>
+                    <p>Total Requests</p>
+                    <h3 id="totalRequests">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card pending-stat">
+                <span class="stat-icon">⌛</span>
+                <div>
+                    <p>Pending</p>
+                    <h3 id="pendingRequests">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card accepted-stat">
+                <span class="stat-icon">✓</span>
+                <div>
+                    <p>Accepted</p>
+                    <h3 id="acceptedRequests">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card rejected-stat">
+                <span class="stat-icon">×</span>
+                <div>
+                    <p>Rejected</p>
+                    <h3 id="rejectedRequests">0</h3>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FILTER SECTION -->
+        <section class="requests-section">
+
+            <div class="requests-toolbar">
+
+                <div class="filter-buttons">
+
+                    <button
+                        type="button"
+                        class="filter-btn active"
+                        data-filter="all"
+                    >
+                        All Requests
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-btn"
+                        data-filter="pending"
+                    >
+                        Pending
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-btn"
+                        data-filter="accepted"
+                    >
+                        Accepted
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-btn"
+                        data-filter="rejected"
+                    >
+                        Rejected
+                    </button>
+
+                </div>
+
+
+                <input
+                    type="search"
+                    id="requestSearch"
+                    placeholder="Search food..."
+                    aria-label="Search food requests"
+                >
+
+            </div>
+
+
+            <!-- REQUEST CARDS -->
+            <div class="requests-grid" id="requestsGrid">
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+            <div class="empty-state" id="emptyState" hidden>
+
+                <div class="empty-icon">✳</div>
+
+                <h3>No requests found</h3>
+
+                <p>
+                    You haven't requested any food donations yet.
+                    Explore available food and send your first request.
+                </p>
+
+                <a href="food-share.html#donations" class="browse-button">
+                    Explore Available Food ↗
+                </a>
+
+            </div>
+
+            <p
+                class="page-message"
+                id="pageMessage"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="requests-footer">
+
+        <a href="../index.html" class="logo">
+            kindlink<span>.</span>
+        </a>
+
+        <p>Share Food. Share Kindness.</p>
+
+        <span>Made with kindness © 2026 KindLink</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/my-requests.js"></script>
+
+</body>
+</html>
