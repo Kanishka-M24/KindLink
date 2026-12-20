@@ -2,23 +2,13 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================================
-    // STORAGE
+    // SUPABASE CHECK
     // ==========================================
 
-    const USERS_KEY = "kindlinkUsers";
-    const CURRENT_USER_KEY = "kindlinkCurrentUser";
-
-    function getUsers() {
-        try {
-            return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
-        } catch (error) {
-            console.error("Unable to read users:", error);
-            return [];
-        }
-    }
-
-    function saveUsers(users) {
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    if (!window.supabase || typeof supabaseClient === "undefined") {
+        console.error("Supabase is not connected.");
+        alert("Unable to connect to Supabase. Please refresh the page.");
+        return;
     }
 
     // ==========================================
@@ -40,15 +30,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const ngoFields = document.getElementById("ngoFields");
 
     // ==========================================
-    // LOGIN / REGISTER SLIDING UI
+    // SLIDING LOGIN / REGISTER UI
     // ==========================================
 
     function openRegister() {
-        if (authCard) authCard.classList.add("active");
+        authCard?.classList.add("active");
     }
 
     function openLogin() {
-        if (authCard) authCard.classList.remove("active");
+        authCard?.classList.remove("active");
     }
 
     showRegister?.addEventListener("click", openRegister);
@@ -57,7 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileShowRegister?.addEventListener("click", openRegister);
     mobileShowLogin?.addEventListener("click", openLogin);
 
-    // Open registration panel when URL contains ?mode=register
     const pageParams = new URLSearchParams(window.location.search);
 
     if (pageParams.get("mode") === "register") {
@@ -65,10 +54,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==========================================
-    // ACCOUNT TYPE
+    // NGO FIELD CONTROL
     // ==========================================
 
     function updateNGOFields() {
+
         if (!accountType || !ngoFields) return;
 
         const isNGO = accountType.value === "ngo";
@@ -77,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         ngoFields.querySelectorAll("input, select, textarea")
             .forEach(field => {
+                field.disabled = !isNGO;
                 field.required = isNGO;
             });
     }
@@ -101,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const isPassword = passwordInput.type === "password";
 
             passwordInput.type = isPassword ? "text" : "password";
+
             button.textContent = isPassword ? "Hide" : "Show";
 
         });
@@ -123,209 +115,348 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==========================================
-    // GET REGISTRATION VALUES
+    // VALUE HELPER
     // ==========================================
 
     function getValue(id) {
+
         return document.getElementById(id)?.value.trim() || "";
+
     }
 
     // ==========================================
-    // REGISTER
+    // REGISTER WITH SUPABASE
     // ==========================================
 
-    registerForm?.addEventListener("submit", event => {
+    registerForm?.addEventListener("submit", async event => {
 
         event.preventDefault();
 
-        const name = getValue("fullName");
-        const email = getValue("registerEmail").toLowerCase();
-        const phone = getValue("phone");
+        const submitButton = registerForm.querySelector(
+            'button[type="submit"]'
+        );
 
-        const password = document.getElementById("registerPassword")?.value || "";
-        const confirmPassword = document.getElementById("confirmPassword")?.value || "";
+        if (submitButton) submitButton.disabled = true;
 
-        const selectedAccountType = accountType?.value || "individual";
-        const isNGO = selectedAccountType === "ngo";
+        try {
 
-        const users = getUsers();
+            const name = getValue("fullName");
+            const email = getValue("registerEmail").toLowerCase();
+            const phone = getValue("phone");
 
-        if (!name || !email || !phone || !password) {
-            showMessage("registerMessage", "Please fill in all required fields.");
-            return;
-        }
+            const password =
+                document.getElementById("registerPassword")?.value || "";
 
-        if (password.length < 8) {
-            showMessage("registerMessage", "Password must contain at least 8 characters.");
-            return;
-        }
+            const confirmPassword =
+                document.getElementById("confirmPassword")?.value || "";
 
-        if (password !== confirmPassword) {
-            showMessage("registerMessage", "Passwords do not match.");
-            return;
-        }
+            const selectedAccountType = accountType?.value;
 
-        if (users.some(user => user.email?.toLowerCase() === email)) {
-            showMessage("registerMessage", "This email is already registered.");
-            return;
-        }
+            const isNGO = selectedAccountType === "ngo";
 
-        if (users.some(user => user.phone === phone)) {
-            showMessage("registerMessage", "This phone number is already registered.");
-            return;
-        }
+            // Basic validation
+            if (!name || !email || !phone || !password) {
 
-        let organization = null;
+                showMessage(
+                    "registerMessage",
+                    "Please fill in all required fields."
+                );
 
-        if (isNGO) {
-
-            const organizationName = getValue("organizationName");
-            const registrationNumber = getValue("registrationNumber");
-            const organizationType = getValue("organizationType");
-            const organizationDescription = getValue("organizationDescription");
-
-            const address = getValue("address");
-
-            const verificationDocument =
-                document.getElementById("verificationDocument")?.files[0];
-
-            if (
-                !organizationName ||
-                !registrationNumber ||
-                !organizationType ||
-                !organizationDescription ||
-                !address ||
-                !verificationDocument
-            ) {
-                showMessage("registerMessage", "Please complete all NGO details.");
                 return;
             }
 
-            organization = {
-                name: organizationName,
-                registrationNumber,
-                type: organizationType,
-                description: organizationDescription,
-                documentFileName: verificationDocument.name,
-                verificationStatus: "pending"
-            };
+            if (!["individual", "ngo"].includes(selectedAccountType)) {
+
+                showMessage(
+                    "registerMessage",
+                    "Please select a valid account type."
+                );
+
+                return;
+            }
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+
+                showMessage(
+                    "registerMessage",
+                    "Enter a valid 10-digit phone number."
+                );
+
+                return;
+            }
+
+            if (password.length < 8) {
+
+                showMessage(
+                    "registerMessage",
+                    "Password must contain at least 8 characters."
+                );
+
+                return;
+            }
+
+            if (password !== confirmPassword) {
+
+                showMessage(
+                    "registerMessage",
+                    "Passwords do not match."
+                );
+
+                return;
+            }
+
+            // ======================================
+            // NGO VALIDATION
+            // ======================================
+
+            let organizationData = {};
+
+            if (isNGO) {
+
+                const organizationName = getValue("organizationName");
+                const registrationNumber = getValue("registrationNumber");
+                const organizationType = getValue("organizationType");
+                const organizationDescription =
+                    getValue("organizationDescription");
+
+                const address = getValue("address");
+
+                const verificationDocument =
+                    document.getElementById("verificationDocument")
+                        ?.files[0];
+
+                if (
+                    !organizationName ||
+                    !registrationNumber ||
+                    !organizationType ||
+                    !organizationDescription ||
+                    !address ||
+                    !verificationDocument
+                ) {
+
+                    showMessage(
+                        "registerMessage",
+                        "Please complete all NGO details."
+                    );
+
+                    return;
+                }
+
+                if (verificationDocument.type !== "application/pdf") {
+
+                    showMessage(
+                        "registerMessage",
+                        "Please upload a PDF document only."
+                    );
+
+                    return;
+                }
+
+                if (verificationDocument.size > 5 * 1024 * 1024) {
+
+                    showMessage(
+                        "registerMessage",
+                        "The PDF must be smaller than 5 MB."
+                    );
+
+                    return;
+                }
+
+                organizationData = {
+                    address,
+                    organization_name: organizationName,
+                    registration_number: registrationNumber,
+                    organization_type: organizationType,
+                    organization_description: organizationDescription
+                };
+
+            }
+
+            // ======================================
+            // SUPABASE SIGNUP
+            // ======================================
+
+            const { data, error } = await supabaseClient.auth.signUp({
+
+                email,
+                password,
+
+                options: {
+
+                    emailRedirectTo: window.location.origin + "/html/login.html",
+
+                    data: {
+
+                        role: selectedAccountType,
+
+                        full_name: name,
+
+                        phone,
+
+                        address: organizationData.address || null,
+
+                        organization_name:
+                            organizationData.organization_name || null,
+
+                        registration_number:
+                            organizationData.registration_number || null,
+
+                        organization_type:
+                            organizationData.organization_type || null,
+
+                        organization_description:
+                            organizationData.organization_description || null
+
+                    }
+
+                }
+
+            });
+
+            if (error) throw error;
+
+            // ======================================
+            // SIGNUP SUCCESS
+            // ======================================
+
+            if (data.user && !data.session) {
+
+                showMessage(
+                    "registerMessage",
+                    "Registration successful! Please check your email and confirm your account.",
+                    true
+                );
+
+            } else {
+
+                showMessage(
+                    "registerMessage",
+                    "Account created successfully!",
+                    true
+                );
+
+            }
+
+            registerForm.reset();
+
+            updateNGOFields();
+
+        } catch (error) {
+
+            console.error("Registration error:", error);
+
+            showMessage(
+                "registerMessage",
+                error.message || "Registration failed. Please try again."
+            );
+
+        } finally {
+
+            if (submitButton) submitButton.disabled = false;
 
         }
-
-        const newUser = {
-
-            id: Date.now(),
-
-            name,
-            email,
-            phone,
-            password,
-
-            role: selectedAccountType,
-
-            profile: {
-                name,
-                email,
-                phone,
-                address: isNGO ? getValue("address") : ""
-            },
-
-            organization,
-
-            createdAt: new Date().toISOString()
-
-        };
-
-        users.push(newUser);
-        saveUsers(users);
-
-        showMessage(
-            "registerMessage",
-            "Account created successfully! Please sign in.",
-            true
-        );
-
-        registerForm.reset();
-        updateNGOFields();
-
-        setTimeout(openLogin, 1000);
 
     });
 
+
     // ==========================================
-    // LOGIN
+    // LOGIN WITH SUPABASE
     // ==========================================
 
-    loginForm?.addEventListener("submit", event => {
+    loginForm?.addEventListener("submit", async event => {
 
         event.preventDefault();
 
-        const loginValue = getValue("loginEmail").toLowerCase();
-
-        const password = document.getElementById("loginPassword")?.value || "";
-
-        const users = getUsers();
-
-        const user = users.find(account => {
-
-            const emailMatches =
-                account.email?.toLowerCase() === loginValue;
-
-            const phoneMatches =
-                account.phone === loginValue;
-
-            return (emailMatches || phoneMatches) &&
-                account.password === password;
-
-        });
-
-        if (!user) {
-            showMessage(
-                "loginMessage",
-                "Invalid email/phone number or password."
-            );
-            return;
-        }
-
-        // Save logged-in user
-        const currentUser = {
-
-            id: user.id,
-            name: user.name || user.profile?.name || "",
-            email: user.email,
-            phone: user.phone || user.profile?.phone || "",
-            role: user.role || "individual",
-
-            profile: user.profile || {},
-
-            organization: user.organization || null
-
-        };
-
-        sessionStorage.setItem(
-            CURRENT_USER_KEY,
-            JSON.stringify(currentUser)
+        const submitButton = loginForm.querySelector(
+            'button[type="submit"]'
         );
 
-        showMessage("loginMessage", "Login successful! Redirecting...", true);
+        if (submitButton) submitButton.disabled = true;
 
-        // ==========================================
-        // REDIRECT TO REQUESTED PAGE
-        // ==========================================
+        try {
 
-        setTimeout(() => {
+            const email = getValue("loginEmail").toLowerCase();
 
-            const params = new URLSearchParams(window.location.search);
-            const nextPage = params.get("next");
+            const password =
+                document.getElementById("loginPassword")?.value || "";
 
-            // Only allow this known internal destination
-            if (nextPage === "profile.html") {
-                window.location.href = "profile.html";
-            } else {
-                window.location.href = "../index.html";
+            if (!email || !password) {
+
+                showMessage(
+                    "loginMessage",
+                    "Please enter your email and password."
+                );
+
+                return;
             }
 
-        }, 800);
+            // Supabase password login uses email here.
+            // Phone-number login needs a separate secure implementation.
+
+            if (!email.includes("@")) {
+
+                showMessage(
+                    "loginMessage",
+                    "Please sign in using your registered email address."
+                );
+
+                return;
+            }
+
+            const { data, error } =
+                await supabaseClient.auth.signInWithPassword({
+
+                    email,
+                    password
+
+                });
+
+            if (error) throw error;
+
+            showMessage(
+                "loginMessage",
+                "Login successful! Redirecting...",
+                true
+            );
+
+            // ======================================
+            // REDIRECT
+            // ======================================
+
+            setTimeout(() => {
+
+                const params = new URLSearchParams(
+                    window.location.search
+                );
+
+                const nextPage = params.get("next");
+
+                if (nextPage === "profile.html") {
+
+                    window.location.href = "profile.html";
+
+                } else {
+
+                    window.location.href = "../index.html";
+
+                }
+
+            }, 800);
+
+        } catch (error) {
+
+            console.error("Login error:", error);
+
+            showMessage(
+                "loginMessage",
+                error.message || "Login failed. Please try again."
+            );
+
+        } finally {
+
+            if (submitButton) submitButton.disabled = false;
+
+        }
 
     });
 
