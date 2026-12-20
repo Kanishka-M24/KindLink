@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KindLink | Incoming Food Requests</title>
+
+    <link rel="stylesheet" href="../css/incoming-requests.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="requests-navbar">
+        <a href="../index.html" class="logo">kind<span>link</span><i>.</i></a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="food-share.html">Food Share</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">Logout ↗</button>
+    </header>
+
+    <main>
+
+        <section class="requests-hero">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR KINDNESS IS MAKING AN IMPACT</span>
+
+                <h1>
+                    Incoming <em>requests.</em>
+                </h1>
+
+                <p>
+                    Review food requests from NGOs and decide
+                    where your donation goes next.
+                </p>
+            </div>
+
+            <div class="hero-decoration">✳</div>
+        </section>
+
+
+        <section class="requests-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DONOR DASHBOARD</span>
+                    <h2>Request overview</h2>
+                </div>
+
+                <button class="refresh-btn" id="refreshBtn">
+                    ↻ Refresh
+                </button>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span class="stat-icon">✉</span>
+                    <p>Total Requests</p>
+                    <h3 id="totalRequests">0</h3>
+                </article>
+
+                <article class="stat-card pending-stat">
+                    <span class="stat-icon">◷</span>
+                    <p>Pending</p>
+                    <h3 id="pendingRequests">0</h3>
+                </article>
+
+                <article class="stat-card accepted-stat">
+                    <span class="stat-icon">✓</span>
+                    <p>Accepted</p>
+                    <h3 id="acceptedRequests">0</h3>
+                </article>
+
+                <article class="stat-card rejected-stat">
+                    <span class="stat-icon">×</span>
+                    <p>Rejected</p>
+                    <h3 id="rejectedRequests">0</h3>
+                </article>
+
+            </div>
+
+
+            <div class="filter-section">
+
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">
+                        All Requests
+                    </button>
+
+                    <button class="filter-btn" data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button class="filter-btn" data-filter="accepted">
+                        Accepted
+                    </button>
+
+                    <button class="filter-btn" data-filter="rejected">
+                        Rejected
+                    </button>
+                </div>
+
+                <input
+                    type="search"
+                    id="requestSearch"
+                    placeholder="Search NGO or food..."
+                >
+
+            </div>
+
+
+            <div id="requestsGrid" class="requests-grid"></div>
+
+            <div id="emptyState" class="empty-state" hidden>
+                <div class="empty-icon">♡</div>
+                <h3>No requests yet</h3>
+                <p>
+                    When an NGO requests one of your food donations,
+                    the request will appear here.
+                </p>
+                <a href="food-share.html">Explore Food Share ↗</a>
+            </div>
+
+            <p id="pageMessage" class="page-message" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+
+    <footer class="requests-footer">
+        <a href="../index.html" class="logo">kind<span>link</span><i>.</i></a>
+        <p>Share Food. Share Kindness.</p>
+        <span>© 2026 KindLink</span>
+    </footer>
+
+
+    <script src="../js/incoming-requests.js"></script>
+
+</body>
+</html>
