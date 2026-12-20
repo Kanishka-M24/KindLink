@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KindLink | My Profile</title>
+
+    <link rel="stylesheet" href="../css/profile.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="logo">Kind<span>Link.</span></a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="food-share.html">Food Share</a>
+        <a href="volunteering.html">Volunteering</a>
+    </nav>
+
+    <button id="logoutBtn" class="logout-btn">Logout ↗</button>
+</header>
+
+<main class="profile-container">
+
+    <section class="page-heading">
+        <p class="eyebrow">YOUR KINDLINK ACCOUNT</p>
+        <h1>My <span>Profile</span></h1>
+        <p>View your personal information and account details.</p>
+    </section>
+
+    <section class="profile-layout">
+
+        <!-- PROFILE SIDEBAR -->
+        <aside class="profile-sidebar">
+
+            <div class="avatar" id="avatar">U</div>
+
+            <h2 id="sidebarName">User Name</h2>
+
+            <p id="sidebarEmail">user@email.com</p>
+
+            <span class="account-badge" id="accountBadge">
+                Individual
+            </span>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="account-info">
+                <span>MEMBER SINCE</span>
+                <strong id="memberSince">-</strong>
+            </div>
+
+            <div class="account-info">
+                <span>ACCOUNT TYPE</span>
+                <strong id="sidebarRole">Individual</strong>
+            </div>
+
+        </aside>
+
+        <!-- PROFILE DETAILS -->
+        <section class="profile-content">
+
+            <div class="section-header">
+                <div>
+                    <p class="section-label">ACCOUNT DETAILS</p>
+                    <h2>Personal Information</h2>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name / Contact Person</label>
+                    <input type="text" id="fullName" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Type</label>
+                    <input type="text" id="accountType" readonly>
+                </div>
+
+            </div>
+
+            <!-- NGO INFORMATION -->
+            <div id="ngoSection" hidden>
+
+                <div class="section-divider"></div>
+
+                <div class="section-header ngo-heading">
+                    <div>
+                        <p class="section-label">ORGANIZATION DETAILS</p>
+                        <h2>NGO Information</h2>
+                    </div>
+
+                    <span id="verificationBadge" class="verification-badge">
+                        Pending Verification
+                    </span>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Organization Name</label>
+                        <input type="text" id="organizationName" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Registration Number</label>
+                        <input type="text" id="registrationNumber" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Organization Type</label>
+                        <input type="text" id="organizationType" readonly>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Organization Address</label>
+                        <textarea id="address" rows="3" readonly></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>About Your Organization</label>
+                        <textarea id="organizationDescription" rows="4" readonly></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Registration Document</label>
+                        <p class="document-name" id="documentName">
+                            No document information available
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>KindLink. <span>Making kindness meaningful.</span></p>
+</footer>
+
+<script src="../js/profile.js"></script>
+
+</body>
+</html>
