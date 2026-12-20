@@ -674,3 +674,40 @@ body {
 [hidden] {
     display: none !important;
 }
+/* FOOD COLLECTION DETAILS */
+
+.collection-details {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #f1f6ef;
+    border-left: 4px solid #397653;
+}
+
+.collection-details h4 {
+    margin-bottom: 12px;
+    color: #164c3b;
+    font-size: 16px;
+}
+
+.collection-details p {
+    margin: 8px 0;
+    color: #53645a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.collection-details + button {
+    margin-top: 16px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #164c3b;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.collection-details + button:hover {
+    background: #10382d;
+}
