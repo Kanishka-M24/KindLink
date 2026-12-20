@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | My Events</title>
+    <link rel="stylesheet" href="../css/my-events.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">KindLink</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="volunteering.html">Volunteering</a>
+            <a href="my-applications.html">My Applications</a>
+            <a href="manage-volunteer-applications.html">Manage Applications</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+    </header>
+
+    <main class="my-events-page">
+
+        <section class="events-hero">
+            <p class="eyebrow">YOUR ORGANIZATION'S ACTIVITY</p>
+            <h1>My <span>Events</span></h1>
+            <p>Keep track of the volunteering opportunities your organization has created.</p>
+        </section>
+
+        <section class="event-stats">
+            <article class="stat-card">
+                <h2 id="totalEvents">0</h2>
+                <p>Total Events</p>
+            </article>
+
+            <article class="stat-card">
+                <h2 id="totalApplicants">0</h2>
+                <p>Total Applicants</p>
+            </article>
+
+            <article class="stat-card">
+                <h2 id="approvedVolunteers">0</h2>
+                <p>Approved Volunteers</p>
+            </article>
+        </section>
+
+        <section class="events-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EVENT MANAGEMENT</p>
+                    <h2>Events You've Hosted</h2>
+                </div>
+
+                <a href="volunteering.html" class="create-event-btn">
+                    + Create Event
+                </a>
+            </div>
+
+            <div class="events-grid" id="myEventsGrid"></div>
+
+            <div class="empty-state" id="emptyEvents" hidden>
+                <h3>No events yet</h3>
+                <p>Your organization's events will appear here after you create them.</p>
+                <a href="volunteering.html">Create Your First Event</a>
+            </div>
+
+            <p id="eventsMessage" class="message"></p>
+        </section>
+
+    </main>
+
+    <script src="../js/my-events.js"></script>
+</body>
+</html>
