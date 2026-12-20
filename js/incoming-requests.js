@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     /* =====================================
-       ELEMENTS AND STORAGE
+       ELEMENTS
     ===================================== */
 
     const requestsGrid = document.getElementById("requestsGrid");
@@ -20,103 +20,64 @@ document.addEventListener("DOMContentLoaded", () => {
     const refreshBtn = document.getElementById("refreshBtn");
     const logoutBtn = document.getElementById("logoutBtn");
 
-    const currentUser = JSON.parse(
-        sessionStorage.getItem("kindlinkCurrentUser") || "null"
-    );
+
+    /* =====================================
+       CURRENT USER
+    ===================================== */
+
+    let currentUser = null;
+
+    try {
+        currentUser = JSON.parse(
+            sessionStorage.getItem("kindlinkCurrentUser") || "null"
+        );
+    } catch (error) {
+        console.error("Unable to read user session:", error);
+    }
 
     if (!currentUser) {
         window.location.href = "login.html?next=incoming-requests.html";
         return;
     }
 
-    if (currentUser.role !== "individual" && currentUser.role !== "ngo") {
-        requestsGrid.innerHTML = "";
-        emptyState.hidden = false;
-        pageMessage.textContent = "Your account cannot access donor requests.";
-        return;
-    }
-
-    let activeFilter = "all";
-
 
     /* =====================================
-       STORAGE HELPERS
+       STORAGE FUNCTIONS
     ===================================== */
 
     function getStorage(key) {
+
         try {
             return JSON.parse(localStorage.getItem(key) || "[]");
         } catch (error) {
-            console.error(`Could not read ${key}:`, error);
+            console.error(`Error reading ${key}:`, error);
             return [];
         }
+
     }
+
 
     function saveStorage(key, data) {
         localStorage.setItem(key, JSON.stringify(data));
     }
 
-    function getDonationId(request) {
-        return String(
-            request.donationId ??
-            request.foodDonationId ??
-            request.foodId ??
-            ""
-        );
-    }
 
     function getRequestStatus(request) {
-        return String(request.status || "pending").toLowerCase();
+        return (request.status || "pending").toLowerCase();
     }
 
-    function getRequestDonorId(request) {
-        return String(
-            request.donorId ??
-            request.donation?.donorId ??
-            ""
-        );
-    }
 
-    function getRequestNGOName(request) {
-        return (
-            request.organizationName ||
-            request.ngoName ||
-            request.organization?.name ||
-            request.ngo?.name ||
-            request.requesterName ||
-            "NGO / Organization"
-        );
-    }
-
-    function getRequestDate(request) {
-        const date = request.requestedAt || request.appliedAt ||
-            request.createdAt || request.requestDate;
-
-        if (!date) return "Date not available";
-
-        const parsedDate = new Date(date);
-
-        if (Number.isNaN(parsedDate.getTime())) {
-            return "Date not available";
-        }
-
-        return parsedDate.toLocaleString("en-IN", {
-            dateStyle: "medium",
-            timeStyle: "short"
-        });
-    }
-
-    function getDonation(request, donations) {
-        const id = getDonationId(request);
+    function getDonationForRequest(request, donations) {
 
         return donations.find(donation =>
-            String(donation.id) === id
+            String(donation.id) === String(request.donationId)
         );
+
     }
 
 
     /* =====================================
-       GET DONOR REQUESTS
+       DONOR REQUESTS
     ===================================== */
 
     function getDonorRequests() {
@@ -125,22 +86,54 @@ document.addEventListener("DOMContentLoaded", () => {
         const donations = getStorage("kindlinkDonations");
 
         return requests
-            .map((request, index) => ({
-                ...request,
-                originalIndex: index,
-                donation: getDonation(request, donations)
-            }))
+            .map((request, index) => {
+
+                const donation = getDonationForRequest(
+                    request,
+                    donations
+                );
+
+                return {
+                    ...request,
+                    originalIndex: index,
+                    donation
+                };
+
+            })
             .filter(request => {
 
-                const donation = request.donation;
-
-                if (donation) {
-                    return String(donation.donorId) === String(currentUser.id);
+                if (!request.donation) {
+                    return false;
                 }
 
-                return getRequestDonorId(request) === String(currentUser.id);
+                return String(request.donation.donorId) ===
+                    String(currentUser.id);
 
             });
+
+    }
+
+
+    /* =====================================
+       FORMAT DATE
+    ===================================== */
+
+    function formatDate(value) {
+
+        if (!value) {
+            return "Date not available";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Date not available";
+        }
+
+        return date.toLocaleString("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
 
     }
 
@@ -153,16 +146,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         totalRequests.textContent = requests.length;
 
-        pendingRequests.textContent = requests.filter(
-            request => getRequestStatus(request) === "pending"
+        pendingRequests.textContent = requests.filter(request =>
+            getRequestStatus(request) === "pending"
         ).length;
 
-        acceptedRequests.textContent = requests.filter(
-            request => getRequestStatus(request) === "accepted"
+        acceptedRequests.textContent = requests.filter(request =>
+            getRequestStatus(request) === "accepted"
         ).length;
 
-        rejectedRequests.textContent = requests.filter(
-            request => getRequestStatus(request) === "rejected"
+        rejectedRequests.textContent = requests.filter(request =>
+            getRequestStatus(request) === "rejected"
         ).length;
 
     }
@@ -174,45 +167,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function createRequestCard(request) {
 
-        const donation = request.donation || {};
-
+        const donation = request.donation;
         const status = getRequestStatus(request);
-
-        const foodName =
-            donation.foodName ||
-            donation.foodTitle ||
-            donation.title ||
-            request.foodName ||
-            "Food donation";
-
-        const category =
-            donation.category ||
-            request.category ||
-            "Food";
-
-        const quantity =
-            donation.quantity ||
-            request.quantity ||
-            "Not specified";
-
-        const ngoName = getRequestNGOName(request);
-
-        const ngoEmail =
-            request.organizationEmail ||
-            request.ngoEmail ||
-            request.requesterEmail ||
-            request.email ||
-            "Not provided";
-
-        const ngoPhone =
-            request.organizationPhone ||
-            request.ngoPhone ||
-            request.requesterPhone ||
-            request.phone ||
-            "Not provided";
 
         const card = document.createElement("article");
         card.className = "request-card";
+
+
+        // FOOD INFORMATION
 
         const top = document.createElement("div");
         top.className = "card-top";
@@ -221,13 +183,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const foodTitle = document.createElement("h3");
         foodTitle.className = "food-name";
-        foodTitle.textContent = foodName;
+        foodTitle.textContent = donation.foodName || "Food donation";
 
-        const foodCategory = document.createElement("p");
-        foodCategory.className = "food-category";
-        foodCategory.textContent = category;
+        const category = document.createElement("p");
+        category.className = "food-category";
+        category.textContent = donation.category || "Food";
 
-        foodInfo.append(foodTitle, foodCategory);
+        foodInfo.append(foodTitle, category);
 
         const badge = document.createElement("span");
         badge.className = `status-badge status-${status}`;
@@ -237,33 +199,43 @@ document.addEventListener("DOMContentLoaded", () => {
         card.appendChild(top);
 
 
+        // DIVIDER
+
         const divider = document.createElement("div");
         divider.className = "card-divider";
         card.appendChild(divider);
 
 
-        const ngoHeading = document.createElement("p");
-        ngoHeading.className = "ngo-heading";
-        ngoHeading.textContent = "REQUESTED BY";
+        // NGO INFORMATION
 
-        const ngoTitle = document.createElement("h4");
-        ngoTitle.className = "ngo-name";
-        ngoTitle.textContent = ngoName;
+        const heading = document.createElement("p");
+        heading.className = "ngo-heading";
+        heading.textContent = "REQUESTED BY";
 
-        card.append(ngoHeading, ngoTitle);
+        const ngoName = document.createElement("h4");
+        ngoName.className = "ngo-name";
 
+        ngoName.textContent =
+            request.organizationName ||
+            request.requesterName ||
+            "NGO / Organization";
+
+        card.append(heading, ngoName);
+
+
+        // REQUEST DETAILS
 
         const details = document.createElement("div");
         details.className = "request-details";
 
-        const detailValues = [
-            ["Quantity", quantity],
-            ["Email", ngoEmail],
-            ["Phone", ngoPhone],
-            ["Requested on", getRequestDate(request)]
+        const detailItems = [
+            ["Contact Person", request.requesterName || "Not provided"],
+            ["Email", request.requesterEmail || "Not provided"],
+            ["Phone", request.requesterPhone || "Not provided"],
+            ["Quantity", donation.quantity || "Not specified"]
         ];
 
-        detailValues.forEach(([label, value]) => {
+        detailItems.forEach(([label, value]) => {
 
             const item = document.createElement("div");
             item.className = "detail-item";
@@ -282,6 +254,19 @@ document.addEventListener("DOMContentLoaded", () => {
         card.appendChild(details);
 
 
+        // REQUEST DATE
+
+        const date = document.createElement("p");
+        date.className = "request-date";
+
+        date.textContent =
+            "Requested on: " + formatDate(request.createdAt);
+
+        card.appendChild(date);
+
+
+        // ACTION BUTTONS
+
         if (status === "pending") {
 
             const actions = document.createElement("div");
@@ -294,6 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
             acceptButton.addEventListener("click", () => {
                 updateRequest(request.originalIndex, "accepted");
             });
+
 
             const rejectButton = document.createElement("button");
             rejectButton.className = "reject-btn";
@@ -312,8 +298,8 @@ document.addEventListener("DOMContentLoaded", () => {
             note.className = "decision-note";
 
             note.textContent = status === "accepted"
-                ? "You accepted this request."
-                : "You rejected this request.";
+                ? "You accepted this food request."
+                : "You rejected this food request.";
 
             card.appendChild(note);
 
@@ -325,7 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       ACCEPT / REJECT REQUEST
+       ACCEPT OR REJECT REQUEST
     ===================================== */
 
     function updateRequest(requestIndex, newStatus) {
@@ -342,26 +328,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (getRequestStatus(request) !== "pending") {
             showMessage("This request has already been processed.");
+            renderRequests();
             return;
         }
 
-        const donationId = getDonationId(request);
+
+        // FIND DONATION
 
         const donationIndex = donations.findIndex(donation =>
-            String(donation.id) === donationId
+            String(donation.id) === String(request.donationId)
         );
 
         if (donationIndex === -1) {
-            showMessage("The related donation could not be found.");
+            showMessage("The related food donation could not be found.");
             return;
         }
 
         const donation = donations[donationIndex];
 
+
+        // DONOR OWNERSHIP CHECK
+
         if (String(donation.donorId) !== String(currentUser.id)) {
             showMessage("You cannot manage another donor's request.");
             return;
         }
+
+
+        // ACCEPT REQUEST
 
         if (newStatus === "accepted") {
 
@@ -371,39 +365,64 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            const anotherAcceptedRequest = requests.some((otherRequest, index) => {
-                return index !== requestIndex &&
-                    getDonationId(otherRequest) === donationId &&
-                    getRequestStatus(otherRequest) === "accepted";
-            });
-
-            if (anotherAcceptedRequest) {
-                showMessage("Another request has already been accepted.");
+            if (
+                donation.expiryTime &&
+                new Date(donation.expiryTime).getTime() <= Date.now()
+            ) {
+                showMessage("This donation has expired.");
+                renderRequests();
                 return;
             }
 
+
+            // PREVENT MULTIPLE ACCEPTED REQUESTS
+
+            const alreadyAccepted = requests.some((otherRequest, index) => {
+
+                return index !== requestIndex &&
+                    String(otherRequest.donationId) ===
+                        String(request.donationId) &&
+                    getRequestStatus(otherRequest) === "accepted";
+
+            });
+
+            if (alreadyAccepted) {
+                showMessage("Another request has already been accepted.");
+                renderRequests();
+                return;
+            }
+
+
+            // UPDATE DONATION STATUS
+
             donation.status = "claimed";
-            donation.claimedBy =
-                request.ngoId ||
-                request.organizationId ||
-                request.requesterId ||
-                request.userId ||
-                null;
+
+            donation.claimedBy = request.requesterId;
+            donation.claimedByName =
+                request.organizationName ||
+                request.requesterName;
 
             donation.claimedAt = new Date().toISOString();
 
         }
 
+
+        // UPDATE REQUEST STATUS
+
         request.status = newStatus;
         request.respondedAt = new Date().toISOString();
+
+
+        // SAVE BOTH STORAGE RECORDS
 
         saveStorage("kindlinkFoodRequests", requests);
         saveStorage("kindlinkDonations", donations);
 
+
         showMessage(
             newStatus === "accepted"
-                ? "Request accepted successfully."
-                : "Request rejected successfully."
+                ? "Food request accepted successfully!"
+                : "Food request rejected successfully!"
         );
 
         renderRequests();
@@ -412,8 +431,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       FILTER AND SEARCH
+       SEARCH AND FILTER
     ===================================== */
+
+    let activeFilter = "all";
+
 
     function renderRequests() {
 
@@ -421,50 +443,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
         updateStatistics(allRequests);
 
-        const searchTerm = searchInput.value.trim().toLowerCase();
+        const searchTerm =
+            searchInput.value.trim().toLowerCase();
+
 
         const filteredRequests = allRequests.filter(request => {
 
             const status = getRequestStatus(request);
 
-            const donation = request.donation || {};
-
-            const foodName =
-                donation.foodName ||
-                donation.foodTitle ||
-                donation.title ||
-                request.foodName ||
-                "";
+            const donation = request.donation;
 
             const searchText = [
-                foodName,
-                getRequestNGOName(request),
+
+                donation.foodName,
                 donation.category,
-                request.category
+                request.organizationName,
+                request.requesterName,
+                request.requesterEmail
+
             ].join(" ").toLowerCase();
 
-            const matchesFilter =
-                activeFilter === "all" || status === activeFilter;
 
-            const matchesSearch = searchText.includes(searchTerm);
+            const matchesFilter =
+                activeFilter === "all" ||
+                status === activeFilter;
+
+            const matchesSearch =
+                searchText.includes(searchTerm);
 
             return matchesFilter && matchesSearch;
 
         });
+
 
         requestsGrid.innerHTML = "";
 
         emptyState.hidden = filteredRequests.length !== 0;
 
         filteredRequests.forEach(request => {
-            requestsGrid.appendChild(createRequestCard(request));
+
+            requestsGrid.appendChild(
+                createRequestCard(request)
+            );
+
         });
 
     }
 
 
     /* =====================================
-       FILTER BUTTONS
+       FILTER BUTTON EVENTS
     ===================================== */
 
     filterButtons.forEach(button => {
@@ -486,11 +514,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
+    /* =====================================
+       SEARCH EVENT
+    ===================================== */
+
     searchInput.addEventListener("input", renderRequests);
 
+
+    /* =====================================
+       REFRESH
+    ===================================== */
+
     refreshBtn.addEventListener("click", () => {
+
         renderRequests();
+
         showMessage("Requests refreshed.");
+
     });
 
 
@@ -500,11 +540,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     logoutBtn.addEventListener("click", () => {
 
-        const confirmLogout = confirm("Are you sure you want to logout?");
+        const confirmLogout = confirm(
+            "Are you sure you want to logout?"
+        );
 
         if (confirmLogout) {
+
             sessionStorage.removeItem("kindlinkCurrentUser");
+
             window.location.href = "login.html";
+
         }
 
     });
@@ -518,7 +563,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         pageMessage.textContent = message;
 
-        window.setTimeout(() => {
+        setTimeout(() => {
             pageMessage.textContent = "";
         }, 3500);
 
