@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | My Donations</title>
+
+    <link rel="stylesheet" href="../css/my-donations.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">KindLink</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="food-share.html">Food Share</a>
+            <a href="incoming-requests.html">Incoming Requests</a>
+            <a href="my-requests.html">My Requests</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+    </header>
+
+    <main class="my-donations-page">
+
+        <section class="donations-hero">
+            <p class="eyebrow">YOUR KINDNESS MAKES A DIFFERENCE</p>
+
+            <h1>My <span>Donations</span></h1>
+
+            <p>
+                Keep track of the food you've shared and the people
+                your donations have helped.
+            </p>
+        </section>
+
+        <!-- Donation Statistics -->
+        <section class="donation-stats">
+
+            <article class="stat-card">
+                <h2 id="totalDonations">0</h2>
+                <p>Total Donations</p>
+            </article>
+
+            <article class="stat-card">
+                <h2 id="availableDonations">0</h2>
+                <p>Available</p>
+            </article>
+
+            <article class="stat-card">
+                <h2 id="claimedDonations">0</h2>
+                <p>Claimed</p>
+            </article>
+
+            <article class="stat-card">
+                <h2 id="completedDonations">0</h2>
+                <p>Completed</p>
+            </article>
+
+        </section>
+
+        <!-- Donations Section -->
+        <section class="donations-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR CONTRIBUTIONS</p>
+                    <h2>Donation History</h2>
+                </div>
+
+                <a href="food-share.html" class="add-donation-btn">
+                    + Add Donation
+                </a>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="donation-controls">
+
+                <input
+                    type="search"
+                    id="donationSearch"
+                    placeholder="Search your donations..."
+                >
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-filter="available">
+                        Available
+                    </button>
+
+                    <button class="filter-btn" data-filter="claimed">
+                        Claimed
+                    </button>
+
+                    <button class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Donation Cards -->
+            <div class="donations-grid" id="myDonationsGrid"></div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyDonations" hidden>
+                <h3>No donations found</h3>
+
+                <p>
+                    Your food donations will appear here once you
+                    share them with the community.
+                </p>
+
+                <a href="food-share.html">Share Food Now</a>
+            </div>
+
+            <p id="donationsMessage" class="message"></p>
+
+        </section>
+
+    </main>
+
+    <script src="../js/my-donations.js"></script>
+
+</body>
+</html>
