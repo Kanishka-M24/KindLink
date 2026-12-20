@@ -283,8 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 options: {
 
-                    emailRedirectTo: window.location.origin + "/html/login.html",
-
+                    emailRedirectTo: "http://127.0.0.1:5500/html/login.html",
                     data: {
 
                         role: selectedAccountType,
