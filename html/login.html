@@ -291,12 +291,12 @@
                             <input
                                 type="file"
                                 id="verificationDocument"
-                                accept=".pdf,.jpg,.jpeg,.png"
+                                accept=".pdf,application/pdf"
                                 disabled
                             >
 
                             <small>
-                                Upload your organization's registration proof.
+                                Upload your organization's registration proof (PDF only, maximum 5 MB).
                             </small>
 
                         </div>
@@ -316,6 +316,7 @@
                                 id="registerPassword"
                                 placeholder="Create a password"
                                 autocomplete="new-password"
+                                minlength="8"
                                 required
                             >
 
@@ -342,6 +343,7 @@
                                 id="confirmPassword"
                                 placeholder="Confirm your password"
                                 autocomplete="new-password"
+                                minlength="8"
                                 required
                             >
 
@@ -482,13 +484,13 @@
 </div>
 
 
-<!-- Supabase Library -->
+<!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- Supabase Connection -->
+<!-- SUPABASE CONNECTION -->
 <script src="../js/supabase-client.js"></script>
 
-<!-- Existing Authentication -->
+<!-- AUTHENTICATION -->
 <script src="../js/auth.js"></script>
 
 </body>
