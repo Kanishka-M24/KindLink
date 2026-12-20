@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | NGO Verification</title>
+    <link rel="stylesheet" href="../css/admin-ngo-verification.css">
+</head>
+<body>
+
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <h2>KindLink</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-food-reports.html">Food Concerns</a>
+            <a href="admin-donations.html">Donations</a>
+            <a href="admin-ngo-verification.html" class="active">NGO Verification</a>
+            <a href="admin-volunteering.html">Volunteering</a>
+            <a href="../index.html">Visit Website</a>
+        </nav>
+
+        <button id="adminLogoutBtn" class="logout-btn" type="button">
+            Logout
+        </button>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="page-header">
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>NGO Verification</h1>
+            <p>Review organization details and manage verification requests.</p>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total NGOs</span>
+                <h2 id="totalNGOs">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Pending</span>
+                <h2 id="pendingNGOs">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Verified</span>
+                <h2 id="verifiedNGOs">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Rejected</span>
+                <h2 id="rejectedNGOs">0</h2>
+            </article>
+        </section>
+
+        <section class="verification-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Organization Applications</h2>
+                    <p>Check submitted NGO information and verification documents.</p>
+                </div>
+
+                <button id="refreshBtn" class="refresh-btn" type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="filter-area">
+                <input
+                    type="search"
+                    id="ngoSearch"
+                    placeholder="Search organization or contact person..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Organizations</option>
+                    <option value="pending">Pending</option>
+                    <option value="verified">Verified</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+
+            <p id="ngoMessage" class="page-message"></p>
+
+            <div id="ngoGrid" class="ngo-grid"></div>
+
+            <div id="emptyNGOs" class="empty-state" hidden>
+                <h3>No Organizations Found</h3>
+                <p>No NGO applications match your search.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-ngo-verification.js"></script>
+</body>
+</html>
