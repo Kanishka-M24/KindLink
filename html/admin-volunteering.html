@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Volunteering Management</title>
+    <link rel="stylesheet" href="../css/admin-volunteering.css">
+</head>
+<body>
+
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <h2>KindLink</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-food-reports.html">Food Concerns</a>
+            <a href="admin-donations.html">Donations</a>
+            <a href="admin-ngo-verification.html">NGO Verification</a>
+            <a href="admin-volunteering.html" class="active">Volunteering</a>
+            <a href="../index.html">Visit Website</a>
+        </nav>
+
+        <button id="adminLogoutBtn" class="logout-btn" type="button">
+            Logout
+        </button>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="page-header">
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Volunteering Management</h1>
+            <p>Monitor volunteering opportunities and participation across KindLink.</p>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total Events</span>
+                <h2 id="totalEvents">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Published Events</span>
+                <h2 id="publishedEvents">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Closed Events</span>
+                <h2 id="closedEvents">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Total Applications</span>
+                <h2 id="totalApplications">0</h2>
+            </article>
+        </section>
+
+        <section class="events-section">
+            <div class="section-heading">
+                <div>
+                    <h2>All Volunteering Events</h2>
+                    <p>Review events and their current participation status.</p>
+                </div>
+
+                <button id="refreshBtn" class="refresh-btn" type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="filter-area">
+                <input
+                    type="search"
+                    id="eventSearch"
+                    placeholder="Search event or organization..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Events</option>
+                    <option value="published">Published</option>
+                    <option value="closed">Closed</option>
+                </select>
+            </div>
+
+            <p id="eventsMessage" class="page-message"></p>
+
+            <div id="eventsGrid" class="events-grid"></div>
+
+            <div id="emptyEvents" class="empty-state" hidden>
+                <h3>No Events Found</h3>
+                <p>No volunteering events match your search.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-volunteering.js"></script>
+</body>
+</html>
