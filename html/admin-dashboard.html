@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KindLink | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <span class="logo-icon">K</span>
+            <h2>KindLink</h2>
+        </div>
+
+        <p class="sidebar-label">ADMIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="admin-food-reports.html" class="nav-link">
+                <span>⚑</span> Food Concerns
+            </a>
+
+            <a href="admin-donations.html" class="nav-link">
+                <span>♡</span> Donations
+            </a>
+
+            <a href="admin-ngo-verification.html" class="nav-link">
+                <span>✓</span> NGO Verification
+            </a>
+
+            <a href="admin-volunteering.html" class="nav-link">
+                <span>✦</span> Volunteering
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html" class="nav-link">
+                <span>⌂</span> Visit Website
+            </a>
+
+            <button id="adminLogoutBtn" class="logout-button">
+                ↪ Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-label">KINDLINK ADMINISTRATION</p>
+                <h1>Dashboard Overview</h1>
+                <p>Manage activities and keep our community safe.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Admin Portal</span>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="dashboard-welcome">
+            <div>
+                <span>WELCOME TO KINDLINK</span>
+                <h2>Making kindness work better.</h2>
+                <p>
+                    Monitor donations, review food concerns and
+                    support organizations through one dashboard.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">K</div>
+        </section>
+
+
+        <section class="overview-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Platform Overview</h2>
+                    <p>A summary of KindLink activities.</p>
+                </div>
+            </div>
+
+            <div class="overview-grid">
+
+                <article class="overview-card">
+                    <div class="card-icon donation-icon">♡</div>
+                    <p>Total Donations</p>
+                    <h3 id="totalDonations">--</h3>
+                    <span>Food shared on KindLink</span>
+                </article>
+
+                <article class="overview-card">
+                    <div class="card-icon report-icon">⚑</div>
+                    <p>Food Concerns</p>
+                    <h3 id="totalReports">--</h3>
+                    <span>Reports submitted</span>
+                </article>
+
+                <article class="overview-card">
+                    <div class="card-icon pending-icon">◷</div>
+                    <p>Pending Reports</p>
+                    <h3 id="pendingReports">--</h3>
+                    <span>Awaiting review</span>
+                </article>
+
+                <article class="overview-card">
+                    <div class="card-icon ngo-icon">✓</div>
+                    <p>Pending NGOs</p>
+                    <h3 id="pendingNGOs">--</h3>
+                    <span>Awaiting verification</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section class="admin-actions-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Management</h2>
+                    <p>Access important administration tasks.</p>
+                </div>
+            </div>
+
+            <div class="management-grid">
+
+                <a href="admin-food-reports.html" class="management-card">
+                    <span class="management-icon">⚑</span>
+                    <h3>Review Food Concerns</h3>
+                    <p>View reports and update their status.</p>
+                    <span class="management-arrow">Explore →</span>
+                </a>
+
+                <a href="admin-ngo-verification.html" class="management-card">
+                    <span class="management-icon">✓</span>
+                    <h3>Verify Organizations</h3>
+                    <p>Review NGO registration details.</p>
+                    <span class="management-arrow">Explore →</span>
+                </a>
+
+                <a href="admin-donations.html" class="management-card">
+                    <span class="management-icon">♡</span>
+                    <h3>Manage Donations</h3>
+                    <p>Monitor food donation activities.</p>
+                    <span class="management-arrow">Explore →</span>
+                </a>
+
+                <a href="admin-volunteering.html" class="management-card">
+                    <span class="management-icon">✦</span>
+                    <h3>Volunteering</h3>
+                    <p>Monitor volunteering opportunities.</p>
+                    <span class="management-arrow">Explore →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 KindLink. Admin Dashboard.
+        </footer>
+
+    </main>
+
+    <script src="../js/admin-dashboard.js"></script>
+
+</body>
+</html>
