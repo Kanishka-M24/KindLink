@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KindLink | Food Details</title>
+
+    <link rel="stylesheet" href="../css/food-details.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Kind<span>Link.</span></a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="food-share.html">Explore Food</a>
+            <a href="food-share.html#donate">For Donors</a>
+        </nav>
+
+        <a href="food-share.html" class="back-link">← Back to Explore</a>
+    </header>
+
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+        <p class="eyebrow">KINDNESS STARTS WITH SHARING</p>
+        <h1>Food <span>Details</span></h1>
+        <p>Every shared meal can make someone's day better.</p>
+    </section>
+
+
+    <!-- MAIN DETAILS -->
+    <main class="details-container">
+
+        <div id="loadingMessage" class="message">
+            Loading food details...
+        </div>
+
+        <div id="errorMessage" class="message error-message" hidden>
+            This food donation is unavailable.
+            <a href="food-share.html">Explore other donations</a>
+        </div>
+
+        <div id="foodDetailsContent" class="details-layout" hidden>
+
+            <!-- FOOD IMAGE -->
+            <section class="food-image-section">
+                <img id="foodImage" src="" alt="Food donation">
+
+                <span id="foodStatus" class="status-badge">
+                    Available
+                </span>
+            </section>
+
+
+            <!-- FOOD INFORMATION -->
+            <section class="food-information">
+
+                <p class="section-label">FOOD DONATION</p>
+
+                <h2 id="foodName">Food Name</h2>
+
+                <p id="foodDescription" class="food-description"></p>
+
+                <div class="food-info-grid">
+
+                    <div class="info-item">
+                        <span>Category</span>
+                        <strong id="foodCategory"></strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Quantity</span>
+                        <strong id="foodQuantity"></strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Prepared On</span>
+                        <strong id="preparedDate"></strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Collection Deadline</span>
+                        <strong id="expiryTime"></strong>
+                    </div>
+
+                </div>
+
+
+                <!-- PICKUP INFORMATION -->
+                <div class="pickup-information">
+                    <span>Pickup Location</span>
+                    <p id="foodAddress"></p>
+
+                    <small>
+                        The exact pickup address will be shared after the
+                        donor accepts your request.
+                    </small>
+                </div>
+
+
+                <!-- DONOR INFORMATION -->
+                <div class="donor-section">
+
+                    <p class="section-label">SHARED BY</p>
+
+                    <h3 id="donorName"></h3>
+
+                    <span id="donorType" class="donor-type"></span>
+
+                    <div id="organizationDetails" hidden>
+                        <p id="organizationName"></p>
+                        <p id="organizationDescription"></p>
+                        <span id="verificationStatus"></span>
+                    </div>
+
+                </div>
+
+
+                <!-- REQUEST AND REPORT ACTIONS -->
+                <div class="request-area">
+
+                    <p id="requestMessage" class="request-message"></p>
+
+                    <button
+                        id="requestFoodButton"
+                        class="request-button"
+                        type="button">
+                        Request This Food →
+                    </button>
+
+                    <a
+                        href="#"
+                        id="reportConcernLink"
+                        class="report-concern-link">
+                        Report a Food Concern
+                    </a>
+
+                    <p class="request-note">
+                        Your request will be sent to the donor for approval.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="../index.html" class="logo">Kind<span>Link.</span></a>
+
+        <p>Small acts of kindness. Big changes in the community.</p>
+
+        <p>© 2026 KindLink. Sharing is caring.</p>
+    </footer>
+
+
+    <script src="../js/food-details.js"></script>
+
+</body>
+</html>
