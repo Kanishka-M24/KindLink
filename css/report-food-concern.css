@@ -1,0 +1,221 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --green: #164C3B;
+    --dark-green: #10382D;
+    --orange: #E99B65;
+    --cream: #FAF9F4;
+    --text: #263B33;
+    --muted: #718078;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.navbar {
+    min-height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    box-shadow: 0 3px 18px rgba(16, 56, 45, 0.06);
+}
+
+.logo {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.report-page {
+    width: min(900px, 90%);
+    margin: 65px auto;
+}
+
+.report-header {
+    text-align: center;
+    margin-bottom: 38px;
+    animation: fadeUp 0.7s ease both;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 15px;
+}
+
+.report-header h1 {
+    color: var(--dark-green);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 48px);
+    margin-bottom: 14px;
+}
+
+.report-header p:last-child {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.report-form-section {
+    max-width: 650px;
+    margin: auto;
+    padding: 38px;
+    background: #fff;
+    border: 1px solid rgba(22, 76, 59, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(16, 56, 45, 0.08);
+    animation: fadeUp 0.9s ease both;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--dark-green);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dce5df;
+    border-radius: 9px;
+    background: #fdfefd;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 76, 59, 0.09);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a3afa8;
+}
+
+#submitReport {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: var(--green);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+#submitReport:hover {
+    background: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+.back-link {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--orange);
+}
+
+.form-message {
+    min-height: 20px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    text-align: center;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 18px 5%;
+        align-items: flex-start;
+        gap: 18px;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 14px 20px;
+    }
+
+    .report-page {
+        margin: 42px auto;
+    }
+
+    .report-form-section {
+        padding: 25px 20px;
+    }
+}
