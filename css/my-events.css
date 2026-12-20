@@ -336,3 +336,40 @@ body {
         font-size: 25px;
     }
 }
+
+/* Event status */
+.event-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    margin: 0 0 13px 8px;
+}
+
+.event-status.open {
+    background: #E2F3E8;
+    color: #237548;
+}
+
+.event-status.closed {
+    background: #FCE8E5;
+    color: #B64A3D;
+}
+
+/* Close and reopen button */
+.toggle-event-btn {
+    background: #FCEBDD;
+    color: #A65E2E;
+    border: none;
+    border-radius: 22px;
+    padding: 10px 15px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.toggle-event-btn:hover {
+    background: #F5D5BB;
+}
