@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Manage Applications</title>
+    <link rel="stylesheet" href="../css/manage-volunteer-applications.css">
+</head>
+<body>
+
+    <header class="manage-header">
+        <a href="../index.html" class="logo">kindlink<span>.</span></a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="volunteering.html">Volunteering</a>
+            <a href="my-applications.html">My Applications</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+    </header>
+
+    <main class="manage-page">
+
+        <section class="manage-hero">
+            <p class="eyebrow">ORGANIZATION DASHBOARD</p>
+            <h1>Manage Applications</h1>
+            <p>Review volunteer applications and build your team for upcoming events.</p>
+        </section>
+
+        <section class="manage-stats">
+            <article>
+                <h3 id="totalApplicants">0</h3>
+                <p>Total Applications</p>
+            </article>
+
+            <article>
+                <h3 id="pendingApplicants">0</h3>
+                <p>Pending Review</p>
+            </article>
+
+            <article>
+                <h3 id="approvedApplicants">0</h3>
+                <p>Approved</p>
+            </article>
+
+            <article>
+                <h3 id="rejectedApplicants">0</h3>
+                <p>Rejected</p>
+            </article>
+        </section>
+
+        <section class="manage-section">
+
+            <div class="manage-heading">
+                <div>
+                    <h2>Volunteer Applications</h2>
+                    <p>Review the people interested in your events.</p>
+                </div>
+            </div>
+
+            <div class="manage-controls">
+                <select id="eventFilter">
+                    <option value="all">All Events</option>
+                </select>
+
+                <input
+                    type="search"
+                    id="applicantSearch"
+                    placeholder="Search applicants..."
+                >
+            </div>
+
+            <div class="application-filters">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="pending">Pending</button>
+                <button data-filter="approved">Approved</button>
+                <button data-filter="rejected">Rejected</button>
+            </div>
+
+            <div id="manageApplicationsGrid" class="manage-applications-grid"></div>
+
+            <div id="noApplications" class="empty-manage" hidden>
+                <h3>No Applications Found</h3>
+                <p>Applications for your volunteering events will appear here.</p>
+            </div>
+
+            <p id="manageMessage" class="manage-message"></p>
+
+        </section>
+
+    </main>
+
+    <script src="../js/manage-volunteer-applications.js"></script>
+
+</body>
+</html>
