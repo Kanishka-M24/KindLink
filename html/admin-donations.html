@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Manage Donations</title>
+    <link rel="stylesheet" href="../css/admin-donations.css">
+</head>
+<body>
+
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <h2>KindLink</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-food-reports.html">Food Concerns</a>
+            <a href="admin-donations.html" class="active">Donations</a>
+            <a href="admin-ngo-verification.html">NGO Verification</a>
+            <a href="admin-volunteering.html">Volunteering</a>
+            <a href="../index.html">Visit Website</a>
+        </nav>
+
+        <button id="adminLogoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>Food Donations</h1>
+                <p>Monitor and manage food donations submitted on KindLink.</p>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total Donations</span>
+                <h2 id="totalDonations">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Available</span>
+                <h2 id="availableDonations">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Claimed</span>
+                <h2 id="claimedDonations">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Completed</span>
+                <h2 id="completedDonations">0</h2>
+            </article>
+        </section>
+
+        <section class="donations-section">
+            <div class="section-heading">
+                <div>
+                    <h2>All Donations</h2>
+                    <p>View food donation details and their current status.</p>
+                </div>
+
+                <button id="refreshBtn" class="refresh-btn" type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="filter-area">
+                <input
+                    type="search"
+                    id="donationSearch"
+                    placeholder="Search food or donor..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Donations</option>
+                    <option value="available">Available</option>
+                    <option value="claimed">Claimed</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <p id="donationsMessage" class="page-message"></p>
+
+            <div id="donationsGrid" class="donations-grid"></div>
+
+            <div id="emptyDonations" class="empty-state" hidden>
+                <h3>No Donations Found</h3>
+                <p>There are no donations matching your search.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-donations.js"></script>
+</body>
+</html>
