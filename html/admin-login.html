@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KindLink | Admin Login</title>
+
+    <link rel="stylesheet" href="../css/admin-login.css">
+</head>
+
+<body>
+
+    <main class="admin-login-page">
+
+        <section class="admin-login-card">
+
+            <div class="admin-logo">
+                <span class="logo-icon">K</span>
+                <h1>KindLink</h1>
+            </div>
+
+            <div class="admin-heading">
+                <span class="admin-badge">ADMIN PORTAL</span>
+
+                <h2>Welcome Back</h2>
+
+                <p>
+                    Sign in to manage KindLink and review
+                    food safety concerns.
+                </p>
+            </div>
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+                    <label for="adminEmail">Admin Email</label>
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        placeholder="Enter admin email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <p id="adminLoginMessage" class="login-message"></p>
+
+                <button type="submit" id="adminLoginButton">
+                    Sign In to Admin Portal →
+                </button>
+
+            </form>
+
+            <a href="../index.html" class="back-home">
+                ← Back to KindLink Home
+            </a>
+
+            <footer>
+                © 2026 KindLink. Admin Access Only.
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="../js/admin-login.js"></script>
+
+</body>
+</html>
