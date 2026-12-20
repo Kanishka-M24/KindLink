@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Report Food Concern</title>
+    <link rel="stylesheet" href="../css/report-food-concern.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="logo">KindLink</a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="food-share.html">Food Share</a>
+            <a href="my-donations.html">My Donations</a>
+            <a href="profile.html">My Profile</a>
+        </div>
+    </nav>
+
+    <main class="report-page">
+        <section class="report-header">
+            <p class="eyebrow">HELP KEEP OUR COMMUNITY SAFE</p>
+            <h1>Report a Food Concern</h1>
+            <p>If you notice a possible issue with a food listing, share the details here so it can be reviewed.</p>
+        </section>
+
+        <section class="report-form-section">
+            <form id="concernForm">
+
+                <div class="form-group">
+                    <label for="foodName">Food Name</label>
+                    <input type="text" id="foodName" name="foodName"
+                           placeholder="Enter the food name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="concernCategory">Type of Concern</label>
+                    <select id="concernCategory" name="concernCategory" required>
+                        <option value="">Select a concern</option>
+                        <option value="Expired or near expiry">Expired or near expiry</option>
+                        <option value="Incorrect food details">Incorrect food details</option>
+                        <option value="Packaging concern">Packaging concern</option>
+                        <option value="Food condition concern">Food condition concern</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="concernDescription">Describe the Concern</label>
+                    <textarea id="concernDescription" name="concernDescription"
+                              rows="5" placeholder="Explain what you noticed..."
+                              required></textarea>
+                </div>
+
+                <p id="reportMessage" class="form-message" aria-live="polite"></p>
+
+                <button type="submit" id="submitReport">Submit Report</button>
+                <a href="food-share.html" class="back-link">Back to Food Share</a>
+
+            </form>
+        </section>
+    </main>
+
+    <script src="../js/report-food-concern.js"></script>
+</body>
+</html>
