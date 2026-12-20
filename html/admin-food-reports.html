@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KindLink | Food Concern Management</title>
+
+    <link rel="stylesheet" href="../css/admin-food-reports.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <span class="logo-icon">K</span>
+            <h2>KindLink</h2>
+        </div>
+
+        <p class="sidebar-label">ADMIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="admin-food-reports.html" class="nav-link active">
+                <span>⚑</span> Food Concerns
+            </a>
+
+            <a href="admin-donations.html" class="nav-link">
+                <span>♡</span> Donations
+            </a>
+
+            <a href="admin-ngo-verification.html" class="nav-link">
+                <span>✓</span> NGO Verification
+            </a>
+
+            <a href="admin-volunteering.html" class="nav-link">
+                <span>✦</span> Volunteering
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html" class="nav-link">
+                <span>⌂</span> Visit Website
+            </a>
+
+            <button id="adminLogoutBtn" class="logout-button">
+                ↪ Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <main class="reports-main">
+
+        <header class="page-header">
+            <div>
+                <span class="page-eyebrow">ADMINISTRATION / FOOD SAFETY</span>
+                <h1>Food Concern Reports</h1>
+                <p>Review and manage food safety concerns submitted by the community.</p>
+            </div>
+
+            <a href="admin-dashboard.html" class="back-dashboard">
+                ← Dashboard
+            </a>
+        </header>
+
+
+        <!-- REPORT STATISTICS -->
+
+        <section class="report-stats">
+
+            <article class="stat-card">
+                <span class="stat-label">Total Reports</span>
+                <h2 id="totalReports">0</h2>
+                <span class="stat-description">All submitted concerns</span>
+            </article>
+
+            <article class="stat-card pending-stat">
+                <span class="stat-label">Pending</span>
+                <h2 id="pendingReports">0</h2>
+                <span class="stat-description">Awaiting review</span>
+            </article>
+
+            <article class="stat-card reviewed-stat">
+                <span class="stat-label">Reviewed</span>
+                <h2 id="reviewedReports">0</h2>
+                <span class="stat-description">Under consideration</span>
+            </article>
+
+            <article class="stat-card resolved-stat">
+                <span class="stat-label">Resolved</span>
+                <h2 id="resolvedReports">0</h2>
+                <span class="stat-description">Completed reports</span>
+            </article>
+
+        </section>
+
+
+        <!-- REPORT MANAGEMENT -->
+
+        <section class="reports-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Submitted Reports</h2>
+                    <p>Review each concern and update its status.</p>
+                </div>
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="report-controls">
+
+                <div class="search-box">
+                    <input
+                        type="search"
+                        id="reportSearch"
+                        placeholder="Search by food name or reporter..."
+                    >
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        All Reports
+                    </button>
+
+                    <button class="filter-btn" data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button class="filter-btn" data-filter="reviewed">
+                        Reviewed
+                    </button>
+
+                    <button class="filter-btn" data-filter="resolved">
+                        Resolved
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGES -->
+
+            <p id="reportsMessage" class="reports-message"></p>
+
+
+            <!-- REPORT CARDS -->
+
+            <div id="adminReportsGrid" class="admin-reports-grid">
+
+                <!-- Report cards will be generated using JavaScript -->
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div id="emptyReports" class="empty-state" hidden>
+                <div class="empty-icon">⚑</div>
+                <h3>No Reports Found</h3>
+                <p>There are no food concern reports matching your search.</p>
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 KindLink. Admin Food Safety Management.
+        </footer>
+
+    </main>
+
+
+    <script src="../js/admin-food-reports.js"></script>
+
+</body>
+</html>
