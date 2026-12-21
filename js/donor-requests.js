@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     async function loadRequests() {
 
         loading.hidden = false;
+        errorBox.textContent = "";
         list.innerHTML = "";
 
         try {
@@ -15,9 +16,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 await supabaseClient.auth.getUser();
 
             if (authError) throw authError;
-            if (!authData.user) {
-                throw new Error("Please log in first.");
-            }
+            if (!authData.user) throw new Error("Please log in first.");
 
             const { data: requests, error } =
                 await supabaseClient.rpc("get_donor_food_requests");
@@ -40,19 +39,19 @@ document.addEventListener("DOMContentLoaded", async () => {
                 title.textContent = request.food_name;
 
                 const ngo = document.createElement("p");
-                ngo.textContent =
-                    "Organization: " +
+                ngo.textContent = "NGO: " +
                     (request.organization_name || request.requester_name);
 
                 const status = document.createElement("p");
-                status.textContent = "Status: " + request.request_status;
+                status.textContent = "Request status: " + request.request_status;
 
-                const date = document.createElement("p");
-                date.textContent =
-                    "Requested: " +
-                    new Date(request.requested_at).toLocaleString("en-IN");
+                const collectionStatus = document.createElement("p");
+                collectionStatus.textContent =
+                    "Collection status: " + request.collection_status;
 
-                card.append(title, ngo, status, date);
+                card.append(title, ngo, status, collectionStatus);
+
+                // ACCEPT / REJECT
 
                 if (request.request_status === "pending") {
 
@@ -68,37 +67,121 @@ document.addEventListener("DOMContentLoaded", async () => {
                     reject.className = "reject-btn";
 
                     const message = document.createElement("p");
-                    message.className = "request-message";
 
                     accept.addEventListener("click", () =>
-                        respond(request.id, "accepted", message, accept, reject)
+                        respond(request.request_id, "accepted", message)
                     );
 
                     reject.addEventListener("click", () =>
-                        respond(request.id, "rejected", message, accept, reject)
+                        respond(request.request_id, "rejected", message)
                     );
 
                     actions.append(accept, reject);
                     card.append(actions, message);
                 }
 
+                // SHARE COLLECTION DETAILS
+
+                if (
+                    request.request_status === "accepted" &&
+                    request.collection_status !== "completed"
+                ) {
+
+                    if (request.collection_status === "details_shared") {
+
+                        const shared = document.createElement("p");
+                        shared.textContent =
+                            "Collection details have already been shared.";
+                        card.appendChild(shared);
+
+                    } else {
+
+                        const heading = document.createElement("h3");
+                        heading.textContent = "Share Collection Details";
+
+                        const textarea = document.createElement("textarea");
+                        textarea.placeholder =
+                            "Enter pickup address, date, time and collection instructions...";
+                        textarea.rows = 4;
+                        textarea.maxLength = 2000;
+                        textarea.style.width = "100%";
+
+                        const shareButton = document.createElement("button");
+                        shareButton.textContent = "Share Details";
+
+                        const message = document.createElement("p");
+
+                        shareButton.addEventListener("click", async () => {
+
+                            const details = textarea.value.trim();
+
+                            if (details.length < 5) {
+                                message.textContent =
+                                    "Please enter valid collection details.";
+                                return;
+                            }
+
+                            shareButton.disabled = true;
+                            message.textContent = "Sharing details...";
+
+                            try {
+
+                                const { error } = await supabaseClient.rpc(
+                                    "share_collection_details",
+                                    {
+                                        p_request_id: request.request_id,
+                                        p_details: details
+                                    }
+                                );
+
+                                if (error) throw error;
+
+                                message.textContent =
+                                    "Collection details shared successfully!";
+
+                                await loadRequests();
+
+                            } catch (error) {
+
+                                message.textContent = error.message;
+                                shareButton.disabled = false;
+                            }
+                        });
+
+                        card.append(
+                            heading,
+                            textarea,
+                            shareButton,
+                            message
+                        );
+                    }
+                }
+
+                if (request.collection_status === "completed") {
+                    const completed = document.createElement("p");
+                    completed.textContent = "Food collection completed.";
+                    card.appendChild(completed);
+                }
+
                 list.appendChild(card);
             });
 
         } catch (error) {
+
             console.error(error);
             loading.hidden = true;
             errorBox.textContent = error.message;
         }
     }
 
-    async function respond(requestId, decision, message, accept, reject) {
+    // ACCEPT OR REJECT
 
-        accept.disabled = true;
-        reject.disabled = true;
+    async function respond(requestId, decision, message) {
+
         message.textContent = "Processing...";
 
         try {
+
             const { error } = await supabaseClient.rpc(
                 "respond_to_food_request",
                 {
@@ -109,18 +192,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             if (error) throw error;
 
-            message.textContent =
-                decision === "accepted"
-                    ? "Request accepted successfully!"
-                    : "Request rejected successfully!";
-
             await loadRequests();
 
         } catch (error) {
-            console.error(error);
+
             message.textContent = error.message;
-            accept.disabled = false;
-            reject.disabled = false;
         }
     }
 
