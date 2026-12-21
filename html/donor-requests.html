@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Food Requests</title>
+    <link rel="stylesheet" href="../css/food-share.css">
+    <style>
+        .requests-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .request-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px #00000012;
+        }
+        .request-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .request-actions button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .accept-btn { background: #237a50; color: white; }
+        .reject-btn { background: #c0392b; color: white; }
+        .request-message { margin-top: 12px; }
+    </style>
+</head>
+<body>
+
+    <main class="requests-container">
+        <h1>Food Requests</h1>
+        <p>Review requests received for your food donations.</p>
+
+        <p id="requestLoading">Loading requests...</p>
+        <p id="requestError"></p>
+        <section id="requestsList"></section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/donor-requests.js"></script>
+
+</body>
+</html>
