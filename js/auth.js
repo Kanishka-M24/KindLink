@@ -119,9 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
 
     function getValue(id) {
-
         return document.getElementById(id)?.value.trim() || "";
-
     }
 
     // ==========================================
@@ -154,54 +152,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const isNGO = selectedAccountType === "ngo";
 
-            // Basic validation
             if (!name || !email || !phone || !password) {
-
-                showMessage(
-                    "registerMessage",
-                    "Please fill in all required fields."
-                );
-
+                showMessage("registerMessage", "Please fill in all required fields.");
                 return;
             }
 
             if (!["individual", "ngo"].includes(selectedAccountType)) {
-
-                showMessage(
-                    "registerMessage",
-                    "Please select a valid account type."
-                );
-
+                showMessage("registerMessage", "Please select a valid account type.");
                 return;
             }
 
             if (!/^[0-9]{10}$/.test(phone)) {
-
-                showMessage(
-                    "registerMessage",
-                    "Enter a valid 10-digit phone number."
-                );
-
+                showMessage("registerMessage", "Enter a valid 10-digit phone number.");
                 return;
             }
 
             if (password.length < 8) {
-
-                showMessage(
-                    "registerMessage",
-                    "Password must contain at least 8 characters."
-                );
-
+                showMessage("registerMessage", "Password must contain at least 8 characters.");
                 return;
             }
 
             if (password !== confirmPassword) {
-
-                showMessage(
-                    "registerMessage",
-                    "Passwords do not match."
-                );
-
+                showMessage("registerMessage", "Passwords do not match.");
                 return;
             }
 
@@ -216,14 +188,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 const organizationName = getValue("organizationName");
                 const registrationNumber = getValue("registrationNumber");
                 const organizationType = getValue("organizationType");
-                const organizationDescription =
-                    getValue("organizationDescription");
-
+                const organizationDescription = getValue("organizationDescription");
                 const address = getValue("address");
 
                 const verificationDocument =
-                    document.getElementById("verificationDocument")
-                        ?.files[0];
+                    document.getElementById("verificationDocument")?.files[0];
 
                 if (
                     !organizationName ||
@@ -233,32 +202,20 @@ document.addEventListener("DOMContentLoaded", () => {
                     !address ||
                     !verificationDocument
                 ) {
-
-                    showMessage(
-                        "registerMessage",
-                        "Please complete all NGO details."
-                    );
-
+                    showMessage("registerMessage", "Please complete all NGO details.");
                     return;
                 }
 
-                if (verificationDocument.type !== "application/pdf") {
-
-                    showMessage(
-                        "registerMessage",
-                        "Please upload a PDF document only."
-                    );
-
+                if (
+                    verificationDocument.type !== "application/pdf" ||
+                    !verificationDocument.name.toLowerCase().endsWith(".pdf")
+                ) {
+                    showMessage("registerMessage", "Please upload a PDF document only.");
                     return;
                 }
 
                 if (verificationDocument.size > 5 * 1024 * 1024) {
-
-                    showMessage(
-                        "registerMessage",
-                        "The PDF must be smaller than 5 MB."
-                    );
-
+                    showMessage("registerMessage", "The PDF must be smaller than 5 MB.");
                     return;
                 }
 
@@ -269,7 +226,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     organization_type: organizationType,
                     organization_description: organizationDescription
                 };
-
             }
 
             // ======================================
@@ -283,13 +239,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 options: {
 
-                    emailRedirectTo: "http://127.0.0.1:5500/html/login.html",
+                    emailRedirectTo:
+                        "http://127.0.0.1:5500/html/login.html",
+
                     data: {
 
                         role: selectedAccountType,
-
                         full_name: name,
-
                         phone,
 
                         address: organizationData.address || null,
@@ -314,10 +270,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (error) throw error;
 
-            // ======================================
-            // SIGNUP SUCCESS
-            // ======================================
-
             if (data.user && !data.session) {
 
                 showMessage(
@@ -337,7 +289,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             registerForm.reset();
-
             updateNGOFields();
 
         } catch (error) {
@@ -380,37 +331,59 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.getElementById("loginPassword")?.value || "";
 
             if (!email || !password) {
-
-                showMessage(
-                    "loginMessage",
-                    "Please enter your email and password."
-                );
-
+                showMessage("loginMessage", "Please enter your email and password.");
                 return;
             }
 
-            // Supabase password login uses email here.
-            // Phone-number login needs a separate secure implementation.
-
             if (!email.includes("@")) {
-
                 showMessage(
                     "loginMessage",
                     "Please sign in using your registered email address."
                 );
-
                 return;
             }
 
+            // SUPABASE LOGIN
+
             const { data, error } =
                 await supabaseClient.auth.signInWithPassword({
-
                     email,
                     password
-
                 });
 
             if (error) throw error;
+
+            // ======================================
+            // FETCH USER PROFILE
+            // ======================================
+
+            const { data: profile, error: profileError } =
+                await supabaseClient
+                    .from("profiles")
+                    .select("role, verification_status, verification_document_path")
+                    .eq("id", data.user.id)
+                    .single();
+
+            if (profileError) throw profileError;
+
+            // ======================================
+            // NGO DOCUMENT VERIFICATION REDIRECT
+            // ======================================
+
+            if (
+                profile.role === "ngo" &&
+                profile.verification_status === "pending" &&
+                !profile.verification_document_path
+            ) {
+
+                window.location.href = "ngo-document.html";
+                return;
+
+            }
+
+            // ======================================
+            // LOGIN SUCCESS
+            // ======================================
 
             showMessage(
                 "loginMessage",
@@ -418,26 +391,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 true
             );
 
-            // ======================================
-            // REDIRECT
-            // ======================================
-
             setTimeout(() => {
 
-                const params = new URLSearchParams(
-                    window.location.search
-                );
-
+                const params = new URLSearchParams(window.location.search);
                 const nextPage = params.get("next");
 
                 if (nextPage === "profile.html") {
-
                     window.location.href = "profile.html";
-
                 } else {
-
                     window.location.href = "../index.html";
-
                 }
 
             }, 800);
