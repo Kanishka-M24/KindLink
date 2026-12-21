@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | NGO Verification</title>
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+    <main class="form-content">
+        <h1>NGO <span>Verification</span></h1>
+
+        <p>
+            Upload your organization's registration certificate
+            to complete verification.
+        </p>
+
+        <form id="ngoDocumentForm">
+
+            <div class="form-group">
+                <label for="ngoDocument">Registration Certificate (PDF)</label>
+                <input
+                    type="file"
+                    id="ngoDocument"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="auth-button">
+                Upload Document
+            </button>
+
+            <p id="uploadMessage" class="form-message"></p>
+
+        </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/ngo-document.js"></script>
+
+</body>
+</html>
