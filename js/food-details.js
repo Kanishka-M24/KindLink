@@ -1,8 +1,8 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
     // =====================================
-    // ELEMENTS
+    // 1. ELEMENTS
     // =====================================
 
     const loadingMessage = document.getElementById("loadingMessage");
@@ -17,44 +17,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const donationId = params.get("id");
 
     let currentUser = null;
-
-    try {
-        currentUser = JSON.parse(
-            sessionStorage.getItem("kindlinkCurrentUser") || "null"
-        );
-    } catch (error) {
-        console.error("Unable to read current user:", error);
-    }
+    let currentProfile = null;
+    let selectedDonation = null;
 
 
     // =====================================
-    // LOCAL STORAGE FUNCTIONS
-    // =====================================
-
-    function getStoredArray(key) {
-        try {
-            const data = JSON.parse(localStorage.getItem(key) || "[]");
-            return Array.isArray(data) ? data : [];
-        } catch (error) {
-            console.error(`Unable to read ${key}:`, error);
-            return [];
-        }
-    }
-
-    function getDonations() {
-        return getStoredArray("kindlinkDonations");
-    }
-
-    function getRequests() {
-        return getStoredArray("kindlinkFoodRequests");
-    }
-
-
-    // =====================================
-    // ERROR MESSAGE
+    // 2. ERROR MESSAGE
     // =====================================
 
     function showError(message) {
+
         loadingMessage.hidden = true;
         detailsContent.hidden = true;
         errorMessage.hidden = false;
@@ -70,10 +42,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // DATE FORMATTING
+    // 3. DATE FORMATTING
     // =====================================
 
     function formatDate(value) {
+
         if (!value) {
             return "Not provided";
         }
@@ -81,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const date = new Date(value);
 
         if (Number.isNaN(date.getTime())) {
-            return value;
+            return "Not provided";
         }
 
         return date.toLocaleString("en-IN", {
@@ -92,13 +65,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // REPORT CONCERN LINK
+    // 4. REPORT CONCERN LINK
     // =====================================
 
     function configureReportLink(donation) {
-        if (!reportConcernLink) {
-            return;
-        }
+
+        if (!reportConcernLink) return;
 
         reportConcernLink.href =
             `report-food-concern.html?id=${encodeURIComponent(donation.id)}`;
@@ -106,25 +78,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // DISPLAY FOOD DETAILS
+    // 5. LOAD FOOD IMAGE
     // =====================================
 
-    function displayDetails(donation) {
+    async function getFoodImage(imagePath) {
+
+        if (!imagePath) {
+            return "../images/food-placeholder.png";
+        }
+
+        const { data, error } = await supabaseClient.storage
+            .from("food-images")
+            .createSignedUrl(imagePath, 3600);
+
+        if (error || !data?.signedUrl) {
+            console.error("Food image loading:", error);
+            return "../images/food-placeholder.png";
+        }
+
+        return data.signedUrl;
+    }
+
+
+    // =====================================
+    // 6. DISPLAY FOOD DETAILS
+    // =====================================
+
+    async function displayDetails(donation) {
+
+        selectedDonation = donation;
 
         const foodImage = document.getElementById("foodImage");
 
-        foodImage.src =
-            donation.image || "../images/food-placeholder.png";
+        foodImage.src = await getFoodImage(donation.image_path);
+
+        foodImage.alt = `${donation.food_name} photo`;
 
         foodImage.onerror = () => {
             foodImage.onerror = null;
-            foodImage.removeAttribute("src");
-            foodImage.alt = "Food image unavailable";
+            foodImage.src = "../images/food-placeholder.png";
         };
 
 
         document.getElementById("foodName").textContent =
-            donation.foodName || "Food donation";
+            donation.food_name || "Food donation";
 
         document.getElementById("foodDescription").textContent =
             donation.description || "No description provided.";
@@ -136,51 +133,64 @@ document.addEventListener("DOMContentLoaded", () => {
             donation.quantity || "Not specified";
 
         document.getElementById("preparedDate").textContent =
-            formatDate(donation.preparedDate);
+            formatDate(donation.prepared_at);
 
         document.getElementById("expiryTime").textContent =
-            formatDate(donation.expiryTime);
+            formatDate(donation.expires_at);
 
 
-        // Keep exact pickup address private
+        // =================================
+        // KEEP PICKUP ADDRESS PRIVATE
+        // =================================
 
         document.getElementById("foodAddress").textContent =
-            "Exact pickup address shared after donor approval.";
+            "Exact pickup address will be shared after donor approval.";
+
+
+        // =================================
+        // DONOR INFORMATION
+        // =================================
 
         document.getElementById("donorName").textContent =
-            donation.donorName || "KindLink donor";
+            donation.donor_name || "KindLink donor";
 
-        const isNGO = donation.donorRole === "ngo";
+        const isNGO = donation.donor_role === "ngo";
 
         document.getElementById("donorType").textContent =
             isNGO ? "Organization / NGO" : "Individual Donor";
 
 
+        // =================================
         // NGO INFORMATION
+        // =================================
 
         const organizationDetails =
             document.getElementById("organizationDetails");
 
-        if (isNGO && donation.organization) {
+        if (isNGO) {
 
             organizationDetails.hidden = false;
 
             document.getElementById("organizationName").textContent =
-                donation.organization.name || "Organization";
+                donation.organization_name || "Organization";
 
             document.getElementById("organizationDescription").textContent =
-                donation.organization.description || "";
+                donation.organization_description || "";
 
             document.getElementById("verificationStatus").textContent =
                 "Verification: " +
-                (donation.organization.verificationStatus || "Pending");
+                (donation.verification_status || "Pending");
 
         } else {
+
             organizationDetails.hidden = true;
+
         }
 
 
+        // =================================
         // DONATION STATUS
+        // =================================
 
         const status = document.getElementById("foodStatus");
 
@@ -188,6 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         loadingMessage.hidden = true;
+        errorMessage.hidden = true;
         detailsContent.hidden = false;
 
         configureReportLink(donation);
@@ -196,48 +207,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // HELPER FUNCTIONS
+    // 7. CHECK NGO VERIFICATION
     // =====================================
 
     function isVerifiedNGO() {
+
         return (
             currentUser &&
-            currentUser.role === "ngo" &&
-            currentUser.organization?.verificationStatus === "verified"
-        );
-    }
-
-
-    function isDonationExpired(donation) {
-        if (!donation.expiryTime) {
-            return false;
-        }
-
-        const expiry = new Date(donation.expiryTime).getTime();
-
-        return !Number.isNaN(expiry) && expiry <= Date.now();
-    }
-
-
-    function getSelectedDonation() {
-        return getDonations().find(item =>
-            String(item.id) === String(donationId)
+            currentProfile &&
+            currentProfile.role === "ngo" &&
+            currentProfile.verification_status === "verified"
         );
     }
 
 
     // =====================================
-    // REQUEST BUTTON RULES
+    // 8. REQUEST BUTTON RULES
     // =====================================
 
     function configureRequestButton(donation) {
-
-        const requests = getRequests();
 
         requestButton.disabled = true;
         requestButton.textContent = "Request This Food →";
 
         if (!currentUser) {
+
             requestMessage.textContent =
                 "Please log in using your NGO account to request food.";
 
@@ -245,189 +239,182 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (currentUser.role !== "ngo") {
+        if (currentProfile?.role !== "ngo") {
+
             requestMessage.textContent =
-                "Food requests are available only for registered NGO accounts.";
+                "Food requests are available only for NGO accounts.";
+
             return;
         }
 
         if (!isVerifiedNGO()) {
+
             requestMessage.textContent =
                 "Your NGO account must be verified before requesting food.";
+
             return;
         }
 
-        if (String(currentUser.id) === String(donation.donorId)) {
+        if (currentUser.id === donation.donor_id) {
+
             requestMessage.textContent =
                 "You cannot request your own donation.";
+
             return;
         }
 
-        if (
-            donation.status !== "available" ||
-            isDonationExpired(donation)
-        ) {
+        if (donation.status !== "available") {
+
             requestMessage.textContent =
                 "This donation is no longer available.";
+
             return;
         }
 
-        const alreadyRequested = requests.some(request =>
-            String(request.donationId) === String(donation.id) &&
-            String(request.requesterId) === String(currentUser.id)
-        );
+        if (new Date(donation.expires_at) <= new Date()) {
 
-        if (alreadyRequested) {
             requestMessage.textContent =
-                "You have already requested this food.";
+                "The collection deadline has passed.";
 
-            requestButton.textContent = "Request Already Sent";
             return;
         }
 
         requestMessage.textContent =
-            "Your verified NGO account can request this food donation.";
+            "Your verified NGO account is eligible to request this food.";
+
+        // Actual request submission will be connected
+        // after the food_requests database schema is checked.
 
         requestButton.disabled = false;
     }
 
 
     // =====================================
-    // REQUEST FOOD BUTTON
+    // 9. REQUEST FOOD BUTTON
     // =====================================
 
     requestButton.addEventListener("click", () => {
 
         if (!currentUser) {
+
             window.location.href = "login.html?mode=login";
             return;
         }
 
         if (!isVerifiedNGO()) {
+
             requestMessage.textContent =
-                currentUser.role !== "ngo"
-                    ? "Only NGO accounts can request food."
-                    : "Your NGO account must be verified before requesting food.";
+                "Only verified NGO accounts can request food.";
 
             requestButton.disabled = true;
             return;
         }
 
-        const donation = getSelectedDonation();
+        if (!selectedDonation) return;
 
-        if (!donation) {
-            showError("This food donation could not be found.");
-            return;
-        }
+        if (selectedDonation.donor_id === currentUser.id) {
 
-        if (String(donation.donorId) === String(currentUser.id)) {
             requestMessage.textContent =
                 "You cannot request your own donation.";
 
-            requestButton.disabled = true;
             return;
         }
 
         if (
-            donation.status !== "available" ||
-            isDonationExpired(donation)
+            selectedDonation.status !== "available" ||
+            new Date(selectedDonation.expires_at) <= new Date()
         ) {
+
             requestMessage.textContent =
-                "Sorry, this donation is no longer available.";
+                "This donation is no longer available.";
 
             requestButton.disabled = true;
-            return;
-        }
-
-        const requests = getRequests();
-
-        const alreadyRequested = requests.some(request =>
-            String(request.donationId) === String(donation.id) &&
-            String(request.requesterId) === String(currentUser.id)
-        );
-
-        if (alreadyRequested) {
-            requestMessage.textContent =
-                "You have already requested this food.";
-
-            requestButton.textContent = "Request Already Sent";
-            requestButton.disabled = true;
-            return;
-        }
-
-        const request = {
-            id: Date.now().toString(),
-            donationId: donation.id,
-            foodName: donation.foodName || "Food donation",
-            category: donation.category || "",
-            quantity: donation.quantity || "",
-            donorId: donation.donorId,
-            donorName: donation.donorName || "KindLink donor",
-            requesterId: currentUser.id,
-            requesterName:
-                currentUser.profile?.name || currentUser.name || "",
-            requesterEmail:
-                currentUser.profile?.email || currentUser.email || "",
-            requesterPhone:
-                currentUser.profile?.phone || currentUser.phone || "",
-            requesterRole: currentUser.role,
-            organizationName:
-                currentUser.organization?.name || "",
-            status: "pending",
-            createdAt: new Date().toISOString()
-        };
-
-        try {
-            requests.push(request);
-
-            localStorage.setItem(
-                "kindlinkFoodRequests",
-                JSON.stringify(requests)
-            );
-
-        } catch (error) {
-            console.error("Unable to save food request:", error);
-
-            requestMessage.textContent =
-                "Unable to submit your request. Please try again.";
-
             return;
         }
 
         requestMessage.textContent =
-            "Your food request has been submitted successfully! The donor can review your request.";
+            "The request submission feature will be connected next.";
 
-        requestButton.textContent = "Request Sent ✓";
-        requestButton.disabled = true;
     });
 
 
     // =====================================
-    // LOAD SELECTED DONATION
+    // 10. LOAD SELECTED DONATION
     // =====================================
 
-    if (!donationId) {
-        showError("No food donation was selected.");
-        return;
-    }
+    async function loadFoodDetails() {
 
-    const donation = getSelectedDonation();
+        if (!donationId) {
 
-    if (!donation) {
-        showError("This food donation could not be found.");
-        return;
-    }
+            showError("No food donation was selected.");
+            return;
+        }
 
-    if (isDonationExpired(donation)) {
-        showError("The collection deadline for this donation has passed.");
-        return;
+        // Check Supabase login
+
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        currentUser = authData.user;
+
+
+        // Load logged-in user's profile
+
+        if (currentUser) {
+
+            const { data: profile, error: profileError } =
+                await supabaseClient
+                    .from("profiles")
+                    .select("full_name, role, verification_status")
+                    .eq("id", currentUser.id)
+                    .single();
+
+            if (profileError) throw profileError;
+
+            currentProfile = profile;
+        }
+
+
+        // Load donation through secure RPC
+
+        const { data, error } = await supabaseClient
+            .rpc("get_food_details", {
+                p_donation_id: donationId
+            });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+
+            showError(
+                "This food donation is unavailable or its collection deadline has passed."
+            );
+
+            return;
+        }
+
+        await displayDetails(data[0]);
     }
 
 
     // =====================================
-    // DISPLAY DETAILS
+    // 11. INITIALIZE PAGE
     // =====================================
 
-    displayDetails(donation);
+    try {
+
+        await loadFoodDetails();
+
+    } catch (error) {
+
+        console.error("Food details error:", error);
+
+        showError(
+            "Unable to load food details. Please refresh and try again."
+        );
+
+    }
 
 });
