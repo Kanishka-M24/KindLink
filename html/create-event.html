@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Create Opportunity</title>
+    <link rel="stylesheet" href="../css/volunteer.css">
+</head>
+<body>
+
+<header>
+    <h1>Create Volunteer Opportunity</h1>
+    <p>Bring people together to make a difference.</p>
+</header>
+
+<main class="volunteer-container">
+
+    <form id="eventForm" class="event-card">
+
+        <label for="eventTitle">Opportunity Title</label>
+        <input type="text" id="eventTitle" required minlength="3">
+
+        <label for="eventCategory">Category</label>
+        <select id="eventCategory" required>
+            <option value="">Select category</option>
+            <option value="Food Distribution">Food Distribution</option>
+            <option value="Education">Education</option>
+            <option value="Environment">Environment</option>
+            <option value="Community Service">Community Service</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="eventLocation">Location</label>
+        <input type="text" id="eventLocation" required>
+
+        <label for="eventDate">Event Date and Time</label>
+        <input type="datetime-local" id="eventDate" required>
+
+        <label for="volunteerCount">Number of Volunteers Needed</label>
+        <input type="number" id="volunteerCount" min="1" required>
+
+        <label for="eventDescription">Description</label>
+        <textarea id="eventDescription" minlength="10" required></textarea>
+
+        <label for="eventImage">Opportunity Image</label>
+        <input type="file" id="eventImage" accept="image/png,image/jpeg,image/webp">
+
+        <button type="submit" id="publishButton">
+            Publish Opportunity
+        </button>
+
+        <p id="eventMessage"></p>
+
+    </form>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-client.js"></script>
+<script src="../js/create-event.js"></script>
+
+</body>
+</html>
