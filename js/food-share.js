@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             expiryTime: row.expires_at,
             description: row.description,
             imagePath: row.image_path,
-            status: row.status
+            status: row.status || "available"
         };
     }
 
@@ -294,7 +294,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
     // =========================================
-    // 10. LOAD DONOR'S OWN DONATIONS
+    // 10. LOAD AVAILABLE COMMUNITY DONATIONS
     // =========================================
 
     async function loadMyDonations() {
@@ -302,18 +302,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!currentUser) return;
 
         const { data, error } = await supabaseClient
-            .from("food_donations")
-            .select("*")
-            .eq("donor_id", currentUser.id)
-            .order("created_at", { ascending: false });
+            .rpc("get_available_food");
 
         if (error) {
-            console.error("Loading donations:", error);
-            showMessage("Could not load your saved donations.");
+            console.error("Loading food donations:", error);
+            showMessage("Could not load available food donations.");
             return;
         }
 
-        for (const row of data || []) {
+        // Display newest donations first
+        const donations = (data || []).reverse();
+
+        for (const row of donations) {
             await addDonationCard(formatDonation(row));
         }
     }
