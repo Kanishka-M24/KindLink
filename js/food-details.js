@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!reportConcernLink) return;
 
         reportConcernLink.href =
-            `report-food-concern.html?id=${encodeURIComponent(donation.food_id)}`;
+            `report-concern.html?donation_id=${encodeURIComponent(donation.food_id)}`;
     }
 
 
@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         try {
 
-            const { data, error } = await supabaseClient.rpc(
+            const { error } = await supabaseClient.rpc(
                 "request_food",
                 {
                     p_donation_id: selectedDonation.food_id
