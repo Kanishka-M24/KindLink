@@ -1,4 +1,4 @@
-
+```javascript
 document.addEventListener("DOMContentLoaded", async () => {
 
     // =====================================
@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     let currentUser = null;
     let currentProfile = null;
     let selectedDonation = null;
+    let requestSubmitted = false;
 
 
     // =====================================
@@ -47,9 +48,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function formatDate(value) {
 
-        if (!value) {
-            return "Not provided";
-        }
+        if (!value) return "Not provided";
 
         const date = new Date(value);
 
@@ -111,14 +110,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         const foodImage = document.getElementById("foodImage");
 
         foodImage.src = await getFoodImage(donation.image_path);
-
         foodImage.alt = `${donation.food_name} photo`;
 
         foodImage.onerror = () => {
             foodImage.onerror = null;
             foodImage.src = "../images/food-placeholder.png";
         };
-
 
         document.getElementById("foodName").textContent =
             donation.food_name || "Food donation";
@@ -139,17 +136,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             formatDate(donation.expires_at);
 
 
-        // =================================
-        // KEEP PICKUP ADDRESS PRIVATE
-        // =================================
+        // Keep pickup address private
 
         document.getElementById("foodAddress").textContent =
             "Exact pickup address will be shared after donor approval.";
 
 
-        // =================================
-        // DONOR INFORMATION
-        // =================================
+        // Donor information
 
         document.getElementById("donorName").textContent =
             donation.donor_name || "KindLink donor";
@@ -160,9 +153,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             isNGO ? "Organization / NGO" : "Individual Donor";
 
 
-        // =================================
-        // NGO INFORMATION
-        // =================================
+        // NGO information
 
         const organizationDetails =
             document.getElementById("organizationDetails");
@@ -188,14 +179,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
 
-        // =================================
-        // DONATION STATUS
-        // =================================
+        // Donation status
 
-        const status = document.getElementById("foodStatus");
-
-        status.textContent = donation.status || "Available";
-
+        document.getElementById("foodStatus").textContent =
+            donation.status || "Available";
 
         loadingMessage.hidden = true;
         errorMessage.hidden = true;
@@ -282,18 +269,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         requestMessage.textContent =
             "Your verified NGO account is eligible to request this food.";
 
-        // Actual request submission will be connected
-        // after the food_requests database schema is checked.
-
         requestButton.disabled = false;
     }
 
 
     // =====================================
-    // 9. REQUEST FOOD BUTTON
+    // 9. SUBMIT FOOD REQUEST
     // =====================================
 
-    requestButton.addEventListener("click", () => {
+    requestButton.addEventListener("click", async () => {
 
         if (!currentUser) {
 
@@ -310,7 +294,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        if (!selectedDonation) return;
+        if (!selectedDonation || requestSubmitted) return;
 
         if (selectedDonation.donor_id === currentUser.id) {
 
@@ -332,8 +316,36 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        requestMessage.textContent =
-            "The request submission feature will be connected next.";
+        requestButton.disabled = true;
+        requestMessage.textContent = "Submitting your request...";
+
+        try {
+
+            const { data, error } = await supabaseClient.rpc(
+                "request_food",
+                {
+                    p_donation_id: selectedDonation.id
+                }
+            );
+
+            if (error) throw error;
+
+            requestSubmitted = true;
+
+            requestButton.textContent = "Request Submitted ✓";
+
+            requestMessage.textContent =
+                "Your food request was submitted successfully! The donor can now review it.";
+
+        } catch (error) {
+
+            console.error("Food request error:", error);
+
+            requestMessage.textContent =
+                error.message || "Unable to submit your request.";
+
+            requestButton.disabled = false;
+        }
 
     });
 
@@ -350,7 +362,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        // Check Supabase login
+        // Check login
 
         const { data: authData, error: authError } =
             await supabaseClient.auth.getUser();
@@ -360,7 +372,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         currentUser = authData.user;
 
 
-        // Load logged-in user's profile
+        // Load user profile
 
         if (currentUser) {
 
@@ -377,7 +389,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
 
-        // Load donation through secure RPC
+        // Load donation details
 
         const { data, error } = await supabaseClient
             .rpc("get_food_details", {
@@ -418,3 +430,4 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
 });
+```
