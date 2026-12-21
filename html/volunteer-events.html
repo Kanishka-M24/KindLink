@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Volunteer Opportunities</title>
+    <link rel="stylesheet" href="../css/volunteer.css">
+</head>
+<body>
+
+    <header>
+        <h1>Volunteer Opportunities</h1>
+        <p>Discover opportunities and make a difference in your community.</p>
+    </header>
+
+    <main class="volunteer-container">
+
+        <input
+            type="search"
+            id="searchEvents"
+            placeholder="Search opportunities..."
+        >
+
+        <div id="eventsLoading">Loading opportunities...</div>
+        <div id="eventsError"></div>
+        <div id="eventsGrid" class="events-grid"></div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/volunteer-events.js"></script>
+
+</body>
+</html>
