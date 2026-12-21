@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindLink | Report Food Concern</title>
+    <link rel="stylesheet" href="../css/food-details.css">
+
+    <style>
+        .report-container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .report-container h1 {
+            color: #164C3B;
+            margin-bottom: 10px;
+        }
+
+        .report-container p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .report-container label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: 600;
+        }
+
+        .report-container select,
+        .report-container textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .report-container textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .report-container button {
+            margin-top: 20px;
+            padding: 13px 25px;
+            background: #164C3B;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #reportMessage {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="report-container">
+        <h1>Report a Food Concern</h1>
+        <p>Help us maintain food safety in the KindLink community.</p>
+
+        <form id="concernForm">
+
+            <label for="concernCategory">Concern Category</label>
+
+            <select id="concernCategory" required>
+                <option value="">Select a category</option>
+                <option value="Spoiled Food">Spoiled Food</option>
+                <option value="Expired Food">Expired Food</option>
+                <option value="Incorrect Information">Incorrect Information</option>
+                <option value="Unsafe Packaging">Unsafe Packaging</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="concernDescription">Describe the Concern</label>
+
+            <textarea
+                id="concernDescription"
+                minlength="10"
+                maxlength="2000"
+                placeholder="Explain the food safety concern..."
+                required></textarea>
+
+            <button type="submit" id="reportButton">
+                Submit Report
+            </button>
+
+            <p id="reportMessage"></p>
+
+        </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/report-concern.js"></script>
+
+</body>
+</html>
