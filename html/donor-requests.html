@@ -33,6 +33,63 @@
         .accept-btn { background: #237a50; color: white; }
         .reject-btn { background: #c0392b; color: white; }
         .request-message { margin-top: 12px; }
+        /* Responsive Design */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .requests-container {
+        width: 100%;
+        margin: 25px auto;
+        padding: 18px;
+    }
+
+    .request-card {
+        padding: 20px;
+    }
+
+    .request-actions {
+        flex-wrap: wrap;
+    }
+
+    .request-actions button {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .requests-container {
+        margin: 15px auto;
+        padding: 14px;
+    }
+
+    .requests-container h1 {
+        font-size: 26px;
+    }
+
+    .requests-container > p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .request-card {
+        padding: 16px;
+        margin: 14px 0;
+        border-radius: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .request-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .request-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+}
     </style>
 </head>
 <body>
