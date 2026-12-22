@@ -15,10 +15,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             return false;
         }
 
-        const { data: isAdmin, error: adminError } =
+        const { data, error: adminError } =
             await supabaseClient.rpc("is_admin");
 
-        if (adminError || isAdmin !== true) {
+        if (adminError || data !== true) {
             await supabaseClient.auth.signOut();
             window.location.href = "admin-login.html";
             return false;
@@ -31,23 +31,34 @@ document.addEventListener("DOMContentLoaded", async () => {
         const allowed = await checkAdminAccess();
         if (!allowed) return;
 
-        // Statistics will be connected to Supabase next.
-        totalDonations.textContent = "—";
-        totalReports.textContent = "—";
-        pendingReports.textContent = "—";
-        pendingNGOs.textContent = "—";
+        const { data, error } =
+            await supabaseClient.rpc("get_admin_dashboard_stats");
+
+        if (error) {
+            console.error("Statistics error:", error);
+            totalDonations.textContent = "!";
+            totalReports.textContent = "!";
+            pendingReports.textContent = "!";
+            pendingNGOs.textContent = "!";
+            return;
+        }
+
+        const stats = data[0];
+
+        totalDonations.textContent = stats.total_donations;
+        totalReports.textContent = stats.total_reports;
+        pendingReports.textContent = stats.pending_reports;
+        pendingNGOs.textContent = stats.pending_ngos;
     }
 
     async function logoutAdmin() {
         adminLogoutBtn.disabled = true;
-        adminLogoutBtn.textContent = "Logging out...";
 
         const { error } = await supabaseClient.auth.signOut();
 
         if (error) {
             console.error("Logout error:", error);
             adminLogoutBtn.disabled = false;
-            adminLogoutBtn.textContent = "Logout";
             return;
         }
 
