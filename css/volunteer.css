@@ -450,3 +450,122 @@ nav a:hover {
         min-height: 110px;
     }
 }
+
+/* =================================
+   NGO VOLUNTEER APPLICATIONS
+================================= */
+
+#applicationsLoading,
+#applicationsMessage {
+    text-align: center;
+    padding: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#applicationsGrid {
+    align-items: stretch;
+}
+
+#applicationsGrid .event-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#applicationsGrid .event-card h2 {
+    font-size: 21px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#applicationsGrid .event-card p {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* APPROVE / REJECT ACTIONS */
+
+#applicationsGrid .event-card > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#applicationsGrid .event-card > div button {
+    flex: 1 1 120px;
+    width: auto;
+    min-width: 0;
+    margin-left: 0 !important;
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: 14px;
+}
+
+/* APPROVE BUTTON */
+#applicationsGrid .event-card > div button:first-child {
+    background: #164C3B;
+}
+
+/* REJECT BUTTON */
+#applicationsGrid .event-card > div button:last-child {
+    background: #A33B3B;
+}
+
+#applicationsGrid .event-card > div button:hover:not(:disabled) {
+    filter: brightness(0.9);
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    #applicationsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    #applicationsGrid .event-card {
+        padding: 20px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    #applicationsGrid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #applicationsGrid .event-card {
+        padding: 20px;
+    }
+
+    #applicationsGrid .event-card h2 {
+        font-size: 19px;
+    }
+
+    #applicationsGrid .event-card p {
+        font-size: 14px;
+    }
+
+    #applicationsGrid .event-card > div {
+        gap: 8px;
+    }
+
+    #applicationsGrid .event-card > div button {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    #applicationsGrid .event-card {
+        padding: 16px;
+    }
+
+    #applicationsGrid .event-card h2 {
+        font-size: 18px;
+    }
+}
