@@ -569,3 +569,147 @@ nav a:hover {
         font-size: 18px;
     }
 }
+
+/* =================================
+   MY VOLUNTEER APPLICATIONS
+================================= */
+
+#myApplicationsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+.volunteer-container > h1 {
+    font-size: 32px;
+    line-height: 1.3;
+    color: #164C3B;
+}
+
+.volunteer-container > p {
+    line-height: 1.6;
+}
+
+#applicationsLoading,
+#applicationsError {
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+/* APPLICATION CARDS */
+
+.volunteer-card {
+    min-width: 0;
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease;
+    overflow-wrap: anywhere;
+}
+
+.volunteer-card:hover {
+    transform: translateY(-5px);
+}
+
+.volunteer-card h2 {
+    color: #164C3B;
+    font-size: 21px;
+    line-height: 1.4;
+    margin-top: 0;
+}
+
+.volunteer-card p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.volunteer-card strong {
+    color: #10382D;
+}
+
+/* APPLICATION STATUS */
+
+.application-status {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 4px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #E8F2EC;
+    color: #164C3B;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    #myApplicationsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .volunteer-container {
+        margin: 20px auto;
+        padding: 16px;
+    }
+
+    .volunteer-container > h1 {
+        font-size: 27px;
+    }
+
+    .volunteer-container > p {
+        font-size: 14px;
+    }
+
+    #myApplicationsGrid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 22px;
+    }
+
+    .volunteer-card {
+        padding: 20px;
+    }
+
+    .volunteer-card h2 {
+        font-size: 19px;
+    }
+
+    .volunteer-card p {
+        font-size: 14px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .volunteer-container {
+        padding: 12px;
+    }
+
+    .volunteer-container > h1 {
+        font-size: 24px;
+    }
+
+    .volunteer-card {
+        padding: 16px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .volunteer-card {
+        transition: none;
+    }
+}
