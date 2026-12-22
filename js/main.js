@@ -1,5 +1,5 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
     /* =================================
        NAVBAR SCROLL EFFECT
@@ -9,10 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateNavbar() {
         if (navbar) {
-            navbar.classList.toggle(
-                "scrolled",
-                window.scrollY > 40
-            );
+            navbar.classList.toggle("scrolled", window.scrollY > 40);
         }
     }
 
@@ -21,48 +18,60 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =================================
-       PROFILE BUTTON & LOGIN STATUS
+       PROFILE BUTTON & SUPABASE LOGIN
     ================================= */
 
     const profileButton = document.getElementById("profileButton");
     const joinButton = document.getElementById("joinButton");
 
-    let loggedInUser = null;
+    function updateAuthLinks(isLoggedIn) {
 
-    try {
-        loggedInUser = JSON.parse(
-            sessionStorage.getItem("kindlinkCurrentUser") || "null"
-        );
-    } catch (error) {
-        console.error("Unable to read current user session:", error);
+        if (isLoggedIn) {
+
+            if (joinButton) {
+                joinButton.textContent = "My Account";
+                joinButton.href = "html/profile.html";
+            }
+
+            if (profileButton) {
+                profileButton.href = "html/profile.html";
+                profileButton.style.display = "flex";
+            }
+
+        } else {
+
+            if (joinButton) {
+                joinButton.textContent = "Join Us";
+                joinButton.href = "html/login.html";
+            }
+
+            if (profileButton) {
+                profileButton.href = "html/login.html?next=profile.html";
+                profileButton.style.display = "flex";
+            }
+        }
     }
 
-    if (loggedInUser) {
+    // Check the existing Supabase session
+    try {
 
-        // User is logged in
-        if (joinButton) {
-            joinButton.textContent = "My Account";
-            joinButton.href = "html/profile.html";
+        if (typeof supabaseClient === "undefined") {
+            throw new Error("Supabase client is not loaded.");
         }
 
-        if (profileButton) {
-            profileButton.href = "html/profile.html";
-            profileButton.style.display = "flex";
-        }
+        const {
+            data: { session },
+            error
+        } = await supabaseClient.auth.getSession();
 
-    } else {
+        if (error) throw error;
 
-        // User is not logged in
-        if (joinButton) {
-            joinButton.textContent = "Join Us";
-            joinButton.href = "html/login.html";
-        }
+        updateAuthLinks(!!session);
 
-        if (profileButton) {
-            profileButton.href = "html/login.html?next=profile.html";
-            profileButton.style.display = "flex";
-        }
+    } catch (error) {
 
+        console.error("Authentication check failed:", error);
+        updateAuthLinks(false);
     }
 
 
@@ -98,18 +107,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (counter) {
             counter.textContent = String(index + 1).padStart(2, "0");
         }
-
     }
-
 
     function nextSlide() {
-
         const nextIndex = (currentIndex + 1) % slides.length;
-
         showSlide(nextIndex);
-
     }
-
 
     function startSlideshow() {
 
@@ -118,40 +121,28 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!reducedMotion && slides.length > 1) {
             slideTimer = setInterval(nextSlide, 7000);
         }
-
     }
-
 
     dots.forEach((dot, index) => {
 
         dot.addEventListener("click", () => {
-
             showSlide(index);
             startSlideshow();
-
         });
 
     });
-
 
     if (slides.length) {
         showSlide(0);
         startSlideshow();
     }
 
-
-    /* Pause slideshow when browser tab is hidden */
-
     document.addEventListener("visibilitychange", () => {
 
         if (document.hidden) {
-
             clearInterval(slideTimer);
-
         } else {
-
             startSlideshow();
-
         }
 
     });
@@ -169,7 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
         element.classList.add("reveal");
     });
 
-
     if ("IntersectionObserver" in window) {
 
         const revealObserver = new IntersectionObserver(
@@ -178,19 +168,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 entries.forEach(entry => {
 
                     if (entry.isIntersecting) {
-
                         entry.target.classList.add("visible");
-
                         observer.unobserve(entry.target);
-
                     }
 
                 });
 
             },
-            {
-                threshold: 0.15
-            }
+            { threshold: 0.15 }
         );
 
         revealTargets.forEach(element => {
