@@ -1057,3 +1057,365 @@ button, input, select, textarea {
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(185,120,94,.2);
 }
+
+/* =========================================
+   FOOD SHARE — RESPONSIVE REFINEMENTS
+========================================= */
+
+/* LARGE TABLETS AND SMALL LAPTOPS */
+@media (min-width: 951px) and (max-width: 1200px) {
+    .food-navbar {
+        padding: 0 4%;
+    }
+
+    .food-navbar nav {
+        gap: 18px;
+    }
+
+    .food-navbar nav a {
+        font-size: 11px;
+    }
+
+    .nav-button {
+        padding: 10px 15px;
+        white-space: nowrap;
+    }
+
+    .donation-layout {
+        gap: 30px;
+    }
+
+    .donation-form {
+        padding: 28px;
+    }
+}
+
+/* TABLETS */
+@media (min-width: 651px) and (max-width: 950px) {
+    html {
+        scroll-padding-top: 125px;
+    }
+
+    .food-navbar {
+        height: auto;
+        min-height: 82px;
+        padding: 13px 5%;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .food-navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+    }
+
+    .food-navbar nav a {
+        font-size: 11px;
+    }
+
+    .food-hero {
+        min-height: 680px;
+        height: 85vh;
+        padding: 140px 7% 100px;
+    }
+
+    .food-hero h1 {
+        font-size: clamp(48px, 7vw, 68px);
+    }
+
+    .hero-note {
+        right: 7%;
+        bottom: 35px;
+    }
+
+    .hero-scroll {
+        left: 7%;
+    }
+
+    .intro-strip {
+        gap: 25px;
+        padding: 30px 5%;
+    }
+
+    .donate-section,
+    .explore-section {
+        padding: 85px 6%;
+    }
+
+    .donation-layout {
+        gap: 30px;
+    }
+
+    .donation-image {
+        min-height: 400px;
+    }
+
+    .donation-form {
+        padding: 30px;
+    }
+
+    .form-grid {
+        gap: 18px;
+    }
+
+    .explore-heading {
+        align-items: flex-start;
+    }
+
+    .food-grid {
+        gap: 18px;
+    }
+
+    .food-card-content {
+        padding: 20px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    html {
+        scroll-padding-top: 75px;
+    }
+
+    .food-navbar {
+        padding: 0 5%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .food-hero {
+        min-height: 680px;
+        height: 90svh;
+        max-height: 850px;
+        padding: 110px 7% 100px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .food-hero h1 {
+        font-size: clamp(39px, 9vw, 48px);
+        letter-spacing: -1.5px;
+    }
+
+    .food-hero p {
+        max-width: 100%;
+        line-height: 1.8;
+    }
+
+    .hero-buttons {
+        gap: 12px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        padding: 14px 17px;
+        font-size: 11px;
+    }
+
+    .hero-note {
+        font-size: 10px;
+        bottom: 28px;
+    }
+
+    .intro-strip {
+        padding: 28px 7%;
+    }
+
+    .rolling-strip {
+        padding: 15px 0;
+    }
+
+    .rolling-group {
+        gap: 22px;
+    }
+
+    .rolling-group span {
+        font-size: 17px;
+    }
+
+    .donate-section,
+    .explore-section {
+        padding: 70px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2,
+    .explore-heading h2 {
+        font-size: clamp(35px, 8vw, 44px);
+    }
+
+    .donation-layout {
+        gap: 25px;
+    }
+
+    .donation-image {
+        min-height: 330px;
+    }
+
+    .image-caption {
+        padding: 25px 20px;
+    }
+
+    .image-caption p {
+        font-size: 21px;
+    }
+
+    .donation-form {
+        padding: 24px 18px;
+    }
+
+    .donation-form h3 {
+        font-size: 28px;
+    }
+
+    .form-description {
+        line-height: 1.6;
+    }
+
+    .form-grid {
+        gap: 18px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        min-height: 45px;
+        font-size: 13px;
+    }
+
+    .form-group input[type="file"] {
+        padding: 11px 8px;
+        font-size: 11px;
+    }
+
+    .safety-note {
+        font-size: 11px;
+        gap: 9px;
+    }
+
+    .safety-note input {
+        flex-shrink: 0;
+    }
+
+    .submit-button {
+        padding: 15px 10px;
+    }
+
+    .explore-heading {
+        margin-bottom: 35px;
+    }
+
+    .explore-heading > p {
+        font-size: 12px;
+    }
+
+    .filter-bar {
+        gap: 16px;
+    }
+
+    .filter-buttons {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 13px;
+        font-size: 10px;
+    }
+
+    #searchFood {
+        min-width: 0;
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .food-grid {
+        gap: 22px;
+    }
+
+    .food-card-image {
+        height: 230px;
+    }
+
+    .food-card-content {
+        padding: 22px;
+    }
+
+    .food-footer {
+        padding: 38px 6%;
+        gap: 15px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .food-navbar {
+        height: 65px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-button {
+        padding: 9px 11px;
+        font-size: 9px;
+    }
+
+    .food-hero {
+        min-height: 650px;
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .food-hero h1 {
+        font-size: 37px;
+    }
+
+    .food-hero p {
+        font-size: 12px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .primary-button,
+    .secondary-button {
+        text-align: center;
+    }
+
+    .donate-section,
+    .explore-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .donation-form {
+        padding: 20px 14px;
+    }
+
+    .form-tag {
+        font-size: 8px;
+    }
+
+    .food-card-content {
+        padding: 18px;
+    }
+
+    .food-card h3 {
+        font-size: 22px;
+    }
+
+    .filter-btn {
+        padding: 8px 11px;
+    }
+}
