@@ -1,7 +1,5 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-    const API_URL = "/api/admin/food-reports";
-
+document.addEventListener("DOMContentLoaded", async () => {
     const reportsGrid = document.getElementById("adminReportsGrid");
     const emptyReports = document.getElementById("emptyReports");
     const reportsMessage = document.getElementById("reportsMessage");
@@ -17,80 +15,40 @@ document.addEventListener("DOMContentLoaded", () => {
     let reports = [];
     let activeFilter = "all";
 
-    // Create safe HTML elements using textContent.
     function createElement(tag, className, text) {
         const element = document.createElement(tag);
 
-        if (className) {
-            element.className = className;
-        }
-
-        if (text !== undefined) {
-            element.textContent = text;
-        }
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
 
         return element;
     }
 
-    // Load reports from the authenticated backend.
-    async function loadReports() {
-        reportsMessage.textContent = "Loading reports...";
-        reportsGrid.replaceChildren();
+    async function checkAdminAccess() {
+        const { data: { user }, error } =
+            await supabaseClient.auth.getUser();
 
-        try {
-            const response = await fetch(API_URL, {
-                method: "GET",
-                credentials: "include"
-            });
-
-            if (response.status === 401 || response.status === 403) {
-                window.location.href = "admin-login.html";
-                return;
-            }
-
-            if (!response.ok) {
-                throw new Error("Unable to retrieve reports.");
-            }
-
-            const data = await response.json();
-
-            reports = Array.isArray(data) ? data : data.reports;
-
-            if (!Array.isArray(reports)) {
-                throw new Error("Invalid report data received.");
-            }
-
-            reportsMessage.textContent = "";
-            updateStatistics();
-            renderReports();
-
-        } catch (error) {
-            console.error(error);
-            reportsMessage.textContent =
-                "Unable to load reports. Please check the backend connection.";
-            emptyReports.hidden = true;
+        if (error || !user) {
+            window.location.href = "admin-login.html";
+            return false;
         }
+
+        const { data, error: adminError } =
+            await supabaseClient.rpc("is_admin");
+
+        if (adminError || data !== true) {
+            await supabaseClient.auth.signOut();
+            window.location.href = "admin-login.html";
+            return false;
+        }
+
+        return true;
     }
 
-    // Update report statistics.
-    function updateStatistics() {
-        totalReports.textContent = reports.length;
+    function formatDate(value) {
+        if (!value) return "Not available";
 
-        pendingReports.textContent =
-            reports.filter(report => report.status === "pending").length;
-
-        reviewedReports.textContent =
-            reports.filter(report => report.status === "reviewed").length;
-
-        resolvedReports.textContent =
-            reports.filter(report => report.status === "resolved").length;
-    }
-
-    // Format report date.
-    function formatDate(dateValue) {
-        if (!dateValue) return "Not available";
-
-        const date = new Date(dateValue);
+        const date = new Date(value);
 
         if (Number.isNaN(date.getTime())) {
             return "Not available";
@@ -103,19 +61,30 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Create a report card.
+    function updateStatistics() {
+        totalReports.textContent = reports.length;
+
+        pendingReports.textContent =
+            reports.filter(r => r.status === "pending").length;
+
+        reviewedReports.textContent =
+            reports.filter(r => r.status === "reviewed").length;
+
+        resolvedReports.textContent =
+            reports.filter(r => r.status === "resolved").length;
+    }
+
     function createReportCard(report) {
         const card = createElement("article", "admin-report-card");
 
         const top = createElement("div", "report-card-top");
         const heading = document.createElement("div");
 
-        heading.appendChild(
-            createElement("h3", "", report.foodName || "Unnamed Food")
-        );
-
-        heading.appendChild(
-            createElement("span", "report-category",
+        heading.append(
+            createElement("h3", "", report.food_name || "Unnamed Food"),
+            createElement(
+                "span",
+                "report-category",
                 (report.category || "Other").replaceAll("-", " ")
             )
         );
@@ -137,21 +106,21 @@ document.addEventListener("DOMContentLoaded", () => {
         const meta = createElement("div", "report-meta");
 
         const reporter = createElement("p");
-        reporter.appendChild(createElement("strong", "", "Reported by: "));
         reporter.append(
-            document.createTextNode(report.reporterName || "Unknown")
+            createElement("strong", "", "Reported by: "),
+            document.createTextNode(report.reporter_name || "Unknown")
         );
 
         const email = createElement("p");
-        email.appendChild(createElement("strong", "", "Email: "));
         email.append(
-            document.createTextNode(report.reporterEmail || "Not available")
+            createElement("strong", "", "Email: "),
+            document.createTextNode(report.reporter_email || "Not available")
         );
 
         const date = createElement("p");
-        date.appendChild(createElement("strong", "", "Submitted: "));
         date.append(
-            document.createTextNode(formatDate(report.createdAt))
+            createElement("strong", "", "Submitted: "),
+            document.createTextNode(formatDate(report.created_at))
         );
 
         meta.append(reporter, email, date);
@@ -166,14 +135,14 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             reviewedButton.type = "button";
-            reviewedButton.addEventListener("click", () => {
-                updateReportStatus(report.id, "reviewed");
-            });
+            reviewedButton.addEventListener("click", () =>
+                updateReportStatus(report.id, "reviewed")
+            );
 
             actions.appendChild(reviewedButton);
         }
 
-        if (report.status === "pending" || report.status === "reviewed") {
+        if (["pending", "reviewed"].includes(report.status)) {
             const resolvedButton = createElement(
                 "button",
                 "mark-resolved",
@@ -181,9 +150,9 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             resolvedButton.type = "button";
-            resolvedButton.addEventListener("click", () => {
-                updateReportStatus(report.id, "resolved");
-            });
+            resolvedButton.addEventListener("click", () =>
+                updateReportStatus(report.id, "resolved")
+            );
 
             actions.appendChild(resolvedButton);
         }
@@ -193,83 +162,89 @@ document.addEventListener("DOMContentLoaded", () => {
         return card;
     }
 
-    // Display filtered reports.
     function renderReports() {
         const searchTerm = reportSearch.value.trim().toLowerCase();
 
-        const filteredReports = reports.filter(report => {
+        const filtered = reports.filter(report => {
             const matchesFilter =
                 activeFilter === "all" || report.status === activeFilter;
 
             const searchableText = [
-                report.foodName,
-                report.reporterName,
-                report.reporterEmail,
+                report.food_name,
+                report.reporter_name,
+                report.reporter_email,
                 report.category,
                 report.description
             ].join(" ").toLowerCase();
 
-            return matchesFilter && searchableText.includes(searchTerm);
+            return matchesFilter &&
+                searchableText.includes(searchTerm);
         });
 
         reportsGrid.replaceChildren();
 
-        filteredReports.forEach(report => {
+        filtered.forEach(report => {
             reportsGrid.appendChild(createReportCard(report));
         });
 
-        emptyReports.hidden = filteredReports.length !== 0;
+        emptyReports.hidden = filtered.length !== 0;
     }
 
-    // Update status through the backend.
-    async function updateReportStatus(reportId, newStatus) {
-        if (!["reviewed", "resolved"].includes(newStatus)) {
+    async function loadReports() {
+        reportsMessage.textContent = "Loading reports...";
+        reportsGrid.replaceChildren();
+
+        const { data, error } =
+            await supabaseClient.rpc("get_admin_food_reports");
+
+        if (error) {
+            console.error("Report loading error:", error);
+            reportsMessage.textContent =
+                "Unable to load reports. Please try again.";
+            emptyReports.hidden = true;
             return;
         }
 
-        const confirmed = window.confirm(
-            `Are you sure you want to mark this report as ${newStatus}?`
-        );
+        reports = (data || []).map(report => ({
+            ...report,
+            status: report.status === "open"
+                ? "pending"
+                : report.status
+        }));
 
-        if (!confirmed) return;
-
-        try {
-            reportsMessage.textContent = "Updating report...";
-
-            const response = await fetch(
-                `${API_URL}/${encodeURIComponent(reportId)}`,
-                {
-                    method: "PATCH",
-                    credentials: "include",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ status: newStatus })
-                }
-            );
-
-            if (response.status === 401 || response.status === 403) {
-                window.location.href = "admin-login.html";
-                return;
-            }
-
-            if (!response.ok) {
-                throw new Error("Could not update report.");
-            }
-
-            reportsMessage.textContent =
-                "Report status updated successfully.";
-
-            await loadReports();
-
-        } catch (error) {
-            console.error(error);
-            reportsMessage.textContent =
-                "Unable to update report. Please try again.";
-        }
+        reportsMessage.textContent = "";
+        updateStatistics();
+        renderReports();
     }
 
-    // Filter buttons.
+    async function updateReportStatus(reportId, newStatus) {
+        if (!["reviewed", "resolved"].includes(newStatus)) return;
+
+        if (!confirm(`Mark this report as ${newStatus}?`)) return;
+
+        reportsMessage.textContent = "Updating report...";
+
+        const { error } = await supabaseClient.rpc(
+            "update_admin_food_report",
+            {
+                p_report_id: reportId,
+                p_new_status: newStatus
+            }
+        );
+
+        if (error) {
+            console.error("Update error:", error);
+            reportsMessage.textContent =
+                "Unable to update report: " + error.message;
+            return;
+        }
+
+        reportsMessage.textContent =
+            "Report status updated successfully.";
+
+        await loadReports();
+    }
+
     filterButtons.forEach(button => {
         button.addEventListener("click", () => {
             filterButtons.forEach(item =>
@@ -283,25 +258,22 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Search reports.
     reportSearch.addEventListener("input", renderReports);
 
-    // Admin logout.
     logoutButton.addEventListener("click", async () => {
         logoutButton.disabled = true;
 
-        try {
-            await fetch("/api/admin/logout", {
-                method: "POST",
-                credentials: "include"
-            });
-        } catch (error) {
-            console.error("Logout error:", error);
-        } finally {
-            sessionStorage.removeItem("kindlinkAdminAuthenticated");
-            window.location.href = "admin-login.html";
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            console.error(error);
+            logoutButton.disabled = false;
+            return;
         }
+
+        window.location.href = "admin-login.html";
     });
 
-    loadReports();
+    const allowed = await checkAdminAccess();
+    if (allowed) await loadReports();
 });
