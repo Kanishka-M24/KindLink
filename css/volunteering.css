@@ -1924,3 +1924,76 @@ a {
         max-width: 100%;
     }
 }
+
+/* =========================================
+   FIXED HEADER - ALL SCREEN SIZES
+========================================= */
+
+.navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 99999;
+}
+
+/* Desktop */
+body {
+    padding-top: 85px;
+}
+
+/* Laptop and tablet */
+@media (max-width: 1200px) {
+    .navbar {
+        position: fixed !important;
+        flex-direction: column;
+        height: auto;
+        min-height: 85px;
+    }
+
+    .navbar nav {
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    body {
+        padding-top: 175px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 750px) {
+    .navbar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+    }
+
+    .navbar nav {
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    body {
+        padding-top: 180px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 600px) {
+    body {
+        padding-top: 180px;
+    }
+}
+
+/* Extra small mobile */
+@media (max-width: 380px) {
+    body {
+        padding-top: 190px;
+    }
+}
