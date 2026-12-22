@@ -1,6 +1,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
 :root {
     --green: #164C3B;
     --dark-green: #10382D;
@@ -16,6 +20,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'DM Sans', sans-serif;
     background: var(--cream);
@@ -23,19 +31,36 @@ body {
     min-height: 100vh;
 }
 
-/* NAVBAR */
+
+/* ==========================================
+   NAVBAR — FIXED HEADER
+========================================== */
 
 .navbar {
+    width: 100%;
     min-height: 76px;
-    padding: 0 8%;
+    height: auto;
+    padding: 15px 5%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+
     background: #fff;
-    box-shadow: 0 3px 18px rgba(16, 56, 45, 0.06);
+    box-shadow: 0 3px 18px rgba(16, 56, 45, 0.08);
 }
 
 .logo {
+    display: inline-block;
+    flex-shrink: 0;
+
     color: var(--green);
     font-family: 'Playfair Display', serif;
     font-size: 27px;
@@ -50,14 +75,20 @@ body {
 .navbar nav {
     display: flex;
     align-items: center;
-    gap: 26px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
 }
 
 .navbar nav a {
+    display: inline-block;
+    white-space: nowrap;
+
     color: var(--text);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
+
     transition: color 0.3s ease;
 }
 
@@ -65,11 +96,14 @@ body {
     color: var(--orange);
 }
 
-/* PAGE HEADING */
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
 
 .page-heading {
     text-align: center;
-    padding: 65px 20px 45px;
+    padding: 125px 20px 45px;
     animation: fadeUp 0.7s ease both;
 }
 
@@ -99,17 +133,22 @@ body {
     line-height: 1.8;
 }
 
-/* STATISTICS */
+
+/* ==========================================
+   STATISTICS
+========================================== */
 
 .stats-container {
     width: min(1100px, 90%);
     margin: 0 auto 45px;
+
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
 }
 
 .stat-card {
+    min-width: 0;
     background: #fff;
     padding: 24px;
     border-radius: 13px;
@@ -135,7 +174,10 @@ body {
     margin-top: 10px;
 }
 
-/* REPORTS SECTION */
+
+/* ==========================================
+   REPORTS SECTION
+========================================== */
 
 .reports-container {
     width: min(1100px, 90%);
@@ -164,6 +206,7 @@ body {
 }
 
 .report-button {
+    display: inline-block;
     padding: 12px 20px;
     background: var(--green);
     color: #fff;
@@ -178,7 +221,10 @@ body {
     background: var(--dark-green);
 }
 
-/* FILTERS */
+
+/* ==========================================
+   FILTERS
+========================================== */
 
 .filter-buttons {
     display: flex;
@@ -207,7 +253,10 @@ body {
     color: #fff;
 }
 
-/* SEARCH */
+
+/* ==========================================
+   SEARCH
+========================================== */
 
 .search-box {
     margin-bottom: 25px;
@@ -229,18 +278,25 @@ body {
     border-color: var(--green);
 }
 
-/* REPORT GRID */
+
+/* ==========================================
+   REPORT GRID
+========================================== */
 
 .reports-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
     padding-bottom: 60px;
 }
 
-/* REPORT CARD */
+
+/* ==========================================
+   REPORT CARDS
+========================================== */
 
 .report-card {
+    min-width: 0;
     padding: 25px;
     background: #fff;
     border: 1px solid rgba(22, 76, 59, 0.08);
@@ -248,6 +304,7 @@ body {
     box-shadow: 0 8px 25px rgba(16, 56, 45, 0.05);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     animation: fadeUp 0.5s ease both;
+    overflow-wrap: anywhere;
 }
 
 .report-card:hover {
@@ -298,7 +355,10 @@ body {
     color: #287449;
 }
 
-/* EMPTY STATE */
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
 
 .empty-state {
     text-align: center;
@@ -328,7 +388,10 @@ body {
     text-decoration: none;
 }
 
-/* MESSAGE */
+
+/* ==========================================
+   MESSAGE
+========================================== */
 
 #reportsMessage {
     color: var(--muted);
@@ -336,7 +399,10 @@ body {
     margin-bottom: 15px;
 }
 
-/* FOOTER */
+
+/* ==========================================
+   FOOTER
+========================================== */
 
 .footer {
     background: var(--dark-green);
@@ -355,10 +421,14 @@ body {
 .footer p {
     color: rgba(255, 255, 255, 0.75);
     font-size: 13px;
+    line-height: 1.7;
     margin-top: 9px;
 }
 
-/* ANIMATION */
+
+/* ==========================================
+   ANIMATION
+========================================== */
 
 @keyframes fadeUp {
     from {
@@ -372,45 +442,334 @@ body {
     }
 }
 
-/* RESPONSIVE */
 
-@media (max-width: 850px) {
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (min-width: 951px) and (max-width: 1200px) {
 
     .navbar {
-        padding: 18px 5%;
-        flex-direction: column;
-        gap: 18px;
+        padding: 15px 4%;
     }
 
     .navbar nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px 20px;
+        gap: 12px 16px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .stats-container,
+    .reports-container {
+        width: 92%;
+    }
+
+    .stats-container {
+        gap: 15px;
     }
 }
 
-@media (max-width: 600px) {
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 601px) and (max-width: 950px) {
+
+    .navbar {
+        justify-content: center;
+        padding: 14px 4%;
+        gap: 10px;
+    }
+
+    .navbar .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar nav {
+        width: 100%;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    .page-heading {
+        padding-top: 145px;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .reports-container {
+        width: 90%;
+    }
+
     .reports-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .report-card {
+        padding: 20px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        justify-content: center;
+        padding: 12px 4%;
+        gap: 10px;
+    }
+
+    .navbar .logo {
+        width: 100%;
+        text-align: center;
+        font-size: 25px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        justify-content: center;
+        gap: 11px 15px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .page-heading {
+        padding: 140px 18px 35px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+
+    .page-heading h1 {
+        font-size: 37px;
+    }
+
+    .page-heading > p:last-child {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .stats-container {
+        width: 92%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    .stat-card {
+        padding: 19px 13px;
+        border-radius: 12px;
+    }
+
+    .stat-card span {
+        font-size: 11px;
+    }
+
+    .stat-card h2 {
+        font-size: 27px;
+    }
+
+    .reports-container {
+        width: 92%;
     }
 
     .reports-heading {
         align-items: flex-start;
         flex-direction: column;
+        gap: 15px;
+        margin-bottom: 23px;
+    }
+
+    .reports-heading h2 {
+        font-size: 24px;
+    }
+
+    .reports-heading p {
+        font-size: 12px;
+    }
+
+    .report-button {
+        padding: 11px 17px;
+        font-size: 12px;
+    }
+
+    .filter-buttons {
+        gap: 9px;
+        margin-bottom: 20px;
+    }
+
+    .filter-btn {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+
+    .search-box {
+        margin-bottom: 20px;
+    }
+
+    .search-box input {
+        padding: 13px 15px;
+        font-size: 13px;
+    }
+
+    .reports-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding-bottom: 40px;
+    }
+
+    .report-card {
+        padding: 20px;
+    }
+
+    .report-card h3 {
+        font-size: 20px;
+    }
+
+    .report-card p {
+        font-size: 12px;
+    }
+
+    .empty-state {
+        padding: 45px 17px;
+        margin-bottom: 40px;
+    }
+
+    .empty-state h3 {
+        font-size: 22px;
+    }
+
+    .empty-state p {
+        font-size: 12px;
+    }
+
+    .footer {
+        padding: 30px 15px;
+    }
+
+    .footer p {
+        font-size: 11px;
+    }
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+    .navbar {
+        padding: 11px 3%;
+    }
+
+    .navbar .logo {
+        font-size: 23px;
+    }
+
+    .navbar nav {
+        gap: 10px 12px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .page-heading {
+        padding-top: 135px;
+    }
+
+    .page-heading h1 {
+        font-size: 33px;
+    }
+
+    .page-heading > p:last-child {
+        font-size: 12px;
     }
 
     .stats-container {
-        gap: 12px;
+        gap: 9px;
     }
 
     .stat-card {
-        padding: 18px;
+        padding: 16px 9px;
+    }
+
+    .stat-card span {
+        font-size: 10px;
     }
 
     .stat-card h2 {
-        font-size: 27px;
+        font-size: 24px;
+    }
+
+    .reports-heading h2 {
+        font-size: 22px;
+    }
+
+    .filter-buttons {
+        gap: 7px;
+    }
+
+    .filter-btn {
+        padding: 8px 11px;
+        font-size: 10px;
+    }
+
+    .report-card {
+        padding: 17px;
+    }
+
+    .report-card h3 {
+        font-size: 18px;
+    }
+
+    .empty-state h3 {
+        font-size: 20px;
+    }
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .page-heading,
+    .report-card {
+        animation: none !important;
+    }
+
+    .stat-card,
+    .report-card,
+    .filter-btn,
+    .report-button {
+        transition: none !important;
+    }
+
+    .stat-card:hover,
+    .report-card:hover {
+        transform: none;
     }
 }
