@@ -1,54 +1,64 @@
 
-const adminLoginForm = document.getElementById("adminLoginForm");
-const adminLoginMessage = document.getElementById("adminLoginMessage");
-const adminLoginButton = document.getElementById("adminLoginButton");
+document.addEventListener("DOMContentLoaded", async () => {
+    const form = document.getElementById("adminLoginForm");
+    const message = document.getElementById("adminLoginMessage");
+    const button = document.getElementById("adminLoginButton");
 
-adminLoginForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    const email = document.getElementById("adminEmail").value.trim();
-    const password = document.getElementById("adminPassword").value;
-
-    adminLoginMessage.textContent = "";
-
-    if (!email || !password) {
-        adminLoginMessage.textContent = "Please enter your email and password.";
-        return;
+    function showMessage(text, type = "error") {
+        message.textContent = text;
+        message.className = `login-message ${type}`;
     }
 
-    adminLoginButton.disabled = true;
-    adminLoginButton.textContent = "Connecting...";
+    // Check existing session
+    const { data: { session } } =
+        await supabaseClient.auth.getSession();
 
-    try {
-        const response = await fetch("/api/admin/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ email, password })
-        });
+    if (session) {
+        const { data, error } = await supabaseClient
+            .rpc("is_admin");
 
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.message || "Admin login failed.");
+        if (!error && data === true) {
+            window.location.href = "admin-dashboard.html";
+            return;
         }
-
-        if (!result.token) {
-            throw new Error("The server did not return an authentication token.");
-        }
-
-        // Store the session securely using the backend's
-        // recommended authentication mechanism.
-        sessionStorage.setItem("kindlinkAdminAuthenticated", "true");
-
-        window.location.href = "admin-dashboard.html";
-
-    } catch (error) {
-        adminLoginMessage.textContent =
-            "Admin login is not available yet. Backend authentication needs to be connected.";
-    } finally {
-        adminLoginButton.disabled = false;
-        adminLoginButton.textContent = "Sign In to Admin Portal →";
     }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const email = document.getElementById("adminEmail").value.trim();
+        const password = document.getElementById("adminPassword").value;
+
+        button.disabled = true;
+        button.textContent = "Signing in...";
+        showMessage("");
+
+        try {
+            const { data, error } =
+                await supabaseClient.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+            if (error) throw error;
+
+            const { data: isAdmin, error: adminError } =
+                await supabaseClient.rpc("is_admin");
+
+            if (adminError || isAdmin !== true) {
+                await supabaseClient.auth.signOut();
+                throw new Error("Access denied. Admin permission required.");
+            }
+
+            showMessage("Login successful! Redirecting...", "success");
+
+            window.location.href = "admin-dashboard.html";
+
+        } catch (error) {
+            showMessage(error.message || "Unable to sign in.");
+        } finally {
+            button.disabled = false;
+            button.textContent = "Sign In to Admin Portal →";
+        }
+    });
 });
