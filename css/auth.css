@@ -910,4 +910,94 @@ button {
         animation: none !important;
     }
 }
+/* ==========================================
+   NGO VERIFICATION - RESPONSIVE DESIGN
+========================================== */
 
+.ngo-verification-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
+}
+
+.ngo-verification-page .form-content {
+    width: min(430px, 100%);
+    padding: 45px 35px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(16, 56, 45, 0.10);
+}
+
+.ngo-verification-page .form-content > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 14px 0 28px;
+}
+
+.ngo-verification-page .form-group input[type="file"] {
+    width: 100%;
+    height: auto;
+    min-height: 52px;
+    padding: 12px;
+    font-size: 13px;
+    overflow: hidden;
+}
+
+.ngo-verification-page .auth-button {
+    min-height: 50px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .ngo-verification-page {
+        padding: 25px 18px;
+    }
+
+    .ngo-verification-page .form-content {
+        padding: 35px 28px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .ngo-verification-page {
+        min-height: 100vh;
+        padding: 18px;
+    }
+
+    .ngo-verification-page .form-content {
+        width: 100%;
+        padding: 28px 20px;
+        border-radius: 14px;
+    }
+
+    .ngo-verification-page .form-content h1 {
+        font-size: 32px;
+    }
+
+    .ngo-verification-page .form-content > p {
+        font-size: 13px;
+    }
+
+    .ngo-verification-page .form-group label {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .ngo-verification-page .form-group input[type="file"] {
+        font-size: 12px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+    .ngo-verification-page .form-content {
+        padding: 24px 16px;
+    }
+
+    .ngo-verification-page .form-content h1 {
+        font-size: 29px;
+    }
+}
