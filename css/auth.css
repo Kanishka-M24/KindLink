@@ -715,3 +715,199 @@ button {
         transform: translateY(0);
     }
 }
+
+/* ==========================================
+   KINDLINK - RESPONSIVE IMPROVEMENTS
+========================================== */
+
+/* TABLET */
+@media (min-width: 651px) and (max-width: 850px) {
+
+    .auth-shell {
+        padding: 16px;
+    }
+
+    .auth-card {
+        width: 100%;
+        height: calc(100vh - 32px);
+        min-height: 680px;
+    }
+
+    .form-panel {
+        width: 50%;
+    }
+
+    .form-content {
+        width: 88%;
+        padding-top: 45px;
+    }
+
+    .register-content {
+        padding-top: 25px;
+    }
+
+    .welcome-content {
+        padding: 30px 7%;
+    }
+
+    .welcome-logo {
+        font-size: 26px;
+    }
+
+    .welcome-message h2 {
+        font-size: clamp(30px, 4vw, 38px);
+    }
+
+    .welcome-message > p:not(.welcome-tag) {
+        font-size: 12px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .auth-shell {
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .auth-card {
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+        overflow: visible;
+    }
+
+    .form-panel {
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+        padding: 15px 0 30px;
+        overflow: visible;
+    }
+
+    .form-content,
+    .register-content {
+        width: min(88%, 430px);
+        padding: 20px 0 35px;
+    }
+
+    .mobile-logo {
+        padding: 12px 6%;
+    }
+
+    .form-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .form-description {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .form-group {
+        margin-bottom: 19px;
+    }
+
+    .form-group label,
+    .password-label label {
+        font-size: 12px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+        min-height: 48px;
+    }
+
+    .form-group textarea {
+        min-height: 90px;
+    }
+
+    .toggle-password {
+        font-size: 12px;
+        padding: 10px 4px;
+    }
+
+    .auth-button {
+        min-height: 50px;
+        font-size: 14px;
+    }
+
+    .remember-label {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .remember-label input {
+        flex-shrink: 0;
+        width: 17px;
+        height: 17px;
+    }
+
+    .mobile-switch {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .mobile-switch button {
+        font-size: 14px;
+        min-height: 35px;
+    }
+
+    .form-message {
+        overflow-wrap: anywhere;
+    }
+
+    #ngoFields small {
+        line-height: 1.6;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .form-content,
+    .register-content {
+        width: 90%;
+    }
+
+    .form-content h1 {
+        font-size: 31px;
+    }
+
+    .mobile-logo {
+        font-size: 23px;
+    }
+
+    .form-description {
+        font-size: 12px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+    }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+
+    .form-panel,
+    .welcome-panel,
+    .welcome-content,
+    .auth-button,
+    .outline-button {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
