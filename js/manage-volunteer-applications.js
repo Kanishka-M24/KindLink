@@ -1,9 +1,7 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
-    const APPLICATIONS_KEY = "kindlinkVolunteerApplications";
-    const EVENTS_KEY = "kindlinkVolunteeringEvents";
-
+    // 1. HTML ELEMENTS
     const applicationsGrid = document.getElementById("manageApplicationsGrid");
     const noApplications = document.getElementById("noApplications");
 
@@ -19,143 +17,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const filterButtons = document.querySelectorAll("[data-filter]");
 
     let activeFilter = "all";
+    let applications = [];
 
-    // =====================================
-    // 1. CURRENT USER
-    // =====================================
+    // 2. CHECK LOGIN
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
 
-    function getCurrentUser() {
-        try {
-            return JSON.parse(
-                sessionStorage.getItem("kindlinkCurrentUser") || "null"
-            );
-        } catch (error) {
-            return null;
-        }
+    if (authError || !user) {
+        window.location.href = "login.html";
+        return;
     }
 
-    const currentUser = getCurrentUser();
-
-    function isVerifiedNGO(user) {
-        return user &&
-            user.role === "ngo" &&
-            user.organization?.verificationStatus === "verified";
-    }
-
-    // =====================================
-    // 2. STORAGE
-    // =====================================
-
-    function readStorage(key) {
-        try {
-            const data = JSON.parse(localStorage.getItem(key) || "[]");
-            return Array.isArray(data) ? data : [];
-        } catch (error) {
-            return [];
-        }
-    }
-
-    function saveApplications(applications) {
-        try {
-            localStorage.setItem(
-                APPLICATIONS_KEY,
-                JSON.stringify(applications)
-            );
-            return true;
-        } catch (error) {
-            return false;
-        }
-    }
-
-    // =====================================
     // 3. MESSAGE
-    // =====================================
-
-    function showMessage(message, type) {
+    function showMessage(message, type = "") {
         manageMessage.textContent = message;
         manageMessage.className = "manage-message " + type;
-
-        setTimeout(() => {
-            manageMessage.textContent = "";
-            manageMessage.className = "manage-message";
-        }, 3500);
     }
 
-    // =====================================
-    // 4. ORGANIZATION EVENTS
-    // =====================================
+    // 4. FORMAT DATE
+    function formatDate(value) {
+        if (!value) return "Not available";
 
-    function getMyEvents() {
-        if (!currentUser) return [];
+        const date = new Date(value);
 
-        return readStorage(EVENTS_KEY).filter(event =>
-            String(event.organizationId) === String(currentUser.id)
-        );
-    }
-
-    function populateEventFilter(events) {
-        const previousValue = eventFilter.value;
-
-        eventFilter.innerHTML = '<option value="all">All Events</option>';
-
-        events.forEach(event => {
-            const option = document.createElement("option");
-            option.value = String(event.id);
-            option.textContent = event.eventTitle;
-            eventFilter.appendChild(option);
-        });
-
-        if (
-            [...eventFilter.options].some(option =>
-                option.value === previousValue
-            )
-        ) {
-            eventFilter.value = previousValue;
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
         }
-    }
-
-    // =====================================
-    // 5. APPLICATIONS
-    // =====================================
-
-    function getMyApplications() {
-        const myEventIds = getMyEvents().map(event =>
-            String(event.id)
-        );
-
-        return readStorage(APPLICATIONS_KEY).filter(application =>
-            myEventIds.includes(String(application.eventId)) &&
-            String(application.organizationId) === String(currentUser.id)
-        );
-    }
-
-    // =====================================
-    // 6. STATISTICS
-    // =====================================
-
-    function updateStatistics(applications) {
-        totalApplicants.textContent = applications.length;
-
-        pendingApplicants.textContent =
-            applications.filter(app => app.status === "pending").length;
-
-        approvedApplicants.textContent =
-            applications.filter(app => app.status === "approved").length;
-
-        rejectedApplicants.textContent =
-            applications.filter(app => app.status === "rejected").length;
-    }
-
-    // =====================================
-    // 7. DATE FORMAT
-    // =====================================
-
-    function formatDate(dateString) {
-        if (!dateString) return "Not available";
-
-        const date = new Date(dateString);
-
-        if (Number.isNaN(date.getTime())) return "Not available";
 
         return date.toLocaleDateString("en-IN", {
             day: "numeric",
@@ -164,10 +51,58 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // =====================================
-    // 8. APPLICATION CARD
-    // =====================================
+    // 5. UPDATE STATISTICS
+    function updateStatistics() {
+        totalApplicants.textContent = applications.length;
 
+        pendingApplicants.textContent =
+            applications.filter(a => a.application_status === "pending").length;
+
+        approvedApplicants.textContent =
+            applications.filter(a => a.application_status === "approved").length;
+
+        rejectedApplicants.textContent =
+            applications.filter(a => a.application_status === "rejected").length;
+    }
+
+    // 6. POPULATE EVENT FILTER
+    function populateEventFilter() {
+        const previousValue = eventFilter.value;
+
+        const events = [
+            ...new Map(
+                applications.map(app => [
+                    app.event_id,
+                    {
+                        id: app.event_id,
+                        title: app.event_title
+                    }
+                ])
+            ).values()
+        ];
+
+        eventFilter.innerHTML = "";
+
+        const allOption = document.createElement("option");
+        allOption.value = "all";
+        allOption.textContent = "All Events";
+        eventFilter.appendChild(allOption);
+
+        events.forEach(event => {
+            const option = document.createElement("option");
+            option.value = event.id;
+            option.textContent = event.title;
+            eventFilter.appendChild(option);
+        });
+
+        if ([...eventFilter.options].some(option =>
+            option.value === previousValue
+        )) {
+            eventFilter.value = previousValue;
+        }
+    }
+
+    // 7. CREATE APPLICATION CARD
     function createApplicationCard(application) {
         const card = document.createElement("article");
         card.className = "manage-application-card";
@@ -175,39 +110,51 @@ document.addEventListener("DOMContentLoaded", () => {
         const role = document.createElement("span");
         role.className = "applicant-role";
         role.textContent =
-            application.applicantRole === "ngo"
+            application.volunteer_role === "ngo"
                 ? "NGO Applicant"
                 : "Individual Applicant";
 
         const title = document.createElement("h3");
         title.textContent =
-            application.applicantName || "KindLink Volunteer";
+            application.volunteer_name || "KindLink Volunteer";
 
         const eventTitle = document.createElement("p");
         eventTitle.textContent =
-            "Event: " + (application.eventTitle || "Volunteering Event");
+            "Event: " + (application.event_title || "Volunteering Event");
 
         const email = document.createElement("p");
         email.textContent =
-            "Email: " + (application.applicantEmail || "Not provided");
+            "Email: " + (application.volunteer_email || "Not provided");
 
         const phone = document.createElement("p");
         phone.textContent =
-            "Phone: " + (application.applicantPhone || "Not provided");
+            "Phone: " + (application.volunteer_phone || "Not provided");
 
         const appliedDate = document.createElement("p");
         appliedDate.textContent =
-            "Applied on: " + formatDate(application.appliedAt);
+            "Applied on: " + formatDate(application.applied_at);
 
         const status = document.createElement("span");
-        status.className = "applicant-status " + application.status;
+        const currentStatus = application.application_status || "pending";
+
+        status.className =
+            "applicant-status " + currentStatus;
+
         status.textContent =
-            application.status.charAt(0).toUpperCase() +
-            application.status.slice(1);
+            currentStatus.charAt(0).toUpperCase() +
+            currentStatus.slice(1);
 
-        card.append(role, title, eventTitle, email, phone, appliedDate, status);
+        card.append(
+            role,
+            title,
+            eventTitle,
+            email,
+            phone,
+            appliedDate,
+            status
+        );
 
-        if (application.status === "pending") {
+        if (currentStatus === "pending") {
             const actions = document.createElement("div");
             actions.className = "applicant-actions";
 
@@ -217,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
             approveButton.textContent = "Approve";
 
             approveButton.addEventListener("click", () => {
-                updateApplication(application.id, "approved");
+                updateApplication(application, "approved");
             });
 
             const rejectButton = document.createElement("button");
@@ -226,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
             rejectButton.textContent = "Reject";
 
             rejectButton.addEventListener("click", () => {
-                updateApplication(application.id, "rejected");
+                updateApplication(application, "rejected");
             });
 
             actions.append(approveButton, rejectButton);
@@ -236,72 +183,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return card;
     }
 
-    // =====================================
-    // 9. APPROVE / REJECT
-    // =====================================
-
-    function updateApplication(applicationId, newStatus) {
-        if (!isVerifiedNGO(currentUser)) {
-            showMessage(
-                "Only verified organizations can manage applications.",
-                "error"
-            );
-            return;
-        }
-
-        const applications = readStorage(APPLICATIONS_KEY);
-
-        const application = applications.find(item =>
-            String(item.id) === String(applicationId)
-        );
-
-        if (!application) {
-            showMessage("Application not found.", "error");
-            return;
-        }
-
-        const myEvent = getMyEvents().some(event =>
-            String(event.id) === String(application.eventId)
-        );
-
-        if (
-            !myEvent ||
-            String(application.organizationId) !== String(currentUser.id)
-        ) {
-            showMessage(
-                "You are not authorized to manage this application.",
-                "error"
-            );
-            return;
-        }
-
-        if (application.status !== "pending") {
-            showMessage(
-                "This application has already been reviewed.",
-                "error"
-            );
-            return;
-        }
-
-        if (newStatus === "approved") {
-            const event = getMyEvents().find(item =>
-                String(item.id) === String(application.eventId)
-            );
-
-            const approvedCount = applications.filter(item =>
-                String(item.eventId) === String(application.eventId) &&
-                item.status === "approved"
-            ).length;
-
-            if (event && approvedCount >= Number(event.volunteerCount)) {
-                showMessage(
-                    "The required volunteer capacity has already been reached.",
-                    "error"
-                );
-                return;
-            }
-        }
-
+    // 8. APPROVE / REJECT APPLICATION
+    async function updateApplication(application, newStatus) {
         const confirmed = confirm(
             newStatus === "approved"
                 ? "Are you sure you want to approve this volunteer?"
@@ -310,35 +193,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!confirmed) return;
 
-        application.status = newStatus;
-        application.reviewedAt = new Date().toISOString();
-        application.reviewedBy = currentUser.id;
+        showMessage("Updating application...");
 
-        if (!saveApplications(applications)) {
-            showMessage("Unable to save your decision.", "error");
+        const { data, error } = await supabaseClient.rpc(
+            "respond_to_volunteer_application",
+            {
+                p_application_id: application.application_id,
+                p_decision: newStatus
+            }
+        );
+
+        if (error) {
+            console.error("Application update error:", error);
+            showMessage(
+                error.message || "Unable to update application.",
+                "error"
+            );
+            return;
+        }
+
+        if (data !== true) {
+            showMessage("Application could not be updated.", "error");
             return;
         }
 
         showMessage(
             newStatus === "approved"
                 ? "Volunteer application approved successfully!"
-                : "Volunteer application rejected.",
+                : "Volunteer application rejected successfully!",
             "success"
         );
 
-        renderApplications();
+        await loadApplications();
     }
 
-    // =====================================
-    // 10. RENDER
-    // =====================================
-
+    // 9. RENDER APPLICATIONS
     function renderApplications() {
-        const events = getMyEvents();
-        const applications = getMyApplications();
-
-        updateStatistics(applications);
-        populateEventFilter(events);
+        updateStatistics();
+        populateEventFilter();
 
         const selectedEvent = eventFilter.value;
         const searchText = applicantSearch.value.trim().toLowerCase();
@@ -346,18 +238,22 @@ document.addEventListener("DOMContentLoaded", () => {
         const filteredApplications = applications.filter(application => {
             const matchesStatus =
                 activeFilter === "all" ||
-                application.status === activeFilter;
+                application.application_status === activeFilter;
 
             const matchesEvent =
                 selectedEvent === "all" ||
-                String(application.eventId) === selectedEvent;
+                application.event_id === selectedEvent;
 
-            const matchesSearch =
-                (application.applicantName || "").toLowerCase().includes(searchText) ||
-                (application.applicantEmail || "").toLowerCase().includes(searchText) ||
-                (application.eventTitle || "").toLowerCase().includes(searchText);
+            const searchableText = [
+                application.volunteer_name,
+                application.volunteer_email,
+                application.volunteer_phone,
+                application.event_title
+            ].join(" ").toLowerCase();
 
-            return matchesStatus && matchesEvent && matchesSearch;
+            return matchesStatus &&
+                matchesEvent &&
+                searchableText.includes(searchText);
         });
 
         applicationsGrid.innerHTML = "";
@@ -369,20 +265,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
         noApplications.hidden = true;
 
-        filteredApplications
-            .slice()
-            .reverse()
-            .forEach(application => {
-                applicationsGrid.appendChild(
-                    createApplicationCard(application)
-                );
-            });
+        filteredApplications.forEach(application => {
+            applicationsGrid.appendChild(
+                createApplicationCard(application)
+            );
+        });
     }
 
-    // =====================================
-    // 11. FILTERS AND SEARCH
-    // =====================================
+    // 10. LOAD APPLICATIONS FROM SUPABASE
+    async function loadApplications() {
+        showMessage("Loading volunteer applications...");
 
+        const { data, error } = await supabaseClient.rpc(
+            "get_ngo_volunteer_applications_v2"
+        );
+
+        if (error) {
+            console.error("Applications loading error:", error);
+            showMessage(
+                "Unable to load applications. Please refresh the page.",
+                "error"
+            );
+            return;
+        }
+
+        applications = data || [];
+
+        showMessage("");
+        renderApplications();
+    }
+
+    // 11. STATUS FILTERS
     filterButtons.forEach(button => {
         button.addEventListener("click", () => {
             activeFilter = button.dataset.filter;
@@ -396,28 +309,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // 12. EVENT FILTER AND SEARCH
     eventFilter.addEventListener("change", renderApplications);
     applicantSearch.addEventListener("input", renderApplications);
 
-    // =====================================
-    // 12. LOGIN CHECK
-    // =====================================
-
-    if (!currentUser) {
-        alert("Please sign in to manage volunteer applications.");
-        window.location.href = "login.html";
-        return;
-    }
-
-    if (!isVerifiedNGO(currentUser)) {
-        alert("This page is available only to verified NGO accounts.");
-        window.location.href = "volunteering.html";
-        return;
-    }
-
-    renderApplications();
-
-    window.addEventListener("storage", renderApplications);
+    // 13. INITIAL LOAD
+    await loadApplications();
 
 });
-
