@@ -327,3 +327,126 @@ nav a:hover {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* =================================
+   CREATE VOLUNTEER OPPORTUNITY FORM
+================================= */
+
+#eventForm {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 35px;
+}
+
+#eventForm label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #164C3B;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#eventForm input,
+#eventForm select,
+#eventForm textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    color: #10382D;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+#eventForm textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+#eventForm input:focus,
+#eventForm select:focus,
+#eventForm textarea:focus {
+    border-color: #164C3B;
+    box-shadow: 0 0 0 3px rgba(22, 76, 59, 0.1);
+}
+
+#eventForm input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+
+#publishButton {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 28px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #164C3B;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#publishButton:hover:not(:disabled) {
+    background: #10382D;
+}
+
+#publishButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#eventMessage {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    #eventForm {
+        padding: 25px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    #eventForm {
+        padding: 20px 16px;
+    }
+
+    #eventForm label {
+        font-size: 14px;
+    }
+
+    #eventForm input,
+    #eventForm select,
+    #eventForm textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    #publishButton {
+        font-size: 15px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    #eventForm {
+        padding: 16px 12px;
+    }
+
+    #eventForm textarea {
+        min-height: 110px;
+    }
+}
