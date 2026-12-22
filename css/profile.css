@@ -18,11 +18,16 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: var(--font);
     background: var(--cream);
     color: var(--text);
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 button, input, textarea {
@@ -32,16 +37,19 @@ button, input, textarea {
 /* NAVBAR */
 
 .navbar {
+    width: 100%;
     min-height: 82px;
-    padding: 0 8%;
+    padding: 15px 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
     background: white;
     border-bottom: 1px solid var(--border);
 }
 
 .logo {
+    flex-shrink: 0;
     font-size: 27px;
     font-weight: 800;
     letter-spacing: -1px;
@@ -55,7 +63,10 @@ button, input, textarea {
 
 .navbar nav {
     display: flex;
-    gap: 35px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
 }
 
 .navbar nav a {
@@ -63,7 +74,7 @@ button, input, textarea {
     text-decoration: none;
     font-size: 12px;
     font-weight: 700;
-    transition: .3s;
+    transition: color 0.3s ease;
 }
 
 .navbar nav a:hover {
@@ -71,6 +82,7 @@ button, input, textarea {
 }
 
 .logout-btn {
+    flex-shrink: 0;
     padding: 11px 20px;
     border: 1px solid var(--green);
     background: transparent;
@@ -78,7 +90,7 @@ button, input, textarea {
     border-radius: 7px;
     font-weight: 700;
     font-size: 11px;
-    transition: .3s;
+    transition: 0.3s;
     cursor: pointer;
 }
 
@@ -112,6 +124,7 @@ button, input, textarea {
     font-size: 45px;
     color: var(--dark);
     font-weight: 600;
+    line-height: 1.2;
 }
 
 .page-heading h1 span {
@@ -123,13 +136,14 @@ button, input, textarea {
     color: var(--muted);
     font-size: 13px;
     margin-top: 10px;
+    line-height: 1.6;
 }
 
 /* LAYOUT */
 
 .profile-layout {
     display: grid;
-    grid-template-columns: 290px 1fr;
+    grid-template-columns: 290px minmax(0, 1fr);
     gap: 25px;
     align-items: start;
 }
@@ -137,12 +151,13 @@ button, input, textarea {
 /* SIDEBAR */
 
 .profile-sidebar {
+    min-width: 0;
     background: var(--green);
     color: white;
     border-radius: 15px;
     padding: 35px 25px;
     text-align: center;
-    box-shadow: 0 15px 35px rgba(16,56,45,.10);
+    box-shadow: 0 15px 35px rgba(16, 56, 45, 0.10);
 }
 
 .avatar {
@@ -157,7 +172,7 @@ button, input, textarea {
     font-family: var(--heading);
     font-size: 35px;
     text-transform: uppercase;
-    border: 4px solid rgba(255,255,255,.3);
+    border: 4px solid rgba(255, 255, 255, 0.3);
 }
 
 .profile-sidebar h2 {
@@ -169,7 +184,7 @@ button, input, textarea {
 
 .profile-sidebar > p {
     font-size: 11px;
-    color: rgba(255,255,255,.7);
+    color: rgba(255, 255, 255, 0.7);
     margin-top: 7px;
     overflow-wrap: anywhere;
 }
@@ -179,7 +194,7 @@ button, input, textarea {
     margin-top: 16px;
     padding: 7px 15px;
     border-radius: 30px;
-    background: rgba(255,255,255,.15);
+    background: rgba(255, 255, 255, 0.15);
     color: #F3C19B;
     font-size: 10px;
     font-weight: 800;
@@ -187,7 +202,7 @@ button, input, textarea {
 
 .sidebar-divider {
     height: 1px;
-    background: rgba(255,255,255,.2);
+    background: rgba(255, 255, 255, 0.2);
     margin: 28px 0;
 }
 
@@ -197,6 +212,7 @@ button, input, textarea {
     gap: 8px;
     text-align: left;
     margin-bottom: 23px;
+    min-width: 0;
 }
 
 .account-info span {
@@ -215,11 +231,12 @@ button, input, textarea {
 /* PROFILE CONTENT */
 
 .profile-content {
+    min-width: 0;
     background: white;
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 35px;
-    box-shadow: 0 10px 30px rgba(16,56,45,.04);
+    box-shadow: 0 10px 30px rgba(16, 56, 45, 0.04);
 }
 
 .section-header {
@@ -235,13 +252,14 @@ button, input, textarea {
     font-size: 25px;
     color: var(--dark);
     font-weight: 600;
+    line-height: 1.4;
 }
 
-/* READ-ONLY PROFILE DETAILS */
+/* PROFILE DETAILS */
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px 18px;
 }
 
@@ -249,17 +267,21 @@ button, input, textarea {
     display: flex;
     flex-direction: column;
     gap: 9px;
+    min-width: 0;
 }
 
 .form-group label {
     color: #43574B;
     font-size: 11px;
     font-weight: 700;
+    line-height: 1.5;
 }
 
 .form-group input,
 .form-group textarea {
+    display: block;
     width: 100%;
+    min-width: 0;
     min-height: 46px;
     padding: 13px 15px;
     background: #F8FAF6;
@@ -275,6 +297,7 @@ button, input, textarea {
 .form-group textarea {
     resize: none;
     line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
 .form-group input[readonly],
@@ -301,6 +324,7 @@ button, input, textarea {
 }
 
 .verification-badge {
+    max-width: 100%;
     padding: 8px 12px;
     border-radius: 30px;
     font-size: 10px;
@@ -308,6 +332,7 @@ button, input, textarea {
     background: #FFF2DF;
     color: #A96C28;
     text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .verification-badge.verified {
@@ -321,6 +346,7 @@ button, input, textarea {
 }
 
 .document-name {
+    max-width: 100%;
     padding: 13px;
     border: 1px dashed #B9C8B9;
     border-radius: 7px;
@@ -328,17 +354,19 @@ button, input, textarea {
     color: var(--green);
     font-size: 12px;
     overflow-wrap: anywhere;
+    line-height: 1.6;
 }
 
 /* FOOTER */
 
 footer {
-    padding: 25px;
+    padding: 25px 15px;
     text-align: center;
     border-top: 1px solid var(--border);
     color: var(--green);
     font-weight: 800;
     font-size: 13px;
+    line-height: 1.7;
 }
 
 footer span {
@@ -347,25 +375,48 @@ footer span {
     margin-left: 5px;
 }
 
-/* RESPONSIVE */
+/* LAPTOP */
+
+@media (max-width: 1050px) {
+    .profile-container {
+        width: 92%;
+    }
+
+    .profile-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .profile-content {
+        padding: 28px;
+    }
+}
+
+/* TABLET */
 
 @media (max-width: 850px) {
-
     .profile-layout {
         grid-template-columns: 1fr;
     }
 
     .profile-sidebar {
         display: grid;
-        grid-template-columns: auto 1fr;
+        grid-template-columns: 90px minmax(0, 1fr);
         text-align: left;
         align-items: center;
         column-gap: 20px;
+        padding: 25px;
     }
 
     .avatar {
         grid-row: span 3;
         margin: 0;
+    }
+
+    .profile-sidebar h2,
+    .profile-sidebar > p,
+    .profile-sidebar .account-badge {
+        min-width: 0;
     }
 
     .profile-sidebar .account-badge {
@@ -378,32 +429,49 @@ footer span {
     }
 
     .account-info {
-        margin-top: 20px;
+        margin-top: 22px;
+        margin-bottom: 0;
     }
 }
 
-@media (max-width: 600px) {
+/* MOBILE */
 
+@media (max-width: 600px) {
     .navbar {
-        padding: 18px 5%;
+        padding: 16px 5%;
         flex-wrap: wrap;
+        justify-content: space-between;
         gap: 15px;
+    }
+
+    .logo {
+        font-size: 24px;
     }
 
     .navbar nav {
         order: 3;
         width: 100%;
         justify-content: center;
-        gap: 18px;
+        gap: 12px 22px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
     }
 
     .navbar nav a {
-        font-size: 10px;
+        font-size: 11px;
+    }
+
+    .logout-btn {
+        padding: 10px 15px;
     }
 
     .profile-container {
-        width: 90%;
-        margin: 40px auto;
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
     }
 
     .page-heading h1 {
@@ -416,6 +484,7 @@ footer span {
 
     .form-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .full-width {
@@ -425,6 +494,11 @@ footer span {
     .section-header {
         align-items: flex-start;
         flex-direction: column;
+        margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+        font-size: 23px;
     }
 
     .ngo-heading {
@@ -432,7 +506,99 @@ footer span {
     }
 
     .profile-sidebar {
-        padding: 25px 18px;
+        padding: 22px 18px;
+        grid-template-columns: 75px minmax(0, 1fr);
+        column-gap: 15px;
+    }
+
+    .avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 29px;
+    }
+
+    .profile-sidebar h2 {
+        font-size: 19px;
+    }
+
+    .account-info {
+        margin-top: 20px;
+    }
+
+    .section-divider {
+        margin: 25px 0;
+    }
+
+    footer span {
+        display: block;
+        margin-left: 0;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .navbar {
+        padding: 14px 4%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .profile-container {
+        width: 94%;
+        margin: 28px auto;
+    }
+
+    .page-heading h1 {
+        font-size: 31px;
+    }
+
+    .page-heading > p:last-child {
+        font-size: 12px;
+    }
+
+    .profile-sidebar {
+        padding: 18px 14px;
+        grid-template-columns: 60px minmax(0, 1fr);
+        column-gap: 12px;
+    }
+
+    .avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 25px;
+    }
+
+    .profile-sidebar h2 {
+        font-size: 17px;
+    }
+
+    .profile-sidebar > p {
+        font-size: 10px;
+    }
+
+    .profile-content {
+        padding: 18px 14px;
+    }
+
+    .section-header h2 {
+        font-size: 21px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 12px;
+        padding: 11px;
     }
 }
 
@@ -440,4 +606,16 @@ footer span {
 
 [hidden] {
     display: none !important;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
