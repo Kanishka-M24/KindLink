@@ -20,6 +20,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 110px;
 }
 
 body {
@@ -28,15 +29,23 @@ body {
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
+    padding-top: 82px;
 }
 
 button, input, textarea {
     font-family: inherit;
 }
 
-/* NAVBAR */
+/* =================================
+   FIXED NAVBAR
+================================= */
 
 .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
     width: 100%;
     min-height: 82px;
     padding: 15px 8%;
@@ -99,7 +108,9 @@ button, input, textarea {
     color: white;
 }
 
-/* MAIN */
+/* =================================
+   MAIN
+================================= */
 
 .profile-container {
     width: min(1100px, 88%);
@@ -139,7 +150,9 @@ button, input, textarea {
     line-height: 1.6;
 }
 
-/* LAYOUT */
+/* =================================
+   PROFILE LAYOUT
+================================= */
 
 .profile-layout {
     display: grid;
@@ -148,7 +161,9 @@ button, input, textarea {
     align-items: start;
 }
 
-/* SIDEBAR */
+/* =================================
+   PROFILE SIDEBAR
+================================= */
 
 .profile-sidebar {
     min-width: 0;
@@ -228,7 +243,9 @@ button, input, textarea {
     overflow-wrap: anywhere;
 }
 
-/* PROFILE CONTENT */
+/* =================================
+   PROFILE CONTENT
+================================= */
 
 .profile-content {
     min-width: 0;
@@ -255,7 +272,9 @@ button, input, textarea {
     line-height: 1.4;
 }
 
-/* PROFILE DETAILS */
+/* =================================
+   PROFILE DETAILS
+================================= */
 
 .form-grid {
     display: grid;
@@ -311,7 +330,9 @@ button, input, textarea {
     grid-column: 1 / -1;
 }
 
-/* NGO INFORMATION */
+/* =================================
+   NGO INFORMATION
+================================= */
 
 .section-divider {
     height: 1px;
@@ -357,7 +378,9 @@ button, input, textarea {
     line-height: 1.6;
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER
+================================= */
 
 footer {
     padding: 25px 15px;
@@ -375,7 +398,9 @@ footer span {
     margin-left: 5px;
 }
 
-/* LAPTOP */
+/* =================================
+   LAPTOP
+================================= */
 
 @media (max-width: 1050px) {
     .profile-container {
@@ -392,9 +417,20 @@ footer span {
     }
 }
 
-/* TABLET */
+/* =================================
+   TABLET
+================================= */
 
 @media (max-width: 850px) {
+    .navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .navbar nav {
+        gap: 18px;
+    }
+
     .profile-layout {
         grid-template-columns: 1fr;
     }
@@ -434,14 +470,23 @@ footer span {
     }
 }
 
-/* MOBILE */
+/* =================================
+   MOBILE
+================================= */
 
 @media (max-width: 600px) {
+    body {
+        padding-top: 125px;
+    }
+
     .navbar {
-        padding: 16px 5%;
+        min-height: 125px;
+        padding: 15px 5%;
+        display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
-        gap: 15px;
+        align-content: center;
+        gap: 12px;
     }
 
     .logo {
@@ -535,10 +580,17 @@ footer span {
     }
 }
 
-/* SMALL MOBILE */
+/* =================================
+   SMALL MOBILE
+================================= */
 
 @media (max-width: 380px) {
+    body {
+        padding-top: 125px;
+    }
+
     .navbar {
+        min-height: 125px;
         padding: 14px 4%;
     }
 
@@ -602,13 +654,17 @@ footer span {
     }
 }
 
-/* HIDDEN ELEMENTS */
+/* =================================
+   HIDDEN ELEMENTS
+================================= */
 
 [hidden] {
     display: none !important;
 }
 
-/* ACCESSIBILITY */
+/* =================================
+   ACCESSIBILITY
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
