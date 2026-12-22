@@ -16,21 +16,36 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'DM Sans', sans-serif;
     background: var(--cream);
     color: var(--text);
     min-height: 100vh;
+    overflow-x: hidden;
+    padding-top: 76px;
 }
+
+/* NAVIGATION */
 
 .navbar {
     min-height: 76px;
-    padding: 0 8%;
+    padding: 12px 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
     background: #fff;
     box-shadow: 0 3px 18px rgba(16, 56, 45, 0.06);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
 }
 
 .logo {
@@ -39,12 +54,15 @@ body {
     font-size: 27px;
     font-weight: 700;
     text-decoration: none;
+    flex-shrink: 0;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px 30px;
 }
 
 .nav-links a {
@@ -58,6 +76,8 @@ body {
 .nav-links a:hover {
     color: var(--orange);
 }
+
+/* MAIN PAGE */
 
 .report-page {
     width: min(900px, 90%);
@@ -82,6 +102,7 @@ body {
     color: var(--dark-green);
     font-family: 'Playfair Display', serif;
     font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.2;
     margin-bottom: 14px;
 }
 
@@ -92,8 +113,11 @@ body {
     margin: 0 auto;
 }
 
+/* FORM CARD */
+
 .report-form-section {
     max-width: 650px;
+    width: 100%;
     margin: auto;
     padding: 38px;
     background: #fff;
@@ -147,8 +171,11 @@ body {
     color: #a3afa8;
 }
 
+/* SUBMIT BUTTON */
+
 #submitReport {
     width: 100%;
+    min-height: 48px;
     padding: 15px;
     border: none;
     border-radius: 9px;
@@ -165,6 +192,8 @@ body {
     background: var(--dark-green);
     transform: translateY(-2px);
 }
+
+/* BACK LINK */
 
 .back-link {
     display: block;
@@ -185,37 +214,160 @@ body {
     margin-bottom: 14px;
     font-size: 13px;
     text-align: center;
+    overflow-wrap: anywhere;
 }
+
+/* ANIMATION */
 
 @keyframes fadeUp {
     from {
         opacity: 0;
         transform: translateY(22px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@media (max-width: 700px) {
+/* TABLET */
+
+@media (max-width: 900px) {
     .navbar {
-        padding: 18px 5%;
-        align-items: flex-start;
-        gap: 18px;
-        flex-direction: column;
+        padding-left: 5%;
+        padding-right: 5%;
     }
 
     .nav-links {
-        flex-wrap: wrap;
-        gap: 14px 20px;
+        gap: 12px 18px;
     }
 
     .report-page {
-        margin: 42px auto;
+        width: 92%;
+        margin: 45px auto;
     }
 
     .report-form-section {
-        padding: 25px 20px;
+        padding: 30px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 120px;
+    }
+
+    .navbar {
+        min-height: 120px;
+        padding: 12px 5%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 10px 16px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .report-page {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .report-header {
+        margin-bottom: 25px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+
+    .report-header h1 {
+        font-size: 32px;
+    }
+
+    .report-header p:last-child {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .report-form-section {
+        padding: 24px 18px;
+        border-radius: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        font-size: 13px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+        padding: 13px;
+    }
+
+    #submitReport {
+        min-height: 48px;
+        font-size: 14px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    body {
+        padding-top: 130px;
+    }
+
+    .navbar {
+        min-height: 130px;
+    }
+
+    .nav-links {
+        gap: 9px 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .report-header h1 {
+        font-size: 27px;
+    }
+
+    .report-form-section {
+        padding: 20px 14px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
