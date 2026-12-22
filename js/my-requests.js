@@ -1,5 +1,5 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
     // =====================================
     // ELEMENTS
@@ -18,59 +18,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const filterButtons = document.querySelectorAll(".filter-btn");
     const logoutBtn = document.getElementById("logoutBtn");
 
+    let allRequests = [];
+    let activeFilter = "all";
+
 
     // =====================================
-    // CURRENT USER
+    // AUTHENTICATION
     // =====================================
 
-    let currentUser;
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
 
-    try {
-        currentUser = JSON.parse(
-            sessionStorage.getItem("kindlinkCurrentUser")
-        );
-    } catch (error) {
-        currentUser = null;
-    }
-
-    if (!currentUser) {
-        window.location.href = "login.html";
+    if (authError || !user) {
+        window.location.href = "login.html?mode=login";
         return;
     }
 
 
     // =====================================
-    // STORAGE
+    // MESSAGE
     // =====================================
 
-    function getStoredArray(key) {
-        try {
-            const data = JSON.parse(localStorage.getItem(key) || "[]");
-            return Array.isArray(data) ? data : [];
-        } catch (error) {
-            console.error(`Unable to read ${key}:`, error);
-            return [];
-        }
+    function showMessage(message) {
+        pageMessage.textContent = message;
+
+        setTimeout(() => {
+            pageMessage.textContent = "";
+        }, 4000);
     }
-
-    function saveStoredArray(key, data) {
-        localStorage.setItem(key, JSON.stringify(data));
-    }
-
-    let allRequests = getStoredArray("kindlinkFoodRequests");
-    let allDonations = getStoredArray("kindlinkDonations");
-
-    let activeFilter = "all";
 
 
     // =====================================
     // DATE FORMAT
     // =====================================
 
-    function formatDate(dateValue) {
-        if (!dateValue) return "Date unavailable";
+    function formatDate(value) {
+        if (!value) return "Date unavailable";
 
-        const date = new Date(dateValue);
+        const date = new Date(value);
 
         if (Number.isNaN(date.getTime())) {
             return "Date unavailable";
@@ -84,32 +69,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // SAFE HTML
+    // LOAD MY REQUESTS
     // =====================================
 
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, character => {
-            const entities = {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            };
+    async function loadRequests() {
 
-            return entities[character];
-        });
-    }
+        requestsGrid.innerHTML = "";
+        showMessage("Loading your requests...");
 
+        const { data, error } =
+            await supabaseClient.rpc("get_my_food_requests");
 
-    // =====================================
-    // GET NGO REQUESTS
-    // =====================================
+        if (error) {
+            console.error("My requests loading error:", error);
+            showMessage(error.message);
+            return;
+        }
 
-    function getMyRequests() {
-        return allRequests.filter(request =>
-            String(request.requesterId) === String(currentUser.id)
-        );
+        allRequests = data || [];
+
+        updateStatistics();
+        displayRequests();
+
+        pageMessage.textContent = "";
     }
 
 
@@ -117,31 +99,24 @@ document.addEventListener("DOMContentLoaded", () => {
     // UPDATE STATISTICS
     // =====================================
 
-    function updateStatistics(requests) {
-        totalRequests.textContent = requests.length;
+    function updateStatistics() {
 
-        pendingRequests.textContent = requests.filter(
-            request => request.status === "pending"
-        ).length;
+        totalRequests.textContent = allRequests.length;
 
-        acceptedRequests.textContent = requests.filter(
-            request => request.status === "accepted"
-        ).length;
+        pendingRequests.textContent =
+            allRequests.filter(r =>
+                r.request_status === "pending"
+            ).length;
 
-        rejectedRequests.textContent = requests.filter(
-            request => request.status === "rejected"
-        ).length;
-    }
+        acceptedRequests.textContent =
+            allRequests.filter(r =>
+                r.request_status === "accepted"
+            ).length;
 
-
-    // =====================================
-    // GET DONATION DETAILS
-    // =====================================
-
-    function getDonation(request) {
-        return allDonations.find(donation =>
-            String(donation.id) === String(request.donationId)
-        );
+        rejectedRequests.textContent =
+            allRequests.filter(r =>
+                r.request_status === "rejected"
+            ).length;
     }
 
 
@@ -149,81 +124,33 @@ document.addEventListener("DOMContentLoaded", () => {
     // CONFIRM FOOD COLLECTION
     // =====================================
 
-    function confirmFoodCollection(requestId) {
+    async function confirmFoodCollection(request) {
 
-        const requests = getStoredArray("kindlinkFoodRequests");
-        const donations = getStoredArray("kindlinkDonations");
-
-        const requestIndex = requests.findIndex(request =>
-            String(request.id) === String(requestId) &&
-            String(request.requesterId) === String(currentUser.id)
-        );
-
-        if (requestIndex === -1) {
-            showMessage("Request could not be found.");
+        if (request.collection_status !== "details_shared") {
+            showMessage("Collection details must be shared before confirmation.");
             return;
         }
 
-        const request = requests[requestIndex];
-
-        if (request.status !== "accepted") {
-            showMessage("Only accepted requests can be completed.");
-            return;
-        }
-
-        if (request.collectionStatus === "completed") {
-            showMessage("Food collection is already completed.");
-            displayRequests();
-            return;
-        }
-
-        const donationIndex = donations.findIndex(donation =>
-            String(donation.id) === String(request.donationId)
-        );
-
-        if (donationIndex === -1) {
-            showMessage("Related food donation could not be found.");
-            return;
-        }
-
-        const donation = donations[donationIndex];
-
-        // VERIFY THE DONATION BELONGS TO THIS REQUEST
-
-        if (
-            donation.status !== "claimed" ||
-            String(donation.claimedBy) !== String(currentUser.id)
-        ) {
-            showMessage("This donation is not assigned to your account.");
-            return;
-        }
-
-        const confirmCollection = confirm(
+        const confirmed = confirm(
             "Have you successfully collected this food donation?"
         );
 
-        if (!confirmCollection) {
+        if (!confirmed) return;
+
+        const { data, error } =
+            await supabaseClient.rpc("confirm_food_collection", {
+                p_request_id: request.request_id
+            });
+
+        if (error) {
+            console.error("Collection confirmation error:", error);
+            showMessage(error.message);
             return;
         }
 
-        // UPDATE REQUEST
+        showMessage(data || "Food collection confirmed successfully!");
 
-        request.collectionStatus = "completed";
-        request.collectionCompletedAt = new Date().toISOString();
-
-        // UPDATE DONATION
-
-        donation.status = "completed";
-        donation.completedAt = new Date().toISOString();
-
-        // SAVE
-
-        saveStoredArray("kindlinkFoodRequests", requests);
-        saveStoredArray("kindlinkDonations", donations);
-
-        showMessage("Food collection confirmed successfully!");
-
-        displayRequests();
+        await loadRequests();
     }
 
 
@@ -233,94 +160,71 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function createRequestCard(request) {
 
-        const donation = getDonation(request);
-
-        const foodName =
-            donation?.foodName ||
-            request.foodName ||
-            "Food donation";
-
-        const category =
-            donation?.category ||
-            request.category ||
-            "Food";
-
-        const quantity =
-            donation?.quantity ||
-            request.quantity ||
-            "Not specified";
-
-        const donorName =
-            donation?.donorName ||
-            request.donorName ||
-            "Donor";
-
-        const status = ["pending", "accepted", "rejected"].includes(
-            request.status
-        ) ? request.status : "pending";
+        const status = request.request_status || "pending";
 
         const collectionStatus =
-            request.collectionStatus || "pending";
-
-        const requestDate = formatDate(
-            request.createdAt || request.appliedAt
-        );
+            request.collection_status || "pending";
 
         const card = document.createElement("article");
         card.className = "request-card";
 
-        card.innerHTML = `
-            <div class="request-card-top">
-                <div>
-                    <h3>${escapeHTML(foodName)}</h3>
-                    <span class="request-category">
-                        ${escapeHTML(category)}
-                    </span>
-                </div>
 
-                <span class="request-status ${status}">
-                    ${escapeHTML(status)}
-                </span>
-            </div>
+        // FOOD INFORMATION
 
-            <div class="request-details">
+        const top = document.createElement("div");
+        top.className = "request-card-top";
 
-                <div class="detail-item">
-                    <span>Donor</span>
-                    <strong>${escapeHTML(donorName)}</strong>
-                </div>
+        const foodInfo = document.createElement("div");
 
-                <div class="detail-item">
-                    <span>Quantity</span>
-                    <strong>${escapeHTML(quantity)}</strong>
-                </div>
+        const foodTitle = document.createElement("h3");
+        foodTitle.textContent = request.food_name || "Food donation";
 
-                <div class="detail-item">
-                    <span>Request status</span>
-                    <strong>${escapeHTML(status)}</strong>
-                </div>
+        const category = document.createElement("span");
+        category.className = "request-category";
+        category.textContent = "Food donation";
 
-                <div class="detail-item">
-                    <span>Food availability</span>
-                    <strong>${escapeHTML(donation?.status || "Unknown")}</strong>
-                </div>
+        foodInfo.append(foodTitle, category);
 
-            </div>
+        const badge = document.createElement("span");
+        badge.className = `request-status ${status}`;
+        badge.textContent = status;
 
-            <p class="request-date">
-                Requested on ${escapeHTML(requestDate)}
-            </p>
-        `;
+        top.append(foodInfo, badge);
+        card.appendChild(top);
+
+
+        // REQUEST DETAILS
+
+        const details = document.createElement("div");
+        details.className = "request-details";
+
+        const detailItems = [
+            ["Quantity", request.quantity || "Not specified"],
+            ["Request status", status],
+            ["Requested on", formatDate(request.requested_at)]
+        ];
+
+        detailItems.forEach(([label, value]) => {
+
+            const item = document.createElement("div");
+            item.className = "detail-item";
+
+            const labelElement = document.createElement("span");
+            labelElement.textContent = label;
+
+            const valueElement = document.createElement("strong");
+            valueElement.textContent = value;
+
+            item.append(labelElement, valueElement);
+            details.appendChild(item);
+        });
+
+        card.appendChild(details);
 
 
         // COLLECTION DETAILS
 
         if (status === "accepted") {
-
-            const collection =
-                request.collectionDetails ||
-                donation?.collectionDetails ||
-                {};
 
             const collectionBox = document.createElement("div");
             collectionBox.className = "collection-details";
@@ -328,36 +232,41 @@ document.addEventListener("DOMContentLoaded", () => {
             const heading = document.createElement("h4");
             heading.textContent = "Food collection details";
 
-            const address = document.createElement("p");
-            address.textContent =
-                "Pickup address: " +
-                (collection.pickupAddress || "Not provided");
+            const collectionText = document.createElement("p");
+            collectionText.textContent =
+                request.collection_details ||
+                "The donor has not shared collection details yet.";
 
-            const instructions = document.createElement("p");
-            instructions.textContent =
-                "Instructions: " +
-                (collection.instructions || "No special instructions");
+            collectionBox.append(heading, collectionText);
+
+
+            // PICKUP ADDRESS
+
+            if (request.pickup_address) {
+
+                const address = document.createElement("p");
+                address.textContent =
+                    "Pickup address: " + request.pickup_address;
+
+                collectionBox.appendChild(address);
+            }
+
+
+            // COLLECTION STATUS
 
             const collectionStatusText = document.createElement("p");
+
             collectionStatusText.textContent =
                 "Collection status: " + collectionStatus;
 
-            collectionBox.append(
-                heading,
-                address,
-                instructions,
-                collectionStatusText
-            );
+            collectionBox.appendChild(collectionStatusText);
 
             card.appendChild(collectionBox);
 
 
             // CONFIRM COLLECTION BUTTON
 
-            if (
-                collectionStatus !== "completed" &&
-                donation?.status === "claimed"
-            ) {
+            if (collectionStatus === "details_shared") {
 
                 const collectButton = document.createElement("button");
 
@@ -365,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 collectButton.textContent = "✓ Confirm Food Collected";
 
                 collectButton.addEventListener("click", () => {
-                    confirmFoodCollection(request.id);
+                    confirmFoodCollection(request);
                 });
 
                 card.appendChild(collectButton);
@@ -376,8 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 completedNote.className = "decision-note";
                 completedNote.textContent =
-                    "✓ Food collection completed on " +
-                    formatDate(request.collectionCompletedAt);
+                    "✓ Food collection completed successfully.";
 
                 card.appendChild(completedNote);
             }
@@ -393,37 +301,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function displayRequests() {
 
-        allRequests = getStoredArray("kindlinkFoodRequests");
-        allDonations = getStoredArray("kindlinkDonations");
+        const searchTerm =
+            searchInput.value.trim().toLowerCase();
 
-        const myRequests = getMyRequests();
+        const filteredRequests = allRequests.filter(request => {
 
-        updateStatistics(myRequests);
-
-        const searchText = searchInput.value.trim().toLowerCase();
-
-        const filteredRequests = myRequests.filter(request => {
-
-            const donation = getDonation(request);
-
-            const status = request.status || "pending";
+            const status = request.request_status || "pending";
 
             const foodName =
-                donation?.foodName ||
-                request.foodName ||
-                "";
-
-            const donorName =
-                donation?.donorName ||
-                request.donorName ||
-                "";
+                (request.food_name || "").toLowerCase();
 
             const matchesFilter =
-                activeFilter === "all" || status === activeFilter;
+                activeFilter === "all" ||
+                status === activeFilter;
 
             const matchesSearch =
-                foodName.toLowerCase().includes(searchText) ||
-                donorName.toLowerCase().includes(searchText);
+                foodName.includes(searchTerm);
 
             return matchesFilter && matchesSearch;
         });
@@ -434,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             emptyState.hidden = false;
 
-            if (myRequests.length === 0) {
+            if (allRequests.length === 0) {
                 emptyState.querySelector("h3").textContent =
                     "No food requests yet";
 
@@ -492,53 +385,27 @@ document.addEventListener("DOMContentLoaded", () => {
     // LOGOUT
     // =====================================
 
-    logoutBtn.addEventListener("click", () => {
+    logoutBtn.addEventListener("click", async () => {
 
-        const confirmLogout = confirm(
-            "Are you sure you want to logout?"
-        );
+        const confirmed = confirm("Are you sure you want to logout?");
 
-        if (!confirmLogout) return;
+        if (!confirmed) return;
 
-        sessionStorage.removeItem("kindlinkCurrentUser");
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            showMessage(error.message);
+            return;
+        }
 
         window.location.href = "login.html";
     });
 
 
     // =====================================
-    // REFRESH WHEN STORAGE CHANGES
-    // =====================================
-
-    window.addEventListener("storage", event => {
-
-        if (
-            event.key === "kindlinkFoodRequests" ||
-            event.key === "kindlinkDonations"
-        ) {
-            displayRequests();
-        }
-    });
-
-
-    // =====================================
-    // MESSAGE
-    // =====================================
-
-    function showMessage(message) {
-
-        pageMessage.textContent = message;
-
-        setTimeout(() => {
-            pageMessage.textContent = "";
-        }, 3500);
-    }
-
-
-    // =====================================
     // INITIAL LOAD
     // =====================================
 
-    displayRequests();
+    await loadRequests();
 
 });
