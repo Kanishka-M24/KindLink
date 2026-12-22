@@ -15,24 +15,45 @@
     --white: #FFFFFF;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: "DM Sans", Arial, sans-serif;
     background: var(--cream);
     color: var(--text);
+    min-height: 100vh;
 }
 
-/* Navbar */
+/* ==========================================
+   NAVBAR — FIXED HEADER
+========================================== */
+
 .navbar {
+    width: 100%;
     min-height: 76px;
-    padding: 0 7%;
+    height: auto;
+    padding: 14px 5%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+
     background: var(--white);
-    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
 }
 
 .logo {
+    display: inline-block;
+    flex-shrink: 0;
     color: var(--green);
     font-size: 27px;
     font-weight: 800;
@@ -43,14 +64,17 @@ body {
 .navbar nav {
     display: flex;
     align-items: center;
-    gap: 27px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
 }
 
 .navbar nav a {
     color: var(--text);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
+    white-space: nowrap;
     transition: color 0.3s;
 }
 
@@ -58,14 +82,20 @@ body {
     color: var(--orange);
 }
 
-/* Main page */
+/* ==========================================
+   MAIN PAGE
+========================================== */
+
 .my-events-page {
     width: min(1180px, 88%);
     margin: auto;
-    padding: 65px 0 90px;
+    padding: 110px 0 90px;
 }
 
-/* Hero */
+/* ==========================================
+   HERO
+========================================== */
+
 .events-hero {
     text-align: center;
     padding: 35px 15px 45px;
@@ -91,20 +121,26 @@ body {
 }
 
 .events-hero > p:last-child {
+    max-width: 650px;
+    margin: auto;
     color: var(--muted);
     font-size: 16px;
     line-height: 1.7;
 }
 
-/* Statistics */
+/* ==========================================
+   STATISTICS
+========================================== */
+
 .event-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
     margin: 20px 0 75px;
 }
 
 .stat-card {
+    min-width: 0;
     background: var(--white);
     border: 1px solid #E8EAE4;
     border-radius: 18px;
@@ -130,7 +166,10 @@ body {
     font-weight: 600;
 }
 
-/* Events section */
+/* ==========================================
+   EVENTS SECTION
+========================================== */
+
 .events-section {
     animation: fadeUp 0.8s ease both;
 }
@@ -149,6 +188,7 @@ body {
 }
 
 .create-event-btn {
+    display: inline-block;
     background: var(--green);
     color: var(--white);
     text-decoration: none;
@@ -156,6 +196,7 @@ body {
     border-radius: 30px;
     font-size: 14px;
     font-weight: 700;
+    white-space: nowrap;
     transition: background 0.3s, transform 0.3s;
 }
 
@@ -164,14 +205,18 @@ body {
     transform: translateY(-3px);
 }
 
-/* Event cards */
+/* ==========================================
+   EVENT CARDS
+========================================== */
+
 .events-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
 .event-card {
+    min-width: 0;
     background: var(--white);
     border: 1px solid #E8EAE4;
     border-radius: 18px;
@@ -185,6 +230,7 @@ body {
 }
 
 .event-card img {
+    display: block;
     width: 100%;
     height: 190px;
     object-fit: cover;
@@ -192,6 +238,7 @@ body {
 
 .event-card-content {
     padding: 23px;
+    overflow-wrap: anywhere;
 }
 
 .event-category {
@@ -233,9 +280,11 @@ body {
 
 .event-card-actions a,
 .event-card-actions button {
+    display: inline-block;
     border: none;
     border-radius: 22px;
     padding: 10px 15px;
+    font-family: inherit;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
@@ -252,92 +301,10 @@ body {
     color: #B64A3D;
 }
 
-/* Empty state */
-.empty-state {
-    text-align: center;
-    padding: 55px 20px;
-    background: var(--white);
-    border-radius: 18px;
-    border: 1px dashed #C8D3CB;
-}
+/* ==========================================
+   EVENT STATUS
+========================================== */
 
-.empty-state h3 {
-    color: var(--green);
-    font-size: 23px;
-    margin-bottom: 12px;
-}
-
-.empty-state p {
-    color: var(--muted);
-    margin-bottom: 22px;
-}
-
-.empty-state a {
-    display: inline-block;
-    background: var(--green);
-    color: var(--white);
-    padding: 12px 20px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: 700;
-}
-
-.message {
-    margin-top: 20px;
-    text-align: center;
-    color: var(--green);
-}
-
-/* Animation */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Responsive */
-@media (max-width: 850px) {
-    .navbar {
-        flex-direction: column;
-        gap: 18px;
-        padding: 20px;
-    }
-
-    .navbar nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-}
-
-@media (max-width: 600px) {
-    .my-events-page {
-        width: 92%;
-        padding-top: 35px;
-    }
-
-    .event-stats {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        margin-bottom: 50px;
-    }
-
-    .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .section-heading h2 {
-        font-size: 25px;
-    }
-}
-
-/* Event status */
 .event-status {
     display: inline-block;
     padding: 6px 12px;
@@ -357,13 +324,17 @@ body {
     color: #B64A3D;
 }
 
-/* Close and reopen button */
+/* ==========================================
+   CLOSE / REOPEN BUTTON
+========================================== */
+
 .toggle-event-btn {
     background: #FCEBDD;
     color: #A65E2E;
     border: none;
     border-radius: 22px;
     padding: 10px 15px;
+    font-family: inherit;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -372,4 +343,379 @@ body {
 
 .toggle-event-btn:hover {
     background: #F5D5BB;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 55px 20px;
+    background: var(--white);
+    border-radius: 18px;
+    border: 1px dashed #C8D3CB;
+}
+
+.empty-state h3 {
+    color: var(--green);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.empty-state a {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.message {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (min-width: 951px) and (max-width: 1200px) {
+
+    .navbar {
+        padding: 14px 4%;
+    }
+
+    .navbar nav {
+        gap: 12px 15px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .my-events-page {
+        width: 92%;
+    }
+
+    .events-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .event-card-content {
+        padding: 19px;
+    }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 601px) and (max-width: 950px) {
+
+    .navbar {
+        justify-content: center;
+        padding: 13px 4%;
+        gap: 10px;
+    }
+
+    .navbar .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar nav {
+        width: 100%;
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .my-events-page {
+        width: 90%;
+        padding-top: 145px;
+    }
+
+    .events-hero {
+        padding-top: 25px;
+    }
+
+    .events-hero h1 {
+        font-size: 48px;
+    }
+
+    .event-stats {
+        gap: 15px;
+        margin-bottom: 55px;
+    }
+
+    .stat-card {
+        padding: 22px 14px;
+    }
+
+    .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .event-card-content {
+        padding: 19px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        justify-content: center;
+        padding: 12px 4%;
+        gap: 10px;
+    }
+
+    .navbar .logo {
+        width: 100%;
+        text-align: center;
+        font-size: 25px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        justify-content: center;
+        gap: 11px 14px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .my-events-page {
+        width: 92%;
+        padding-top: 140px;
+        padding-bottom: 60px;
+    }
+
+    .events-hero {
+        padding: 25px 5px 35px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .events-hero h1 {
+        font-size: 39px;
+    }
+
+    .events-hero > p:last-child {
+        font-size: 13px;
+    }
+
+    .event-stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin: 15px 0 50px;
+    }
+
+    .stat-card {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .stat-card h2 {
+        font-size: 30px;
+    }
+
+    .stat-card p {
+        font-size: 13px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .create-event-btn {
+        padding: 12px 19px;
+        font-size: 12px;
+    }
+
+    .events-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .event-card img {
+        height: 210px;
+    }
+
+    .event-card-content {
+        padding: 20px;
+    }
+
+    .event-card h3 {
+        font-size: 20px;
+    }
+
+    .event-card p {
+        font-size: 12px;
+    }
+
+    .event-card-actions {
+        gap: 9px;
+    }
+
+    .event-card-actions a,
+    .event-card-actions button,
+    .toggle-event-btn {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+
+    .empty-state {
+        padding: 40px 17px;
+    }
+
+    .empty-state h3 {
+        font-size: 21px;
+    }
+
+    .empty-state p {
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+    .navbar {
+        padding: 11px 3%;
+    }
+
+    .navbar .logo {
+        font-size: 23px;
+    }
+
+    .navbar nav {
+        gap: 10px 11px;
+    }
+
+    .navbar nav a {
+        font-size: 9px;
+    }
+
+    .my-events-page {
+        width: 94%;
+        padding-top: 135px;
+    }
+
+    .events-hero h1 {
+        font-size: 34px;
+    }
+
+    .events-hero > p:last-child {
+        font-size: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .event-card img {
+        height: 180px;
+    }
+
+    .event-card-content {
+        padding: 17px;
+    }
+
+    .event-card h3 {
+        font-size: 18px;
+    }
+
+    .event-card-actions {
+        gap: 7px;
+    }
+
+    .event-card-actions a,
+    .event-card-actions button,
+    .toggle-event-btn {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .events-hero,
+    .events-section {
+        animation: none !important;
+    }
+
+    .stat-card,
+    .event-card,
+    .create-event-btn,
+    .toggle-event-btn {
+        transition: none !important;
+    }
+
+    .stat-card:hover,
+    .event-card:hover,
+    .create-event-btn:hover {
+        transform: none;
+    }
 }
