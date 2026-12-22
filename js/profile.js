@@ -1,74 +1,16 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
-    // ==========================================
-    // 1. STORAGE KEYS
-    // ==========================================
-
-    const USERS_KEY = "kindlinkUsers";
-    const CURRENT_USER_KEY = "kindlinkCurrentUser";
-
-    // ==========================================
-    // 2. GET CURRENT USER
-    // ==========================================
-
-    function getCurrentUser() {
-        try {
-            return JSON.parse(
-                sessionStorage.getItem(CURRENT_USER_KEY) || "null"
-            );
-        } catch (error) {
-            console.error("Unable to read current user:", error);
-            return null;
-        }
-    }
-
-    let currentUser = getCurrentUser();
-
-    if (!currentUser) {
-        window.location.replace("login.html?next=profile.html");
+    // 1. CHECK SUPABASE
+    if (typeof supabaseClient === "undefined") {
+        console.error("Supabase is not connected.");
+        alert("Unable to connect to Supabase. Please refresh.");
         return;
     }
 
-    // ==========================================
-    // 3. GET LATEST REGISTERED USER DETAILS
-    // ==========================================
-
-    function getRegisteredUser() {
-        try {
-            const users = JSON.parse(
-                localStorage.getItem(USERS_KEY) || "[]"
-            );
-
-            if (!Array.isArray(users)) return null;
-
-            return users.find(user =>
-                String(user.id) === String(currentUser.id)
-            ) || null;
-
-        } catch (error) {
-            console.error("Unable to read registered users:", error);
-            return null;
-        }
-    }
-
-    const registeredUser = getRegisteredUser();
-
-    if (!registeredUser) {
-        alert("Account details could not be found. Please log in again.");
-        sessionStorage.removeItem(CURRENT_USER_KEY);
-        window.location.replace("login.html");
-        return;
-    }
-
-    // ==========================================
-    // 4. ELEMENT REFERENCES
-    // ==========================================
-
+    // 2. ELEMENT REFERENCES
     const elements = {
-
         avatar: document.getElementById("avatar"),
-
         sidebarName: document.getElementById("sidebarName"),
         sidebarEmail: document.getElementById("sidebarEmail"),
         accountBadge: document.getElementById("accountBadge"),
@@ -81,186 +23,129 @@ document.addEventListener("DOMContentLoaded", () => {
         accountType: document.getElementById("accountType"),
 
         ngoSection: document.getElementById("ngoSection"),
-
         organizationName: document.getElementById("organizationName"),
         registrationNumber: document.getElementById("registrationNumber"),
         organizationType: document.getElementById("organizationType"),
         address: document.getElementById("address"),
         organizationDescription: document.getElementById("organizationDescription"),
-
         verificationBadge: document.getElementById("verificationBadge"),
         documentName: document.getElementById("documentName"),
 
         logoutButton: document.getElementById("logoutBtn")
-
     };
 
-    // ==========================================
-    // 5. HELPER FUNCTIONS
-    // ==========================================
-
     function setValue(element, value) {
-        if (element) {
-            element.value = value || "";
-        }
+        if (element) element.value = value || "";
     }
 
     function setText(element, value) {
-        if (element) {
-            element.textContent = value || "";
-        }
+        if (element) element.textContent = value || "";
     }
 
-    // ==========================================
-    // 6. DISPLAY PERSONAL INFORMATION
-    // ==========================================
+    // 3. CHECK SUPABASE SESSION
+    try {
+        const { data: { user }, error: authError } =
+            await supabaseClient.auth.getUser();
 
-    function loadProfile() {
+        if (authError) throw authError;
 
-        const profile = registeredUser.profile || {};
-        const organization = registeredUser.organization || {};
+        if (!user) {
+            window.location.replace("login.html?next=profile.html");
+            return;
+        }
 
-        const name =
-            registeredUser.name ||
-            profile.name ||
-            "";
+        // 4. FETCH PROFILE FROM DATABASE
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("*")
+                .eq("id", user.id)
+                .single();
 
-        const email =
-            registeredUser.email ||
-            profile.email ||
-            "";
+        if (profileError) throw profileError;
 
-        const phone =
-            registeredUser.phone ||
-            profile.phone ||
-            "";
-
-        const isNGO = registeredUser.role === "ngo";
+        // 5. DISPLAY PERSONAL INFORMATION
+        const name = profile.full_name || "";
+        const userEmail = profile.email || user.email || "";
+        const phone = profile.phone || "";
+        const isNGO = profile.role === "ngo";
 
         const accountType = isNGO
             ? "NGO / Organization"
             : "Individual";
 
-        // Sidebar
         setText(elements.sidebarName, name);
-        setText(elements.sidebarEmail, email);
-
-        setText(
-            elements.avatar,
-            name.charAt(0).toUpperCase() || "U"
-        );
-
+        setText(elements.sidebarEmail, userEmail);
+        setText(elements.avatar, name.charAt(0).toUpperCase() || "U");
         setText(elements.accountBadge, accountType);
         setText(elements.sidebarRole, accountType);
 
-        // Registration date
-        if (registeredUser.createdAt) {
-            const date = new Date(registeredUser.createdAt);
-
-            setText(
-                elements.memberSince,
-                isNaN(date.getTime())
-                    ? "-"
-                    : date.toLocaleDateString("en-IN", {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric"
-                    })
-            );
-        } else {
-            setText(elements.memberSince, "-");
-        }
-
-        // Personal details
         setValue(elements.fullName, name);
-        setValue(elements.email, email);
+        setValue(elements.email, userEmail);
         setValue(elements.phone, phone);
         setValue(elements.accountType, accountType);
 
-        // ======================================
-        // 7. NGO INFORMATION
-        // ======================================
+        if (user.created_at) {
+            setText(
+                elements.memberSince,
+                new Date(user.created_at).toLocaleDateString("en-IN", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                })
+            );
+        }
 
+        // 6. NGO INFORMATION
         if (elements.ngoSection) {
             elements.ngoSection.hidden = !isNGO;
         }
 
         if (isNGO) {
+            setValue(elements.organizationName, profile.organization_name);
+            setValue(elements.registrationNumber, profile.registration_number);
+            setValue(elements.organizationType, profile.organization_type);
+            setValue(elements.address, profile.address);
+            setValue(elements.organizationDescription, profile.organization_description);
 
-            setValue(
-                elements.organizationName,
-                organization.name
-            );
-
-            setValue(
-                elements.registrationNumber,
-                organization.registrationNumber
-            );
-
-            setValue(
-                elements.organizationType,
-                organization.type
-            );
-
-            setValue(
-                elements.address,
-                profile.address
-            );
-
-            setValue(
-                elements.organizationDescription,
-                organization.description
-            );
-
-            const status =
-                organization.verificationStatus || "pending";
-
-            const formattedStatus =
-                status.charAt(0).toUpperCase() + status.slice(1);
+            const status = profile.verification_status || "pending";
 
             setText(
                 elements.verificationBadge,
-                formattedStatus === "Verified"
+                status === "verified"
                     ? "Verified"
-                    : formattedStatus === "Rejected"
+                    : status === "rejected"
                     ? "Verification Rejected"
                     : "Pending Verification"
             );
 
             setText(
                 elements.documentName,
-                organization.documentFileName ||
-                "No document information available"
+                profile.verification_document_path
+                    ? "Registration document uploaded"
+                    : "No document uploaded"
             );
         }
+
+    } catch (error) {
+        console.error("Profile loading error:", error);
+        alert("Unable to load your profile: " + error.message);
     }
 
-    // ==========================================
-    // 8. LOGOUT
-    // ==========================================
-
+    // 7. LOGOUT
     if (elements.logoutButton) {
+        elements.logoutButton.addEventListener("click", async () => {
+            if (!confirm("Are you sure you want to log out?")) return;
 
-        elements.logoutButton.addEventListener("click", () => {
+            const { error } = await supabaseClient.auth.signOut();
 
-            const confirmLogout = confirm(
-                "Are you sure you want to log out?"
-            );
-
-            if (!confirmLogout) return;
-
-            sessionStorage.removeItem(CURRENT_USER_KEY);
+            if (error) {
+                alert("Logout failed: " + error.message);
+                return;
+            }
 
             window.location.replace("login.html");
-
         });
-
     }
-
-    // ==========================================
-    // 9. INITIALIZE PROFILE
-    // ==========================================
-
-    loadProfile();
 
 });
