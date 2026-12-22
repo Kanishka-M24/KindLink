@@ -1,62 +1,60 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     const totalDonations = document.getElementById("totalDonations");
     const totalReports = document.getElementById("totalReports");
     const pendingReports = document.getElementById("pendingReports");
     const pendingNGOs = document.getElementById("pendingNGOs");
     const adminLogoutBtn = document.getElementById("adminLogoutBtn");
 
-    async function loadDashboard() {
-        try {
-            const response = await fetch("/api/admin/dashboard", {
-                method: "GET",
-                credentials: "include"
-            });
+    async function checkAdminAccess() {
+        const { data: { user }, error } =
+            await supabaseClient.auth.getUser();
 
-            if (response.status === 401 || response.status === 403) {
-                window.location.href = "admin-login.html";
-                return;
-            }
-
-            if (!response.ok) {
-                throw new Error("Unable to load dashboard.");
-            }
-
-            const data = await response.json();
-
-            totalDonations.textContent = data.totalDonations ?? 0;
-            totalReports.textContent = data.totalReports ?? 0;
-            pendingReports.textContent = data.pendingReports ?? 0;
-            pendingNGOs.textContent = data.pendingNGOs ?? 0;
-
-        } catch (error) {
-            console.error("Dashboard error:", error);
-
-            totalDonations.textContent = "—";
-            totalReports.textContent = "—";
-            pendingReports.textContent = "—";
-            pendingNGOs.textContent = "—";
+        if (error || !user) {
+            window.location.href = "admin-login.html";
+            return false;
         }
+
+        const { data: isAdmin, error: adminError } =
+            await supabaseClient.rpc("is_admin");
+
+        if (adminError || isAdmin !== true) {
+            await supabaseClient.auth.signOut();
+            window.location.href = "admin-login.html";
+            return false;
+        }
+
+        return true;
+    }
+
+    async function loadDashboard() {
+        const allowed = await checkAdminAccess();
+        if (!allowed) return;
+
+        // Statistics will be connected to Supabase next.
+        totalDonations.textContent = "—";
+        totalReports.textContent = "—";
+        pendingReports.textContent = "—";
+        pendingNGOs.textContent = "—";
     }
 
     async function logoutAdmin() {
         adminLogoutBtn.disabled = true;
         adminLogoutBtn.textContent = "Logging out...";
 
-        try {
-            await fetch("/api/admin/logout", {
-                method: "POST",
-                credentials: "include"
-            });
-        } catch (error) {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
             console.error("Logout error:", error);
-        } finally {
-            sessionStorage.removeItem("kindlinkAdminAuthenticated");
-            window.location.href = "admin-login.html";
+            adminLogoutBtn.disabled = false;
+            adminLogoutBtn.textContent = "Logout";
+            return;
         }
+
+        window.location.href = "admin-login.html";
     }
 
     adminLogoutBtn.addEventListener("click", logoutAdmin);
 
-    loadDashboard();
+    await loadDashboard();
 });
