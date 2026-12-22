@@ -82,13 +82,12 @@ a {
     }
 }
 
-/* =========================================
-   NAVBAR - FIXED AT TOP
-========================================= */
+/* NAVBAR */
 
 .navbar {
-    height: 85px;
     width: 100%;
+    height: 85px;
+    min-height: 85px;
     padding: 0 8%;
     display: flex;
     align-items: center;
@@ -96,19 +95,22 @@ a {
     border-bottom: 1px solid #ffffff12;
     background: rgba(16, 14, 28, .96);
     backdrop-filter: blur(20px);
-    position: fixed !important;
+    -webkit-backdrop-filter: blur(20px);
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 99999;
-    animation: none;
-    transform: none;
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
 }
 
 .logo {
     font-size: 29px;
     font-weight: 800;
     letter-spacing: -1.5px;
+    flex-shrink: 0;
 }
 
 .logo span {
@@ -117,13 +119,16 @@ a {
 
 .navbar nav {
     display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 35px;
 }
 
 .navbar nav a {
     color: var(--muted);
     font-size: 13px;
-    transition: .3s;
+    white-space: nowrap;
+    transition: color .3s;
 }
 
 .navbar nav a:hover {
@@ -135,7 +140,8 @@ a {
     border: 1px solid #ffffff35;
     border-radius: 30px;
     font-size: 12px;
-    transition: .4s;
+    flex-shrink: 0;
+    transition: .3s;
 }
 
 .nav-button span {
@@ -1240,9 +1246,10 @@ a {
 /* LAPTOP */
 
 @media (max-width: 1200px) {
+
     .navbar {
-        height: auto;
-        min-height: 85px;
+        height: 130px;
+        min-height: 130px;
         padding: 12px 4%;
         flex-direction: column;
         justify-content: center;
@@ -1250,7 +1257,8 @@ a {
     }
 
     .navbar nav {
-        display: flex !important;
+        width: 100%;
+        display: flex;
         justify-content: center;
         align-items: center;
         flex-wrap: wrap;
@@ -1266,11 +1274,11 @@ a {
     }
 
     body {
-        padding-top: 160px;
+        padding-top: 130px;
     }
 
     html {
-        scroll-padding-top: 175px;
+        scroll-padding-top: 145px;
     }
 
     .hero {
@@ -1312,13 +1320,15 @@ a {
 /* TABLET */
 
 @media (max-width: 750px) {
+
     .navbar {
-        padding: 12px 4%;
+        height: 155px;
+        min-height: 155px;
+        padding: 10px 4%;
         gap: 10px;
     }
 
     .navbar nav {
-        display: flex !important;
         width: 100%;
         justify-content: center;
         flex-wrap: wrap;
@@ -1330,11 +1340,11 @@ a {
     }
 
     body {
-        padding-top: 175px;
+        padding-top: 155px;
     }
 
     html {
-        scroll-padding-top: 190px;
+        scroll-padding-top: 170px;
     }
 
     .hero {
@@ -1425,8 +1435,11 @@ a {
 /* MOBILE */
 
 @media (max-width: 600px) {
+
     .navbar {
-        padding: 11px 4%;
+        height: 165px;
+        min-height: 165px;
+        padding: 10px 4%;
         gap: 9px;
     }
 
@@ -1448,7 +1461,11 @@ a {
     }
 
     body {
-        padding-top: 180px;
+        padding-top: 165px;
+    }
+
+    html {
+        scroll-padding-top: 180px;
     }
 
     .hero {
@@ -1603,7 +1620,10 @@ a {
 /* SMALL MOBILE */
 
 @media (max-width: 480px) {
+
     .navbar {
+        height: 175px;
+        min-height: 175px;
         padding: 10px 3%;
         gap: 9px;
     }
@@ -1626,7 +1646,11 @@ a {
     }
 
     body {
-        padding-top: 180px;
+        padding-top: 175px;
+    }
+
+    html {
+        scroll-padding-top: 190px;
     }
 
     .hero {
@@ -1706,7 +1730,10 @@ a {
 /* EXTRA SMALL MOBILE */
 
 @media (max-width: 380px) {
+
     .navbar {
+        height: 185px;
+        min-height: 185px;
         padding: 10px 3%;
     }
 
@@ -1725,6 +1752,10 @@ a {
 
     body {
         padding-top: 185px;
+    }
+
+    html {
+        scroll-padding-top: 200px;
     }
 
     .hero-title {
