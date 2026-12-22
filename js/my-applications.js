@@ -1,9 +1,7 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
-    const APPLICATIONS_KEY = "kindlinkVolunteerApplications";
-    const EVENTS_KEY = "kindlinkVolunteeringEvents";
-
+    // 1. HTML ELEMENTS
     const applicationsGrid = document.getElementById("applicationsGrid");
     const emptyApplications = document.getElementById("emptyApplications");
 
@@ -15,42 +13,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const filterButtons = document.querySelectorAll("[data-filter]");
 
     let activeFilter = "all";
+    let myApplications = [];
 
-    function getCurrentUser() {
-        try {
-            return JSON.parse(
-                sessionStorage.getItem("kindlinkCurrentUser") || "null"
-            );
-        } catch (error) {
-            return null;
-        }
+    // 2. CHECK LOGIN
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.href = "login.html";
+        return;
     }
 
-    function readStorage(key) {
-        try {
-            const data = JSON.parse(localStorage.getItem(key) || "[]");
-            return Array.isArray(data) ? data : [];
-        } catch (error) {
-            return [];
-        }
-    }
-
-    function getMyApplications() {
-        const user = getCurrentUser();
-
-        if (!user) return [];
-
-        return readStorage(APPLICATIONS_KEY).filter(application =>
-            String(application.userId) === String(user.id)
-        );
-    }
-
+    // 3. FORMAT DATE
     function formatDate(dateString) {
         if (!dateString) return "Date unavailable";
 
         const date = new Date(dateString);
 
-        if (Number.isNaN(date.getTime())) return "Date unavailable";
+        if (Number.isNaN(date.getTime())) {
+            return "Date unavailable";
+        }
 
         return date.toLocaleDateString("en-IN", {
             day: "numeric",
@@ -59,74 +41,85 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // 4. UPDATE STATISTICS
     function updateStatistics(applications) {
         totalApplications.textContent = applications.length;
 
         pendingApplications.textContent =
-            applications.filter(app => app.status === "pending").length;
+            applications.filter(app => app.application_status === "pending").length;
 
         approvedApplications.textContent =
-            applications.filter(app => app.status === "approved").length;
+            applications.filter(app => app.application_status === "approved").length;
 
         rejectedApplications.textContent =
-            applications.filter(app => app.status === "rejected").length;
+            applications.filter(app => app.application_status === "rejected").length;
     }
 
-    function createApplicationCard(application, events) {
+    // 5. CREATE APPLICATION CARD
+    function createApplicationCard(application) {
         const card = document.createElement("article");
         card.className = "application-card";
 
-        const event = events.find(item =>
-            String(item.id) === String(application.eventId)
-        );
-
         const category = document.createElement("span");
         category.className = "application-category";
-        category.textContent = event?.eventCategory || "Volunteering";
+        category.textContent = application.category || "Volunteering";
 
         const title = document.createElement("h3");
-        title.textContent = application.eventTitle || "Volunteering Event";
+        title.textContent = application.event_title || "Volunteering Event";
 
         const organization = document.createElement("p");
         organization.textContent =
             "Organization: " +
-            (application.organizationName || "Not available");
+            (application.organization_name || "Not available");
+
+        const location = document.createElement("p");
+        location.textContent =
+            "Location: " + (application.location || "Not available");
 
         const appliedDate = document.createElement("p");
         appliedDate.textContent =
-            "Applied on: " + formatDate(application.appliedAt);
+            "Applied on: " + formatDate(application.applied_at);
 
         const eventDate = document.createElement("p");
         eventDate.textContent =
-            "Event date: " + formatDate(event?.eventDate);
+            "Event date: " + formatDate(application.event_date);
 
         const status = document.createElement("span");
+        const applicationStatus = application.application_status || "pending";
+
         status.className =
             "application-status " +
-            (["pending", "approved", "rejected"].includes(application.status)
-                ? application.status
+            (["pending", "approved", "rejected"].includes(applicationStatus)
+                ? applicationStatus
                 : "pending");
 
         status.textContent =
-            application.status === "approved"
+            applicationStatus === "approved"
                 ? "Approved ✓"
-                : application.status === "rejected"
+                : applicationStatus === "rejected"
                     ? "Rejected"
                     : "Pending Review";
 
-        card.append(category, title, organization, appliedDate, eventDate, status);
+        card.append(
+            category,
+            title,
+            organization,
+            location,
+            appliedDate,
+            eventDate,
+            status
+        );
 
         return card;
     }
 
+    // 6. RENDER APPLICATIONS
     function renderApplications() {
-        const applications = getMyApplications();
-        const events = readStorage(EVENTS_KEY);
+        updateStatistics(myApplications);
 
-        updateStatistics(applications);
-
-        const filteredApplications = applications.filter(application =>
-            activeFilter === "all" || application.status === activeFilter
+        const filteredApplications = myApplications.filter(application =>
+            activeFilter === "all" ||
+            application.application_status === activeFilter
         );
 
         applicationsGrid.innerHTML = "";
@@ -137,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const heading = emptyApplications.querySelector("h3");
             const description = emptyApplications.querySelector("p");
 
-            if (applications.length === 0) {
+            if (myApplications.length === 0) {
                 heading.textContent = "No Applications Yet";
                 description.textContent =
                     "You haven't applied for any volunteering opportunities.";
@@ -152,16 +145,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
         emptyApplications.hidden = true;
 
-        filteredApplications
-            .slice()
-            .reverse()
-            .forEach(application => {
-                applicationsGrid.appendChild(
-                    createApplicationCard(application, events)
-                );
-            });
+        filteredApplications.forEach(application => {
+            applicationsGrid.appendChild(
+                createApplicationCard(application)
+            );
+        });
     }
 
+    // 7. LOAD APPLICATIONS FROM SUPABASE
+    async function loadApplications() {
+        const { data, error } = await supabaseClient.rpc(
+            "get_my_volunteer_applications_v2"
+        );
+
+        if (error) {
+            console.error("Applications loading error:", error);
+            alert("Unable to load your applications. Please refresh the page.");
+            return;
+        }
+
+        myApplications = data || [];
+        renderApplications();
+    }
+
+    // 8. FILTER BUTTONS
     filterButtons.forEach(button => {
         button.addEventListener("click", () => {
             activeFilter = button.dataset.filter;
@@ -176,16 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    const currentUser = getCurrentUser();
-
-    if (!currentUser) {
-        alert("Please sign in to view your applications.");
-        window.location.href = "login.html";
-        return;
-    }
-
-    renderApplications();
-
-    window.addEventListener("storage", renderApplications);
+    // 9. INITIAL LOAD
+    await loadApplications();
 
 });
