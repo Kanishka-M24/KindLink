@@ -19,6 +19,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -28,6 +29,7 @@ body {
     font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
     position: relative;
+    padding-top: 85px;
 }
 
 a {
@@ -80,19 +82,25 @@ a {
     }
 }
 
-/* NAVBAR */
+/* NAVBAR - FIXED AT TOP */
 
 .navbar {
     height: 85px;
+    width: 100%;
     padding: 0 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     border-bottom: 1px solid #ffffff12;
-    background: rgba(16, 14, 28, .75);
+    background: rgba(16, 14, 28, .92);
     backdrop-filter: blur(20px);
-    position: relative;
-    z-index: 10;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+
     animation: navSlide .9s ease both;
 }
 
@@ -680,167 +688,7 @@ a {
     }
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 1000px) {
-    .hero {
-        gap: 35px;
-        padding-left: 6%;
-        padding-right: 6%;
-    }
-
-    .hero-title {
-        font-size: 58px;
-    }
-
-    .hero-image-container {
-        height: 430px;
-    }
-
-    .floating-one {
-        left: -25px;
-    }
-
-    .floating-two {
-        right: -20px;
-    }
-}
-
-@media (max-width: 750px) {
-    .navbar {
-        padding: 0 5%;
-    }
-
-    .navbar nav {
-        display: none;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 65px 7% 80px;
-        gap: 55px;
-    }
-
-    .hero-content {
-        text-align: center;
-    }
-
-    .hero-title {
-        font-size: clamp(48px, 10vw, 68px);
-    }
-
-    .hero-description {
-        margin: auto;
-    }
-
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .hero-bottom-note {
-        justify-content: center;
-        margin-top: 45px;
-    }
-
-    .hero-visual {
-        max-width: 470px;
-        width: 90%;
-    }
-
-    .hero-image-container {
-        height: 440px;
-    }
-
-    .floating-one {
-        left: -35px;
-    }
-
-    .floating-two {
-        right: -35px;
-    }
-}
-
-@media (max-width: 480px) {
-    .navbar {
-        height: 72px;
-    }
-
-    .logo {
-        font-size: 25px;
-    }
-
-    .nav-button {
-        padding: 11px 13px;
-        font-size: 10px;
-    }
-
-    .hero {
-        padding-top: 55px;
-    }
-
-    .hero-label {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .hero-title {
-        font-size: 46px;
-    }
-
-    .hero-description {
-        font-size: 12px;
-    }
-
-    .hero-image-container {
-        height: 360px;
-        border-radius: 150px 150px 15px 15px;
-    }
-
-    .floating-element {
-        padding: 11px;
-        gap: 7px;
-    }
-
-    .floating-element > span {
-        font-size: 19px;
-    }
-
-    .floating-element strong {
-        font-size: 10px;
-    }
-
-    .floating-element small {
-        font-size: 8px;
-    }
-
-    .floating-one {
-        left: -25px;
-    }
-
-    .floating-two {
-        right: -25px;
-    }
-
-    .hero-caption {
-        width: 100%;
-    }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-    }
-}
-/* =========================================
-   ORGANIZATION EVENT SECTIONS
-========================================= */
+/* ORGANIZATION EVENT SECTIONS */
 
 .host-section,
 .events-section {
@@ -992,7 +840,7 @@ a {
     border-radius: 20px;
     background: rgba(28, 25, 43, .85);
     box-shadow: 0 25px 80px #0003;
-    scroll-margin-top: 35px;
+    scroll-margin-top: 100px;
     animation: fadeUp 1s both;
 }
 
@@ -1146,18 +994,27 @@ a {
 }
 
 .form-message {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 13px;
+    display: none;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 14px;
     line-height: 1.7;
+    text-align: center;
 }
 
 .form-message.success {
-    color: #8fe3b0;
+    display: block;
+    background: rgba(60, 180, 120, 0.12);
+    border: 1px solid rgba(60, 180, 120, 0.4);
+    color: #65dba1;
 }
 
 .form-message.error {
-    color: #ff9a9a;
+    display: block;
+    background: rgba(255, 90, 90, 0.12);
+    border: 1px solid rgba(255, 90, 90, 0.4);
+    color: #ff9292;
 }
 
 /* EXPLORE EVENTS */
@@ -1229,7 +1086,7 @@ a {
 
 .event-card-image {
     width: 100%;
-    height: 210px;
+    height: 220px;
     object-fit: cover;
     display: block;
     background: linear-gradient(135deg, #302747, #171322);
@@ -1240,7 +1097,8 @@ a {
     transform: scale(1.05);
 }
 
-.event-card-image-wrap {
+.event-card-image-wrap,
+.event-image-wrapper {
     overflow: hidden;
     position: relative;
 }
@@ -1249,13 +1107,12 @@ a {
     position: absolute;
     left: 15px;
     top: 15px;
-    padding: 8px 13px;
-    border: 1px solid #ffffff30;
+    padding: 7px 13px;
     border-radius: 30px;
-    background: #171322d9;
-    color: var(--orange);
-    font-size: 10px;
-    font-weight: 700;
+    background: rgba(25, 20, 42, 0.85);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .event-card-content {
@@ -1271,25 +1128,29 @@ a {
 }
 
 .event-organization {
-    color: var(--orange);
-    font-size: 11px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
+    color: #c3a5ff;
+    font-size: 13px;
 }
 
 .event-description {
     color: var(--muted);
     font-size: 12px;
     line-height: 1.8;
+    margin-bottom: 18px;
     min-height: 65px;
     overflow-wrap: anywhere;
 }
 
 .event-details {
-    display: grid;
-    gap: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 20px;
+    margin-bottom: 15px;
     padding-top: 18px;
     border-top: 1px solid #ffffff15;
+    font-size: 13px;
 }
 
 .event-detail {
@@ -1312,8 +1173,11 @@ a {
     border-radius: 8px;
     background: #a98aff10;
     color: #d9c9ff;
-    font-size: 11px;
+    font-size: 13px;
+    font-weight: 600;
 }
+
+/* EMPTY EVENTS */
 
 .empty-events {
     display: none;
@@ -1350,6 +1214,52 @@ a {
     font-weight: 700;
 }
 
+/* JOIN EVENT BUTTON */
+
+.join-event-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #a98aff, #ffad75);
+    color: #171326;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.join-event-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(169, 138, 255, 0.3);
+}
+
+.join-event-button:disabled {
+    background: #514b63;
+    color: #ffffff;
+    cursor: not-allowed;
+    opacity: 0.8;
+    transform: none;
+}
+
+/* KINDLINK VOLUNTEERING ACCESS & FORM STATES */
+
+[hidden] {
+    display: none !important;
+}
+
+.form-group input[readonly],
+.form-group select:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+    border-color: #a98aff55;
+}
+
 /* FOOTER */
 
 .volunteer-footer {
@@ -1377,6 +1287,30 @@ a {
 
 /* RESPONSIVE */
 
+@media (max-width: 1000px) {
+    .hero {
+        gap: 35px;
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero-title {
+        font-size: 58px;
+    }
+
+    .hero-image-container {
+        height: 430px;
+    }
+
+    .floating-one {
+        left: -25px;
+    }
+
+    .floating-two {
+        right: -20px;
+    }
+}
+
 @media (max-width: 900px) {
     .events-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1393,8 +1327,56 @@ a {
 }
 
 @media (max-width: 750px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
     .navbar nav {
         display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 7% 80px;
+        gap: 55px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: clamp(48px, 10vw, 68px);
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-bottom-note {
+        justify-content: center;
+        margin-top: 45px;
+    }
+
+    .hero-visual {
+        max-width: 470px;
+        width: 90%;
+    }
+
+    .hero-image-container {
+        height: 440px;
+    }
+
+    .floating-one {
+        left: -35px;
+    }
+
+    .floating-two {
+        right: -35px;
     }
 
     .host-card {
@@ -1440,6 +1422,74 @@ a {
 }
 
 @media (max-width: 480px) {
+    .navbar {
+        height: 72px;
+    }
+
+    body {
+        padding-top: 72px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-button {
+        padding: 11px 13px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .hero-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .hero-title {
+        font-size: 46px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .hero-image-container {
+        height: 360px;
+        border-radius: 150px 150px 15px 15px;
+    }
+
+    .floating-element {
+        padding: 11px;
+        gap: 7px;
+    }
+
+    .floating-element > span {
+        font-size: 19px;
+    }
+
+    .floating-element strong {
+        font-size: 10px;
+    }
+
+    .floating-element small {
+        font-size: 8px;
+    }
+
+    .floating-one {
+        left: -25px;
+    }
+
+    .floating-two {
+        right: -25px;
+    }
+
+    .hero-caption {
+        width: 100%;
+    }
+
     .host-section,
     .events-section {
         padding: 70px 6%;
@@ -1463,171 +1513,15 @@ a {
     }
 }
 
-/* ==========================================
-   JOIN EVENT BUTTON
-========================================== */
+/* ACCESSIBILITY */
 
-.join-event-button {
-    width: 100%;
-    margin-top: 20px;
-    padding: 14px 20px;
-
-    border: none;
-    border-radius: 12px;
-
-    background: linear-gradient(
-        120deg,
-        #a98aff,
-        #ffad75
-    );
-
-    color: #171326;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        opacity 0.3s ease;
-}
-
-.join-event-button:hover:not(:disabled) {
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 8px 25px rgba(169, 138, 255, 0.3);
-}
-
-.join-event-button:disabled {
-    background: #514b63;
-    color: #ffffff;
-
-    cursor: not-allowed;
-    opacity: 0.8;
-}
-
-
-/* ==========================================
-   FORM MESSAGES
-========================================== */
-
-.form-message {
-    display: none;
-    margin-top: 18px;
-    padding: 14px 18px;
-    border-radius: 10px;
-    font-size: 14px;
-}
-
-.form-message.success {
-    display: block;
-    background: rgba(60, 180, 120, 0.12);
-    border: 1px solid rgba(60, 180, 120, 0.4);
-    color: #65dba1;
-}
-
-.form-message.error {
-    display: block;
-    background: rgba(255, 90, 90, 0.12);
-    border: 1px solid rgba(255, 90, 90, 0.4);
-    color: #ff9292;
-}
-
-
-/* ==========================================
-   EVENT IMAGE
-========================================== */
-
-.event-image-wrapper {
-    position: relative;
-    overflow: hidden;
-}
-
-.event-card-image {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    display: block;
-}
-
-.event-category {
-    position: absolute;
-    left: 15px;
-    top: 15px;
-    padding: 7px 13px;
-    border-radius: 30px;
-    background: rgba(25, 20, 42, 0.85);
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.event-card-content {
-    padding: 22px;
-}
-
-.event-card-content h3 {
-    margin-bottom: 10px;
-}
-
-.event-organization {
-    margin-bottom: 12px;
-    color: #c3a5ff;
-    font-size: 13px;
-}
-
-.event-description {
-    margin-bottom: 18px;
-    line-height: 1.7;
-}
-
-.event-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 15px;
-    font-size: 13px;
-}
-
-.event-volunteers {
-    font-size: 13px;
-    font-weight: 600;
-    margin-top: 12px;
-}
-
-/* =========================================
-   KINDLINK VOLUNTEERING ACCESS & FORM STATES
-========================================= */
-
-[hidden] {
-    display: none !important;
-}
-
-.form-group input[readonly],
-.form-group select:disabled {
-    opacity: 0.75;
-    cursor: not-allowed;
-    border-color: #a98aff55;
-}
-
-.join-event-button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.form-message {
-    display: none;
-}
-
-.form-message.success {
-    color: #8de0b0;
-}
-
-.form-message.error {
-    color: #ff9d9d;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
 }
