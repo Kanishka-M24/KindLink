@@ -393,3 +393,163 @@ body {
         flex-direction: column;
     }
 }
+
+/* Additional Responsive Improvements */
+
+/* Tablet */
+@media (max-width: 900px) {
+    .admin-main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar-nav {
+        margin-top: 22px;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-nav a {
+        flex: 0 1 auto;
+    }
+
+    .logout-btn {
+        margin-top: 20px;
+        max-width: 150px;
+    }
+
+    .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .admin-sidebar {
+        padding: 22px 16px;
+    }
+
+    .sidebar-brand h2 {
+        font-size: 27px;
+    }
+
+    .sidebar-nav {
+        gap: 7px;
+    }
+
+    .sidebar-nav a {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    .admin-main {
+        padding: 25px 15px;
+    }
+
+    .page-header {
+        margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+        line-height: 1.3;
+    }
+
+    .page-header p:last-child {
+        line-height: 1.6;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        min-width: 0;
+        padding: 15px 12px;
+    }
+
+    .stat-card span {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .events-section {
+        padding: 17px 13px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .section-heading {
+        gap: 13px;
+    }
+
+    .refresh-btn {
+        width: 100%;
+    }
+
+    .filter-area input,
+    .filter-area select {
+        width: 100%;
+        min-width: 0;
+        font-size: 14px;
+    }
+
+    .events-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .event-card img {
+        height: 180px;
+    }
+
+    .event-content {
+        padding: 16px;
+    }
+
+    .event-content h3 {
+        font-size: 19px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+    .admin-main {
+        padding: 22px 11px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .events-section {
+        padding: 14px 10px;
+    }
+
+    .sidebar-nav a {
+        font-size: 11px;
+        padding: 8px;
+    }
+}
