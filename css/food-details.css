@@ -420,3 +420,273 @@ body {
     color: #ffffff;
     transform: translateY(-2px);
 }
+
+/* =========================================
+   FOOD DETAILS — RESPONSIVE REFINEMENTS
+========================================= */
+
+/* TABLETS */
+@media (min-width: 601px) and (max-width: 850px) {
+    .navbar {
+        height: auto;
+        min-height: 85px;
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .details-container {
+        width: 90%;
+    }
+
+    .details-layout {
+        gap: 30px;
+    }
+
+    .food-image-section {
+        height: 450px;
+    }
+
+    .food-information h2 {
+        font-size: 34px;
+    }
+
+    .food-info-grid {
+        gap: 15px;
+    }
+
+    .info-item {
+        padding: 17px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 16px 5%;
+        gap: 14px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .navbar nav {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 13px 20px;
+    }
+
+    .navbar nav a,
+    .back-link {
+        font-size: 11px;
+    }
+
+    .page-heading {
+        padding: 45px 6% 35px;
+    }
+
+    .eyebrow,
+    .section-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .page-heading h1 {
+        font-size: clamp(35px, 9vw, 45px);
+    }
+
+    .page-heading > p:last-child {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .details-container {
+        width: 90%;
+        margin-bottom: 65px;
+    }
+
+    .details-layout {
+        gap: 28px;
+    }
+
+    .food-image-section {
+        height: auto;
+        aspect-ratio: 4 / 4.2;
+        min-height: 260px;
+        max-height: 420px;
+    }
+
+    .status-badge {
+        top: 14px;
+        left: 14px;
+        padding: 9px 13px;
+        font-size: 9px;
+    }
+
+    .food-information {
+        padding: 0;
+    }
+
+    .food-information h2 {
+        font-size: clamp(27px, 7vw, 33px);
+        overflow-wrap: anywhere;
+    }
+
+    .food-description {
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 22px;
+    }
+
+    .food-info-grid {
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .info-item {
+        padding: 15px 12px;
+    }
+
+    .info-item span,
+    .pickup-information span {
+        font-size: 9px;
+        letter-spacing: .7px;
+    }
+
+    .info-item strong {
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .pickup-information {
+        padding: 18px;
+        margin-bottom: 24px;
+    }
+
+    .pickup-information p {
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .pickup-information small {
+        font-size: 10px;
+    }
+
+    .donor-section {
+        padding: 22px 0;
+    }
+
+    .donor-section h3 {
+        font-size: 23px;
+        overflow-wrap: anywhere;
+    }
+
+    #organizationDetails {
+        overflow-wrap: anywhere;
+    }
+
+    .request-area {
+        margin-top: 23px;
+    }
+
+    .request-button {
+        padding: 16px 12px;
+        font-size: 11px;
+    }
+
+    .report-concern-link {
+        width: 100%;
+        padding: 12px 10px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .request-note,
+    .request-message {
+        font-size: 10px;
+    }
+
+    .message {
+        padding: 55px 15px;
+        font-size: 13px;
+    }
+
+    .footer {
+        padding: 35px 6%;
+    }
+
+    .footer p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .navbar nav {
+        gap: 12px 15px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .back-link {
+        font-size: 10px;
+    }
+
+    .page-heading {
+        padding-top: 38px;
+    }
+
+    .details-container {
+        width: 92%;
+    }
+
+    .food-image-section {
+        min-height: 240px;
+    }
+
+    .food-info-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .info-item {
+        padding: 14px;
+    }
+
+    .pickup-information {
+        padding: 15px;
+    }
+
+    .request-button {
+        letter-spacing: 1px;
+    }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
