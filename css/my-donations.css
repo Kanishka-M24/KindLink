@@ -1,4 +1,8 @@
 
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -15,24 +19,47 @@
     --white: #FFFFFF;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: "DM Sans", Arial, sans-serif;
     background: var(--cream);
     color: var(--text);
 }
 
-/* Navbar */
+
+/* ==========================================
+   NAVBAR — FIXED HEADER
+========================================== */
+
 .navbar {
+    width: 100%;
     min-height: 76px;
-    padding: 0 7%;
+    height: auto;
+    padding: 15px 5%;
+
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+
     background: var(--white);
-    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.08);
 }
 
 .logo {
+    display: block;
+    flex-shrink: 0;
+
     color: var(--green);
     font-size: 27px;
     font-weight: 800;
@@ -42,15 +69,23 @@ body {
 
 .navbar nav {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
 }
 
 .navbar nav a {
+    display: inline-block;
+    visibility: visible;
+    white-space: nowrap;
+
     color: var(--text);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
+
     transition: color 0.3s;
 }
 
@@ -58,14 +93,24 @@ body {
     color: var(--orange);
 }
 
-/* Main layout */
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
 .my-donations-page {
     width: min(1180px, 88%);
     margin: auto;
-    padding: 60px 0 90px;
+
+    /* Space for fixed navbar */
+    padding: 115px 0 90px;
 }
 
-/* Hero */
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
 .donations-hero {
     text-align: center;
     padding: 35px 15px 45px;
@@ -96,7 +141,11 @@ body {
     line-height: 1.7;
 }
 
-/* Statistics */
+
+/* ==========================================
+   DONATION STATISTICS
+========================================== */
+
 .donation-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -110,6 +159,7 @@ body {
     border-radius: 18px;
     padding: 27px 15px;
     text-align: center;
+
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -130,7 +180,11 @@ body {
     font-weight: 600;
 }
 
-/* Donation section */
+
+/* ==========================================
+   DONATION SECTION
+========================================== */
+
 .donations-section {
     animation: fadeUp 0.8s ease both;
 }
@@ -149,6 +203,7 @@ body {
 }
 
 .add-donation-btn {
+    display: inline-block;
     background: var(--green);
     color: var(--white);
     text-decoration: none;
@@ -156,6 +211,7 @@ body {
     border-radius: 30px;
     font-size: 14px;
     font-weight: 700;
+
     transition: background 0.3s, transform 0.3s;
 }
 
@@ -164,7 +220,11 @@ body {
     transform: translateY(-3px);
 }
 
-/* Search and filters */
+
+/* ==========================================
+   SEARCH AND FILTERS
+========================================== */
+
 .donation-controls {
     display: flex;
     justify-content: space-between;
@@ -177,9 +237,11 @@ body {
 .donation-controls input {
     width: min(350px, 100%);
     padding: 13px 17px;
+
     border: 1px solid #DDE4DC;
     border-radius: 25px;
     outline: none;
+
     background: var(--white);
     font-size: 14px;
 }
@@ -198,11 +260,14 @@ body {
     padding: 10px 17px;
     border: 1px solid #DDE4DC;
     border-radius: 25px;
+
     background: var(--white);
     color: var(--text);
+
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+
     transition: 0.3s;
 }
 
@@ -213,7 +278,11 @@ body {
     color: var(--white);
 }
 
-/* Donation cards */
+
+/* ==========================================
+   DONATION CARDS
+========================================== */
+
 .donations-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -221,10 +290,12 @@ body {
 }
 
 .donation-card {
+    min-width: 0;
     background: var(--white);
     border: 1px solid #E8EAE4;
     border-radius: 18px;
     overflow: hidden;
+
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -234,6 +305,7 @@ body {
 }
 
 .donation-card img {
+    display: block;
     width: 100%;
     height: 190px;
     object-fit: cover;
@@ -260,6 +332,7 @@ body {
     display: inline-block;
     padding: 7px 13px;
     border-radius: 20px;
+
     font-size: 11px;
     font-weight: 800;
     margin-bottom: 14px;
@@ -281,10 +354,15 @@ body {
     color: #4C5E9B;
 }
 
-/* Empty state */
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
 .empty-state {
     text-align: center;
     padding: 55px 20px;
+
     background: var(--white);
     border-radius: 18px;
     border: 1px dashed #C8D3CB;
@@ -318,7 +396,11 @@ body {
     color: var(--green);
 }
 
-/* Animation */
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
 @keyframes fadeUp {
     from {
         opacity: 0;
@@ -331,80 +413,23 @@ body {
     }
 }
 
-/* Responsive */
-@media (max-width: 950px) {
-    .donation-stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .navbar {
-        flex-direction: column;
-        gap: 18px;
-        padding: 20px;
-    }
-
-    .navbar nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-}
-
-@media (max-width: 600px) {
-    .my-donations-page {
-        width: 92%;
-        padding-top: 35px;
-    }
-
-    .donation-stats {
-        gap: 12px;
-        margin-bottom: 50px;
-    }
-
-    .stat-card {
-        padding: 22px 10px;
-    }
-
-    .stat-card h2 {
-        font-size: 28px;
-    }
-
-    .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .section-heading h2 {
-        font-size: 25px;
-    }
-
-    .donation-controls {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .donation-controls input {
-        width: 100%;
-    }
-}
 
 /* ==========================================
-   MY DONATIONS — RESPONSIVE REFINEMENTS
+   LAPTOP
 ========================================== */
 
-/* LAPTOP */
 @media (min-width: 951px) and (max-width: 1200px) {
 
     .navbar {
-        padding: 0 5%;
+        padding: 15px 4%;
     }
 
     .navbar nav {
-        gap: 18px;
+        gap: 12px 16px;
     }
 
     .navbar nav a {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .my-donations-page {
@@ -421,26 +446,32 @@ body {
 }
 
 
-/* TABLET */
+/* ==========================================
+   TABLET
+========================================== */
+
 @media (min-width: 601px) and (max-width: 950px) {
 
     .navbar {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        padding: 18px 5%;
-        gap: 15px;
+        justify-content: center;
+        padding: 15px 4%;
+        gap: 12px;
+    }
+
+    .navbar .logo {
+        width: 100%;
+        text-align: center;
     }
 
     .navbar nav {
         width: 100%;
         justify-content: center;
-        gap: 20px;
+        gap: 12px 20px;
     }
 
     .my-donations-page {
         width: 90%;
-        padding-top: 45px;
+        padding-top: 145px;
     }
 
     .donations-hero {
@@ -481,35 +512,37 @@ body {
 }
 
 
-/* MOBILE */
+/* ==========================================
+   MOBILE
+========================================== */
+
 @media (max-width: 600px) {
 
     .navbar {
-        flex-direction: column;
-        align-items: center;
-        padding: 17px 5%;
-        gap: 14px;
+        justify-content: center;
+        padding: 13px 4%;
+        gap: 10px;
     }
 
-    .logo {
+    .navbar .logo {
+        width: 100%;
+        text-align: center;
         font-size: 25px;
     }
 
     .navbar nav {
         width: 100%;
-        display: flex;
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 18px;
+        gap: 11px 15px;
     }
 
     .navbar nav a {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .my-donations-page {
         width: 92%;
-        padding: 30px 0 60px;
+        padding: 145px 0 60px;
     }
 
     .donations-hero {
@@ -551,6 +584,8 @@ body {
     }
 
     .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
         gap: 15px;
         margin-bottom: 22px;
     }
@@ -565,6 +600,8 @@ body {
     }
 
     .donation-controls {
+        align-items: stretch;
+        flex-direction: column;
         gap: 15px;
         margin-bottom: 23px;
     }
@@ -587,10 +624,6 @@ body {
     .donations-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 18px;
-    }
-
-    .donation-card {
-        min-width: 0;
     }
 
     .donation-card img {
@@ -623,27 +656,31 @@ body {
 }
 
 
-/* SMALL MOBILE */
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
 @media (max-width: 380px) {
 
     .navbar {
-        padding: 15px 4%;
+        padding: 12px 3%;
     }
 
-    .logo {
+    .navbar .logo {
         font-size: 23px;
     }
 
     .navbar nav {
-        gap: 11px 14px;
+        gap: 10px 12px;
     }
 
     .navbar nav a {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .my-donations-page {
         width: 93%;
+        padding-top: 140px;
     }
 
     .donations-hero h1 {
@@ -693,7 +730,10 @@ body {
 }
 
 
-/* ACCESSIBILITY */
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
 @media (prefers-reduced-motion: reduce) {
 
     .donations-hero,
@@ -712,99 +752,8 @@ body {
     .add-donation-btn:hover {
         transform: none;
     }
-}
 
-/* MY DONATIONS — HEADER FIX */
-
-.navbar {
-    width: 100%;
-    min-height: 76px;
-    height: auto;
-    padding: 15px 5%;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    position: relative;
-    z-index: 1000;
-    background: #FFFFFF;
-}
-
-.navbar .logo {
-    display: block;
-    flex-shrink: 0;
-}
-
-.navbar nav {
-    display: flex !important;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px 22px;
-}
-
-.navbar nav a {
-    display: inline-block;
-    visibility: visible;
-    white-space: nowrap;
-    font-size: 13px;
-}
-
-/* TABLET */
-@media (max-width: 950px) {
-    .navbar {
-        justify-content: center;
-        padding: 17px 4%;
-    }
-
-    .navbar .logo {
-        width: 100%;
-        text-align: center;
-    }
-
-    .navbar nav {
-        width: 100%;
-        justify-content: center;
-        gap: 13px 20px;
-    }
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-    .navbar {
-        padding: 16px 4%;
-        gap: 13px;
-    }
-
-    .navbar .logo {
-        font-size: 25px;
-    }
-
-    .navbar nav {
-        width: 100%;
-        justify-content: center;
-        gap: 12px 16px;
-    }
-
-    .navbar nav a {
-        font-size: 11px;
-    }
-}
-
-/* SMALL MOBILE */
-@media (max-width: 380px) {
-    .navbar {
-        padding: 14px 3%;
-    }
-
-    .navbar nav {
-        gap: 11px 13px;
-    }
-
-    .navbar nav a {
-        font-size: 10px;
+    html {
+        scroll-behavior: auto;
     }
 }
