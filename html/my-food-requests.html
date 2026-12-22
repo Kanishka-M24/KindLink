@@ -47,6 +47,69 @@
             opacity: 0.6;
             cursor: not-allowed;
         }
+        /* RESPONSIVE DESIGN */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .my-requests {
+        width: 100%;
+        margin: 25px auto;
+        padding: 18px;
+    }
+
+    .my-request-card {
+        padding: 20px;
+        margin: 16px 0;
+    }
+
+    .collection-info {
+        padding: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .confirm-collection {
+        max-width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .my-requests {
+        margin: 15px auto;
+        padding: 14px;
+    }
+
+    .my-requests h1 {
+        font-size: 26px;
+    }
+
+    .my-requests > p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .my-request-card {
+        padding: 16px;
+        margin: 14px 0;
+        border-radius: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .request-status {
+        font-size: 14px;
+    }
+
+    .collection-info {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .confirm-collection {
+        width: 100%;
+        min-height: 44px;
+        padding: 12px;
+    }
+}
     </style>
 </head>
 <body>
