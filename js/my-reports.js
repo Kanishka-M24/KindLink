@@ -1,10 +1,7 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
-    // =====================================
-    // ELEMENTS
-    // =====================================
-
+    // 1. HTML ELEMENTS
     const reportsGrid = document.getElementById("myReportsGrid");
     const emptyReports = document.getElementById("emptyReports");
     const reportsMessage = document.getElementById("reportsMessage");
@@ -17,61 +14,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const filterButtons = document.querySelectorAll(".filter-btn");
 
-    // =====================================
-    // STORAGE
-    // =====================================
-
-    const currentUser = JSON.parse(
-        sessionStorage.getItem("kindlinkCurrentUser") || "null"
-    );
-
-    const STORAGE_KEY = "kindlinkFoodConcerns";
-
     let activeFilter = "all";
     let searchTerm = "";
+    let myReports = [];
 
-    // =====================================
-    // LOGIN CHECK
-    // =====================================
+    // 2. CHECK LOGIN
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
 
-    if (!currentUser) {
-        window.location.href =
-            "login.html?next=my-reports.html";
+    if (authError || !user) {
+        window.location.href = "login.html?next=my-reports.html";
         return;
     }
 
-    // =====================================
-    // LOAD REPORTS
-    // =====================================
-
-    function getReports() {
-        try {
-            const reports = JSON.parse(
-                localStorage.getItem(STORAGE_KEY) || "[]"
-            );
-
-            return Array.isArray(reports) ? reports : [];
-
-        } catch (error) {
-            console.error("Unable to load reports:", error);
-            return [];
-        }
-    }
-
-    function getMyReports() {
-        return getReports().filter(report =>
-            String(report.reporterId) === String(currentUser.id)
-        );
-    }
-
-    // =====================================
-    // DATE FORMATTING
-    // =====================================
-
+    // 3. FORMAT DATE
     function formatDate(value) {
-        if (!value) {
-            return "Not provided";
-        }
+        if (!value) return "Not provided";
 
         const date = new Date(value);
 
@@ -85,139 +43,104 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // =====================================
-    // STATUS FORMATTING
-    // =====================================
-
+    // 4. GET STATUS
     function getStatus(report) {
         const status = String(report.status || "pending").toLowerCase();
 
-        if (["pending", "reviewed", "resolved"].includes(status)) {
-            return status;
-        }
-
-        return "pending";
+        return ["pending", "reviewed", "resolved"].includes(status)
+            ? status
+            : "pending";
     }
 
-    // =====================================
-    // STATISTICS
-    // =====================================
-
+    // 5. UPDATE STATISTICS
     function updateStatistics(reports) {
         totalReports.textContent = reports.length;
 
-        pendingReports.textContent = reports.filter(
-            report => getStatus(report) === "pending"
-        ).length;
+        pendingReports.textContent =
+            reports.filter(r => getStatus(r) === "pending").length;
 
-        reviewedReports.textContent = reports.filter(
-            report => getStatus(report) === "reviewed"
-        ).length;
+        reviewedReports.textContent =
+            reports.filter(r => getStatus(r) === "reviewed").length;
 
-        resolvedReports.textContent = reports.filter(
-            report => getStatus(report) === "resolved"
-        ).length;
+        resolvedReports.textContent =
+            reports.filter(r => getStatus(r) === "resolved").length;
     }
 
-    // =====================================
-    // CREATE REPORT CARD
-    // =====================================
-
+    // 6. CREATE REPORT CARD
     function createReportCard(report) {
         const card = document.createElement("article");
         card.className = "report-card";
 
         const title = document.createElement("h3");
-        title.textContent = report.foodName || "Food donation";
+        title.textContent = report.food_name || "Food donation";
 
         const category = document.createElement("p");
-        category.innerHTML = "<strong>Concern:</strong> ";
-
-        const categoryText = document.createTextNode(
-            report.category || "Not specified"
+        const categoryLabel = document.createElement("strong");
+        categoryLabel.textContent = "Concern: ";
+        category.append(
+            categoryLabel,
+            document.createTextNode(report.category || "Not specified")
         );
 
-        category.appendChild(categoryText);
-
         const description = document.createElement("p");
-        description.innerHTML = "<strong>Description:</strong> ";
-
-        description.appendChild(
+        const descriptionLabel = document.createElement("strong");
+        descriptionLabel.textContent = "Description: ";
+        description.append(
+            descriptionLabel,
             document.createTextNode(
                 report.description || "No description provided."
             )
         );
 
         const date = document.createElement("p");
-        date.innerHTML = "<strong>Reported on:</strong> ";
-
-        date.appendChild(
-            document.createTextNode(formatDate(report.createdAt))
+        const dateLabel = document.createElement("strong");
+        dateLabel.textContent = "Reported on: ";
+        date.append(
+            dateLabel,
+            document.createTextNode(formatDate(report.created_at))
         );
 
         const status = document.createElement("span");
         const reportStatus = getStatus(report);
-
         status.className = `report-status ${reportStatus}`;
         status.textContent = reportStatus;
 
-        card.append(
-            title,
-            category,
-            description,
-            date,
-            status
-        );
+        card.append(title, category, description, date, status);
 
         return card;
     }
 
-    // =====================================
-    // FILTER AND SEARCH
-    // =====================================
-
-    function getFilteredReports(reports) {
-        return reports.filter(report => {
-
+    // 7. FILTER AND SEARCH
+    function getFilteredReports() {
+        return myReports.filter(report => {
             const matchesFilter =
                 activeFilter === "all" ||
                 getStatus(report) === activeFilter;
 
             const searchableText = [
-                report.foodName,
+                report.food_name,
                 report.category,
                 report.description
             ].join(" ").toLowerCase();
 
-            const matchesSearch =
+            return matchesFilter &&
                 searchableText.includes(searchTerm);
-
-            return matchesFilter && matchesSearch;
         });
     }
 
-    // =====================================
-    // RENDER REPORTS
-    // =====================================
-
+    // 8. RENDER REPORTS
     function renderReports() {
-        const reports = getMyReports();
+        updateStatistics(myReports);
 
-        updateStatistics(reports);
-
-        const filteredReports = getFilteredReports(reports);
-
+        const filteredReports = getFilteredReports();
         reportsGrid.innerHTML = "";
 
         if (filteredReports.length === 0) {
             emptyReports.hidden = false;
 
-            if (reports.length === 0) {
-                reportsMessage.textContent = "";
-            } else {
-                reportsMessage.textContent =
-                    "No reports match your current search or filter.";
-            }
+            reportsMessage.textContent = myReports.length === 0
+                ? ""
+                : "No reports match your current search or filter.";
 
             return;
         }
@@ -230,48 +153,48 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // =====================================
-    // FILTER BUTTON EVENTS
-    // =====================================
+    // 9. LOAD REPORTS FROM SUPABASE
+    async function loadMyReports() {
+        reportsMessage.textContent = "Loading your reports...";
 
+        const { data, error } = await supabaseClient.rpc(
+            "get_my_food_concern_reports"
+        );
+
+        if (error) {
+            console.error("My reports loading error:", error);
+            reportsMessage.textContent =
+                "Unable to load reports. Please refresh the page.";
+            return;
+        }
+
+        myReports = data || [];
+        reportsMessage.textContent = "";
+
+        renderReports();
+    }
+
+    // 10. FILTER BUTTONS
     filterButtons.forEach(button => {
         button.addEventListener("click", () => {
-
             filterButtons.forEach(item =>
                 item.classList.remove("active")
             );
 
             button.classList.add("active");
-
             activeFilter = button.dataset.filter;
 
             renderReports();
         });
     });
 
-    // =====================================
-    // SEARCH EVENT
-    // =====================================
-
+    // 11. SEARCH
     reportSearch.addEventListener("input", () => {
         searchTerm = reportSearch.value.trim().toLowerCase();
         renderReports();
     });
 
-    // =====================================
-    // STORAGE UPDATES
-    // =====================================
-
-    window.addEventListener("storage", event => {
-        if (event.key === STORAGE_KEY) {
-            renderReports();
-        }
-    });
-
-    // =====================================
-    // INITIAL LOAD
-    // =====================================
-
-    renderReports();
+    // 12. INITIAL LOAD
+    await loadMyReports();
 
 });
