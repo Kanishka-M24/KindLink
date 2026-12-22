@@ -1525,3 +1525,402 @@ a {
         transition-duration: .01ms !important;
     }
 }
+
+/* ========================================
+   KINDLINK VOLUNTEERING - RESPONSIVE NAVBAR
+======================================== */
+
+/* LAPTOP AND TABLET NAVBAR */
+
+@media (max-width: 1200px) {
+    .navbar {
+        height: auto;
+        min-height: 85px;
+        padding: 14px 4%;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .navbar nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .nav-button {
+        padding: 10px 17px;
+    }
+
+    body {
+        padding-top: 175px;
+    }
+
+    html {
+        scroll-padding-top: 185px;
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 750px) {
+    .navbar {
+        padding: 12px 4%;
+        gap: 10px;
+    }
+
+    .navbar nav {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 11px 17px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 7% 75px;
+        gap: 55px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-bottom-note {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 90%;
+        max-width: 470px;
+    }
+
+    .host-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .event-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 180px;
+    }
+
+    .navbar {
+        padding: 11px 4%;
+        gap: 9px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .navbar nav {
+        gap: 9px 13px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .nav-button {
+        padding: 9px 15px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 45px 6% 65px;
+        gap: 45px;
+    }
+
+    .hero-title {
+        font-size: clamp(38px, 10vw, 48px);
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .hero-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .hero-buttons {
+        gap: 15px;
+    }
+
+    .explore-button {
+        padding: 14px 17px;
+        gap: 15px;
+    }
+
+    .hero-bottom-note {
+        margin-top: 35px;
+        font-size: 8px;
+    }
+
+    .hero-image-container {
+        height: 360px;
+        border-radius: 140px 140px 15px 15px;
+    }
+
+    .floating-one {
+        left: -22px;
+    }
+
+    .floating-two {
+        right: -22px;
+    }
+
+    .floating-element {
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .floating-element strong {
+        font-size: 9px;
+    }
+
+    .floating-element small {
+        font-size: 8px;
+    }
+
+    .floating-element > span {
+        font-size: 19px;
+    }
+
+    .host-section,
+    .events-section {
+        padding: 70px 5%;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .host-card {
+        padding: 25px 20px;
+        gap: 22px;
+    }
+
+    .host-card-icon {
+        min-width: 65px;
+        height: 65px;
+        font-size: 30px;
+    }
+
+    .host-card-content h3 {
+        font-size: 22px;
+    }
+
+    .host-card-content p {
+        font-size: 12px;
+    }
+
+    .host-button {
+        width: 100%;
+        padding: 14px;
+        gap: 12px;
+        font-size: 11px;
+    }
+
+    .event-form-wrapper {
+        margin-top: 50px;
+        padding: 25px 17px;
+    }
+
+    .form-heading {
+        margin-bottom: 30px;
+    }
+
+    .form-heading h2 {
+        font-size: 32px;
+    }
+
+    .form-heading p {
+        font-size: 12px;
+    }
+
+    .form-grid {
+        gap: 20px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 13px;
+        font-size: 12px;
+    }
+
+    .form-submit-area {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .submit-event-button {
+        width: 100%;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .event-card-image {
+        height: 210px;
+    }
+
+    .volunteer-footer {
+        padding: 35px 6%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    body {
+        padding-top: 190px;
+    }
+
+    .navbar {
+        padding: 10px 3%;
+    }
+
+    .navbar nav {
+        gap: 8px 11px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .nav-button {
+        font-size: 9px;
+        padding: 8px 12px;
+    }
+
+    .hero-title {
+        font-size: 37px;
+    }
+
+    .hero-label {
+        padding: 9px 11px;
+        font-size: 7px;
+    }
+
+    .hero-image-container {
+        height: 310px;
+    }
+
+    .floating-one {
+        left: -15px;
+    }
+
+    .floating-two {
+        right: -15px;
+    }
+
+    .floating-element {
+        padding: 8px;
+    }
+
+    .floating-element strong {
+        font-size: 8px;
+    }
+
+    .floating-element small {
+        font-size: 7px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .host-card {
+        padding: 20px 16px;
+    }
+
+    .event-form-wrapper {
+        padding: 22px 13px;
+    }
+
+    .form-heading h2 {
+        font-size: 28px;
+    }
+
+    .event-card-content {
+        padding: 18px;
+    }
+}
+
+/* PREVENT HORIZONTAL OVERFLOW */
+
+@media (max-width: 1200px) {
+    .hero,
+    .host-section,
+    .events-section {
+        min-width: 0;
+    }
+
+    .hero-visual,
+    .hero-content,
+    .host-card,
+    .event-form-wrapper,
+    .event-card {
+        min-width: 0;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        max-width: 100%;
+    }
+}
