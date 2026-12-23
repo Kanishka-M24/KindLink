@@ -1,7 +1,7 @@
 
-const SUPABASE_URL = "https://vbekswohctuccecpogxa.supabase.co";
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_kghmEWtoNPsMOrsWI-hKmQ_MZi7qN0r";
+const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
