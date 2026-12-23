@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/Kanishka-M24/KindLink/issues"
   },
-  "homepage": "https://github.com/Kanishka-M24/KindLink#readme"
+  "homepage": "https://github.com/Kanishka-M24/KindLink#readme",
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
 }
