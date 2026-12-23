@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const {
             data: { session },
             error
-        } = await supabaseClient.auth.getSession();
+        } = await window.supabaseClient.auth.getSession();
 
         if (error) throw error;
 
