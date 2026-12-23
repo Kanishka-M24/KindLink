@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Check the existing Supabase session
     try {
 
-        if (typeof supabaseClient === "undefined") {
+        if (!window.supabaseClient) {
             throw new Error("Supabase client is not loaded.");
         }
 
