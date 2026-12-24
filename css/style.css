@@ -1536,3 +1536,120 @@ button {
         font-size: 37px;
     }
 }
+
+/* =========================================
+   KINDLINK - FIXED HERO SLIDESHOW
+========================================= */
+
+/* Slideshow container */
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+}
+
+/* All slides */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    visibility: hidden;
+    z-index: 0;
+
+    transition:
+        opacity 1.5s ease-in-out,
+        visibility 1.5s ease-in-out;
+}
+
+/* Currently active slide */
+.hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+/* Slide images */
+.hero-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transform: scale(1.05);
+}
+
+/* First slide animation */
+.hero-slide.active.slide-one img {
+    animation: cinematicZoomOne 5s ease-in-out forwards;
+}
+
+/* Second slide animation */
+.hero-slide.active.slide-two img {
+    animation: cinematicZoomTwo 5s ease-in-out forwards;
+}
+
+/* First slide camera movement */
+@keyframes cinematicZoomOne {
+    from {
+        transform: scale(1.12) translateX(-1%);
+    }
+
+    to {
+        transform: scale(1.02) translateX(1%);
+    }
+}
+
+/* Second slide camera movement */
+@keyframes cinematicZoomTwo {
+    from {
+        transform: scale(1.02) translateX(1%);
+    }
+
+    to {
+        transform: scale(1.13) translateX(-1%);
+    }
+}
+
+/* Slide navigation dots */
+.hero-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+
+    border: none;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    cursor: pointer;
+
+    transition:
+        width 0.4s ease,
+        background 0.4s ease;
+}
+
+.hero-dot.active {
+    width: 27px;
+    background: #e8b99e;
+}
+
+/* Slide counter */
+#currentSlide {
+    color: #e8b99e;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide,
+    .hero-slide img {
+        transition: none;
+        animation: none !important;
+    }
+}
