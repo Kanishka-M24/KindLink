@@ -83,10 +83,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const dots = document.querySelectorAll(".hero-dot");
     const counter = document.getElementById("currentSlide");
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
     let currentIndex = 0;
     let slideTimer = null;
 
@@ -110,6 +106,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function nextSlide() {
+
+        if (slides.length < 2) return;
+
         const nextIndex = (currentIndex + 1) % slides.length;
         showSlide(nextIndex);
     }
@@ -118,11 +117,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         clearInterval(slideTimer);
 
-        if (!reducedMotion && slides.length > 1) {
-            slideTimer = setInterval(nextSlide, 7000);
+        if (slides.length > 1) {
+            slideTimer = setInterval(nextSlide, 5000);
         }
     }
 
+    // Manual slide navigation
     dots.forEach((dot, index) => {
 
         dot.addEventListener("click", () => {
@@ -132,11 +132,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     });
 
+    // Initialize slideshow
     if (slides.length) {
         showSlide(0);
         startSlideshow();
     }
 
+    // Pause when the browser tab is hidden
     document.addEventListener("visibilitychange", () => {
 
         if (document.hidden) {
@@ -207,7 +209,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 event.preventDefault();
 
                 target.scrollIntoView({
-                    behavior: reducedMotion ? "auto" : "smooth",
+                    behavior: "smooth",
                     block: "start"
                 });
 
@@ -226,7 +228,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (
         hero &&
-        !reducedMotion &&
         window.matchMedia("(hover: hover) and (pointer: fine)").matches
     ) {
 
